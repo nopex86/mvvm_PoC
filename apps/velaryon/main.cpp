@@ -37,7 +37,7 @@ using velaryon::valve_control_widget::ValveControlWidgetPreset;
 namespace bench_channel = velaryon::data_simulation::bench_channel;
 
 /// Rafraîchissement des afficheurs : 30 Hz.
-constexpr std::chrono::milliseconds kRefreshPeriod(1000 / 30);
+constexpr std::chrono::milliseconds kRefreshPeriod{1000 / 30};
 
 /// Canaux par défaut d'une vanne du banc : position, pressions amont / aval, état de l'essai.
 ValveControlWidgetChannelDefaults valveDefaults(const BenchConfiguration& bench, std::uint64_t positionChannelId,
