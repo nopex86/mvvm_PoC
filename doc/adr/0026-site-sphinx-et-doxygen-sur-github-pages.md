@@ -14,7 +14,7 @@ Le projet veut un site public : une documentation rédigée (présentation du Po
 - **Génération sur une VM GitHub** (workflow `.github/workflows/docs.yml`) à chaque push sur `main` qui touche le code ou la doc : Graphviz, Doxygen en version fixée (1.17.0, celle d'Ubuntu ne gère pas Mermaid), Python et les paquets de `requirements.txt` en versions fixées. Les tâches longues (clang-uml, Qt) restent sur le poste : le site reprend les diagrammes versionnés dans `doc-gen/`.
 - **Doxygen sans CMake** : un `Doxyfile` versionné, avec seulement les réglages différents des valeurs par défaut, lancé depuis la racine. Configurer le projet CMake sur la VM demanderait d'y installer Qt.
 - **Doxygen extrait tout** (`EXTRACT_ALL`, membres privés, code source navigable) pour que les graphes et la navigation soient complets.
-- **Graphes Doxygen en SVG interactif** (zoom, déplacement, nœuds cliquables). Graphes d'appels désactivés globalement, à la demande avec `\callgraph` / `\callergraph`. Mermaid dessiné par le navigateur (`MERMAID_RENDER_MODE = CLIENT_SIDE`).
+- **Graphes Doxygen en SVG interactif** (zoom, déplacement, nœuds cliquables), **graphes de classes au style UML** (`UML_LOOK`, `DOT_UML_DETAILS` : attributs et méthodes avec types et paramètres, 10 membres au plus par classe). Graphes d'appels désactivés globalement, à la demande avec `\callgraph` / `\callergraph`. Mermaid dessiné par le navigateur (`MERMAID_RENDER_MODE = CLIENT_SIDE`).
 - **Périmètre de la règle « images en PNG »** : elle vise les diagrammes versionnés et inclus dans un `.md` ou un `.rst` (C3 fait main, `doc-gen/`), pour faciliter leur intégration. Elle ne s'applique pas aux images que Doxygen produit pour son site, ni aux diagrammes Mermaid dessinés par le navigateur.
 - **Pour l'instant, le site Sphinx n'a qu'une page d'accueil** ; les ADR et le C3 fait main sont exclus (`exclude_patterns`) jusqu'à la documentation complète. Il faudra alors choisir quels dossiers contiennent du reStructuredText et lesquels du Markdown (myst-parser).
 
@@ -24,6 +24,7 @@ Le projet veut un site public : une documentation rédigée (présentation du Po
 - **Générer le site par CMake** (`doxygen_add_docs`, cible `site`) : demanderait Qt sur la VM, plusieurs minutes à chaque push.
 - **Régénérer les diagrammes clang-uml sur la VM** : demande Qt et une base de compilation ; plus de 10 minutes par push.
 - **Graphes Doxygen en PNG** : pas de zoom ni de déplacement dans les grands graphes.
+- **Graphes de classes au style Doxygen par défaut** (boîtes avec le seul nom de la classe) : ne montrent pas les membres.
 
 ## Conséquences et compromis
 - Sans installation locale de Sphinx, le résultat ne se voit qu'après un push ; les erreurs apparaissent dans les journaux du workflow (`sphinx-build -W` fait échouer la publication sur un avertissement). Doxygen, déjà installé, peut se lancer en local (`doxygen doc/Doxyfile`, environ 25 s).
@@ -31,6 +32,7 @@ Le projet veut un site public : une documentation rédigée (présentation du Po
 - Trois fichiers de configuration à entretenir (`Doxyfile`, `conf.py`, workflow) et des versions à tenir à jour (Doxygen, paquets Python, actions GitHub).
 - `EXTRACT_ALL` fait taire les avertissements sur les API non documentées : la règle « documenter les API publiques » reste vérifiée à la relecture.
 - Les graphes d'appels de Doxygen viennent de son propre analyseur, pas d'un compilateur : ils peuvent manquer des appels (templates, lambdas, signaux et slots de Qt).
+- Le style UML agrandit les graphes, surtout ceux de collaboration (chaque classe liée est détaillée), et recoupe en partie les diagrammes de clang-uml.
 - Mermaid demande Internet pour être affiché (CDN) ; le zoom des SVG interactifs repose sur le JavaScript du site.
 - Doxygen 1.17 n'a pas fini sa traduction française : certaines phrases du site Doxygen restent en anglais (avertissement à chaque génération).
 - GitHub Pages et les minutes de GitHub Actions sont gratuits pour un dépôt public ; un dépôt privé demanderait un abonnement payant.

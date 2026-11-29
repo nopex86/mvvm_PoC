@@ -40,6 +40,10 @@ GENERATE_TAGFILE       = build/doxygen/api/velaryon.tag
 HAVE_DOT               = YES
 DOT_IMAGE_FORMAT       = svg
 INTERACTIVE_SVG        = YES
+# Graphes de classes au style UML : attributs et méthodes (avec types et paramètres) dans les boîtes.
+UML_LOOK               = YES
+DOT_UML_DETAILS        = YES
+UML_LIMIT_NUM_FIELDS   = 10
 # Graphes d'appels à la demande : \callgraph ou \callergraph dans le commentaire de la fonction.
 CALL_GRAPH             = NO
 CALLER_GRAPH           = NO
