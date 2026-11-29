@@ -20,10 +20,15 @@ extensions = [
 source_suffix = {".rst": "restructuredtext", ".md": "markdown"}
 # adr/README.md : index lisible sur GitHub, remplacé dans le site par decisions.rst.
 # api-mainpage.md : page d'accueil du site Doxygen.
-exclude_patterns = ["adr/README.md", "api-mainpage.md"]
+exclude_patterns = ["adr/README.md", "api-mainpage.md", "_static"]
 
 html_theme = "furo"
 html_title = "Velaryon — PoC MVVM C++20 / Qt 6"
+
+# Images cliquables : un clic ouvre l'image en pleine taille (ADR-0028).
+html_static_path = ["_static"]
+html_js_files = ["images-cliquables.js"]
+html_css_files = ["images-cliquables.css"]
 
 # Copie le contenu de build/doxygen (le dossier api/) à la racine du site.
 html_extra_path = ["../build/doxygen"]

@@ -13,7 +13,7 @@ namespace velaryon::plan_window::overlay::palette {
 
 namespace {
 
-constexpr QSize kFallbackSize(120, 80);
+constexpr QSize kFallbackSize{120, 80};
 
 QPoint mousePos(const QMouseEvent& event)
 {

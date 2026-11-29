@@ -75,6 +75,7 @@ components/<composant>/
 - Dépendances déclarées dans le `CMakeLists.txt` du composant : `PUBLIC` si le type apparaît dans un en-tête public, `PRIVATE` sinon, `INTERFACE` pour un composant d'en-têtes. Pas de cycle ; les composants d'interface ne dépendent que de composants d'interface.
 - Seule la racine de composition (`apps/velaryon/main.cpp`) choisit les implémentations concrètes ; les composants concrets exposent une façade d'assemblage (ADR-0018).
 - Chaque `.cpp` inclut son propre en-tête en premier (ADR-0021).
+- Initialisation par accolades (`T x{...}`, `: m_x{...}`), sauf pour un type à constructeur `std::initializer_list` dont le sens changerait (ADR-0029).
 - Ajouter un composant :
   1. créer `components/<composant>/` selon l'organisation ci-dessus ;
   2. l'ajouter à `VELARYON_COMPONENTS` dans le `CMakeLists.txt` principal (après ses dépendances) ;

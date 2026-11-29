@@ -33,7 +33,7 @@ QSizeF ValveControlWidgetFactory::defaultSize() const
 {
     // L'aperçu affiche des textes courts (« Open ») : on garde une marge pour
     // les textes réels plus longs (« OUVERTE », ΔP à deux chiffres).
-    constexpr QSize kMinimumDefaultSize(300, 180);
+    constexpr QSize kMinimumDefaultSize{300, 180};
     const ValveControlWidget preview;
     return QSizeF(preview.sizeHint().expandedTo(kMinimumDefaultSize));
 }

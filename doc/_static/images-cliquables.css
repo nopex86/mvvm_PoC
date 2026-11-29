@@ -1,0 +1,11 @@
+/* Images cliquables (ADR-0028), voir images-cliquables.js. */
+a.image-cliquable {
+  display: inline-block; /* sinon le lien n'a pas de surface autour d'un <object> */
+  max-width: 100%;
+  cursor: zoom-in;
+}
+
+/* Un <object> capte les clics : on les laisse passer au lien qui l'entoure. */
+a.image-cliquable object {
+  pointer-events: none;
+}

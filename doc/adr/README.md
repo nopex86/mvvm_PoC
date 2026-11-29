@@ -31,3 +31,5 @@ Une décision par fichier ; une décision qui change est remplacée par un nouve
 | [0025](0025-organisation-du-depot.md) | Organisation du dépôt, emplacement des ADR et synchronisation du C3 | Acceptée, remplacée en partie par ADR-0027 |
 | [0026](0026-site-sphinx-et-doxygen-sur-github-pages.md) | Site du projet : Sphinx et Doxygen liés, générés sur GitHub | Acceptée, remplacée en partie par ADR-0027 |
 | [0027](0027-documentation-redigee-et-diagrammes-dessines-par-le-site.md) | Documentation rédigée, diagrammes dessinés par le site | Acceptée |
+| [0028](0028-images-cliquables-sur-le-site.md) | Images cliquables sur le site | Acceptée |
+| [0029](0029-initialisation-par-accolades.md) | Initialisation par accolades | Acceptée |

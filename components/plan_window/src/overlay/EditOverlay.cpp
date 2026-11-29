@@ -13,8 +13,8 @@ QPushButton#overlay {
 QPushButton#overlay:hover { background: #dce9fb; }
 )");
 
-constexpr QSize kEditButtonSize(80, 26);
-constexpr QSize kPanelButtonSize(28, 26);
+constexpr QSize kEditButtonSize{80, 26};
+constexpr QSize kPanelButtonSize{28, 26};
 
 } // namespace
 

@@ -14,7 +14,7 @@ namespace velaryon::plan_window::plan::editable_item {
 
 namespace {
 
-const QColor kBlue(0x1a, 0x73, 0xe8);
+const QColor kBlue{0x1a, 0x73, 0xe8};
 constexpr double kSelectionPenWidth = 3.0;
 constexpr double kBoundingMargin = 3.0;
 
