@@ -33,3 +33,4 @@ Une décision par fichier ; une décision qui change est remplacée par un nouve
 | [0027](0027-documentation-redigee-et-diagrammes-dessines-par-le-site.md) | Documentation rédigée, diagrammes dessinés par le site | Acceptée |
 | [0028](0028-images-cliquables-sur-le-site.md) | Images cliquables sur le site | Acceptée |
 | [0029](0029-initialisation-par-accolades.md) | Initialisation par accolades | Acceptée |
+| [0030](0030-extraits-de-code-dans-la-documentation.md) | Extraits de code dans la documentation | Acceptée |

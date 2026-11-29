@@ -1,0 +1,65 @@
+@startuml ajout-afficheur
+' Dépôt d'un afficheur de la palette sur le plan (ADR-0007, ADR-0008).
+' Les signaux Qt émis dans le thread de l'IHM sont des appels directs :
+' widgetAdded() s'exécute avant le retour de addWidget().
+skinparam style strictuml
+skinparam sequenceMessageAlign left
+hide footbox
+title Poser un afficheur sur le plan
+
+actor "Opérateur" as op
+
+box "plan_window" #F4F6FA
+    participant "planView : PlanView" as view <<View>>
+    participant "planViewModel : PlanViewModel" as vm <<ViewModel>>
+    participant "registry : PlanWidgetFactoryRegistry" as reg
+    participant "item : EditableWidgetItem" as item
+end box
+
+box "valve_control_widget" #FAF4F0
+    participant "factory : ValveControlWidgetFactory" as fac
+    participant "viewModel : ValveControlWidgetViewModel" as wvm <<ViewModel>>
+    participant "widget : ValveControlWidget" as w <<View>>
+end box
+
+op -> view : dépose l'aperçu de la palette
+activate view
+view -> view : WidgetMimeData::decode() : typeId
+view -> vm : addWidget(typeId, center)
+activate vm
+vm -> reg : factory(typeId)
+activate reg
+reg --> vm : Ok(factory)
+deactivate reg
+vm -> fac : defaultSize()
+activate fac
+deactivate fac
+vm -> vm : ajoute un PlacedWidget (id, typeId, géométrie)
+
+vm -> view : <<signal>> widgetAdded(id)
+activate view
+view -> vm : widget(id)
+activate vm
+vm --> view : Ok(placed)
+deactivate vm
+view -> reg : factory(placed.typeId)
+activate reg
+reg --> view : Ok(factory)
+deactivate reg
+view -> fac : createWidget()
+activate fac
+fac -> wvm ** : createViewModel()
+fac -> w ** : <<create>> (viewModel)
+fac -> wvm : setParent(widget)
+note right of wvm : la vue possède\nson View-Model
+fac --> view : Ok(widget)
+deactivate fac
+view -> item ** : <<create>> (widget, géométrie)
+view -> view : scene.addItem(item)
+deactivate view
+
+vm --> view : Ok(id)
+deactivate vm
+view -> item : setSelected(true)
+deactivate view
+@enduml

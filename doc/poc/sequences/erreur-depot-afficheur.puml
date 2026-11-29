@@ -1,0 +1,47 @@
+@startuml erreur-depot-afficheur
+' Remontée d'une erreur jusqu'à l'opérateur (ADR-0004) : chaque couche
+' renvoie un Result ; seule la vue la plus haute affiche le message.
+skinparam style strictuml
+skinparam sequenceMessageAlign left
+hide footbox
+title Une erreur remonte jusqu'à l'opérateur
+
+actor "Opérateur" as op
+
+box "plan_window" #F4F6FA
+    participant "planWindow : PlanWindow" as win <<View>>
+    participant "planView : PlanView" as view <<View>>
+    participant "planViewModel : PlanViewModel" as vm <<ViewModel>>
+    participant "registry : PlanWidgetFactoryRegistry" as reg
+end box
+
+op -> view : dépose un aperçu
+activate view
+view -> view : WidgetMimeData::decode()
+alt les données ne viennent pas de la palette (std::nullopt)
+    view -> view : event->ignore()
+    note right of view : simple vérification :\npas d'erreur, rien n'est signalé
+else typeId décodé
+    view -> vm : addWidget(typeId, center)
+    activate vm
+    vm -> reg : factory(typeId)
+    activate reg
+    alt type enregistré
+        reg --> vm : Ok(factory)
+        vm --> view : Ok(id)
+        view -> view : sélectionne l'afficheur
+    else type inconnu
+        reg --> vm : Err(« Type d'afficheur inconnu »)
+        deactivate reg
+        vm --> view : Err(message)
+        deactivate vm
+        view -> win : <<signal>> errorOccurred(message)
+        activate win
+        win -> win : showError(message)
+        win -> op : QMessageBox::warning(message)
+        deactivate win
+        view -> view : event->ignore()
+    end
+end
+deactivate view
+@enduml

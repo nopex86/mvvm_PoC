@@ -1,0 +1,39 @@
+@startuml mesure-vers-ihm
+' Une mesure, du thread émetteur au texte affiché (ADR-0009, ADR-0004).
+' Les deux threads ne se parlent pas : le presenter garde les échantillons,
+' le View-Model les relit à son rythme. La conversion vers Qt a lieu dans le View-Model.
+skinparam style strictuml
+skinparam sequenceMessageAlign left
+hide footbox
+title Une mesure, du banc à l'afficheur
+
+box "data_simulation (C++ standard)" #F4F4F4
+    participant "émetteur : std::thread" as thr
+    participant "telemetryPresenter : SimulatedTelemetryChannelPresenter" as pres <<ITelemetryChannelPresenter>>
+end box
+
+box "valve_control_widget (Qt)" #FAF4F0
+    participant "viewModel : ValveControlWidgetViewModel" as wvm <<ViewModel>>
+end box
+
+== thread émetteur, toutes les 500 ms ==
+thr -> pres : tick(time)
+activate pres
+pres -> pres : verrou exclusif (std::shared_mutex)\nempile un Telemetry {id, canal, value, timestamp}
+deactivate pres
+
+== thread de l'IHM, toutes les 33 ms (QTimer) ==
+[-> wvm : <<signal>> refreshTimer.timeout()
+activate wvm
+wvm -> pres : getLatestTelemetry(canal amont)
+activate pres
+pres -> pres : verrou partagé
+pres --> wvm : Result<Telemetry, std::string> (copie)
+deactivate pres
+wvm -> pres : getTelemetryChannel(canal amont)
+activate pres
+pres --> wvm : Result<TelemetryChannel, std::string> (copie)
+deactivate pres
+wvm -> wvm : ΔP = amont - aval (double)\nunit = QString::fromStdString(channel.unit)\ntexte = QString::number(ΔP, 'f', décimales)
+deactivate wvm
+@enduml

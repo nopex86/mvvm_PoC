@@ -83,7 +83,7 @@ components/<composant>/
   4. pour un composant d'IHM, ajouter une démo avec `velaryon_add_demo` ;
   5. créer sa page `doc/architecture/composants/<composant>.rst` (rôle, diagrammes de `doc-gen/`).
 - Toute décision d'architecture ou de conception est consignée dans un ADR (`doc/adr/`).
-- Documentation : les pages sont en reStructuredText, les ADR en Markdown. Un diagramme est versionné sous forme de source (`.puml`, `.dot`) et dessiné en SVG par le site ; les croquis et captures d'écran sont des PNG (ADR-0027).
+- Documentation : les pages sont en reStructuredText, les ADR en Markdown. Un diagramme est versionné sous forme de source (`.puml`, `.dot`) et dessiné en SVG par le site ; les croquis et captures d'écran sont des PNG (ADR-0027). Un extrait de code est inclus par `literalinclude`, repéré par des lignes existantes du code (`:start-at:` / `:end-before:`) : renommer une fonction citée fait échouer la construction du site (ADR-0030).
 
 ## Commandes
 

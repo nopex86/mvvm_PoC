@@ -1,0 +1,49 @@
+@startuml application-fenetre-logique
+' « Appliquer » : chaque page recopie sa copie locale dans l'afficheur (ADR-0005, ADR-0011).
+skinparam style strictuml
+skinparam sequenceMessageAlign left
+hide footbox
+title Appliquer le paramétrage d'un afficheur
+
+actor "Opérateur" as op
+
+box "widget_logic_dialog" #F2F7F2
+    participant "dialog : WidgetLogicDialogView" as dlg <<View>>
+    participant "dialogViewModel : WidgetLogicDialogViewModel" as dvm <<ViewModel>>
+end box
+
+box "logic_pages" #F7F2F8
+    participant "page : StateChannelsPageViewModel" as page <<ViewModel>>
+end box
+
+box "valve_control_widget" #FAF4F0
+    participant "viewModel : ValveControlWidgetViewModel" as wvm <<ViewModel>>
+end box
+
+op -> dlg : clic sur « Appliquer »
+activate dlg
+dlg -> dvm : applyAll()
+activate dvm
+loop pour chaque page, tant qu'aucune erreur
+    dvm -> page : apply()
+    activate page
+    page -> wvm : setStateChannelParameters(paramètres)
+    activate wvm
+    wvm --> page : Ok(true) ou Err(message)
+    deactivate wvm
+    page -> wvm : setStateValueParameters(couleur)
+    activate wvm
+    wvm --> page : Ok(true) ou Err(message)
+    deactivate wvm
+    page --> dvm : Ok(true) ou Err(message)
+    deactivate page
+end
+dvm --> dlg : Ok(true) ou Err(« Page « State Ch » : message »)
+deactivate dvm
+alt Err
+    dlg -> dlg : QMessageBox::warning(message)
+else Ok
+    note over dlg : la fenêtre reste ouverte\n(« OK » la ferme)
+end
+deactivate dlg
+@enduml

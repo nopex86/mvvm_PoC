@@ -1,0 +1,41 @@
+@startuml rafraichissement-afficheur
+' Rafraîchissement d'un afficheur de vanne (ADR-0012) : le View-Model calcule
+' une présentation, la vue ne fait que l'appliquer.
+skinparam style strictuml
+skinparam sequenceMessageAlign left
+hide footbox
+title Rafraîchir un afficheur de contrôle de vanne
+
+participant "refreshTimer : QTimer" as tim
+
+box "valve_control_widget" #FAF4F0
+    participant "viewModel : ValveControlWidgetViewModel" as wvm <<ViewModel>>
+    participant "widget : ValveControlWidget" as w <<View>>
+end box
+
+box "data_interface" #F4F4F4
+    participant "presenters : IStateChannelPresenter,\nITelemetryChannelPresenter" as pres
+end box
+
+tim -> wvm : <<signal>> timeout() : slot refresh()
+activate wvm
+wvm -> wvm : computePresentation()
+activate wvm
+wvm -> pres : getLatestState(), getLatestTelemetry()...
+activate pres
+pres --> wvm : copies (Result)
+deactivate pres
+deactivate wvm
+opt la présentation a changé
+    wvm -> wvm : m_presentation = updated
+    wvm -> w : <<signal>> presentationChanged()
+    activate w
+    w -> wvm : presentation()
+    activate wvm
+    wvm --> w : const ValveControlWidgetPresentation&
+    deactivate wvm
+    w -> w : applyPresentation(presentation)\n(textes, couleurs, bouton, grisé)
+    deactivate w
+end
+deactivate wvm
+@enduml

@@ -1,0 +1,67 @@
+@startuml ouverture-fenetre-logique
+' Ouverture de la fenêtre de logique d'un afficheur (ADR-0005, ADR-0006).
+' Une page n'est construite que si l'afficheur a la capacité qu'elle paramètre.
+skinparam style strictuml
+skinparam sequenceMessageAlign left
+hide footbox
+title Ouvrir la fenêtre de logique d'un afficheur
+
+actor "Opérateur" as op
+
+box "plan_window" #F4F6FA
+    participant "planView : PlanView" as view <<View>>
+    participant "planWindow : PlanWindow" as win <<View>>
+end box
+
+box "widget_logic_dialog" #F2F7F2
+    participant "dialogViewModel : WidgetLogicDialogViewModel" as dvm <<ViewModel>>
+    participant "dialog : WidgetLogicDialogView" as dlg <<View>>
+end box
+
+box "logic_pages" #F7F2F8
+    participant "pageFactory : IPageViewModelFactory" as pf
+    participant "page : StateChannelsPageViewModel" as page <<ViewModel>>
+end box
+
+box "valve_control_widget" #FAF4F0
+    participant "viewModel : ValveControlWidgetViewModel" as wvm <<ViewModel>>
+end box
+
+op -> view : double-clic sur l'afficheur (mode édition)
+activate view
+view -> view : isConfigurable(item)\n(dynamic_cast<ILogicWidget*>)
+view -> win : <<signal>> configureRequested(item)
+activate win
+win -> dvm ** : <<create>> (viewModel, fabriques de pages)
+win -> dlg ** : <<create>> (dialogViewModel, fabriques de vues)
+activate dlg
+dlg -> dvm : pageViewModels()
+activate dvm
+loop pour chaque fabrique de page
+    dvm -> pf : isRelevantFor(logicWidget)
+    activate pf
+    pf -> pf : dynamic_cast<const IStateChannelReader*>
+    pf --> dvm : bool
+    deactivate pf
+    opt l'afficheur a la capacité
+        dvm -> pf : createViewModel(logicWidget, this)
+        activate pf
+        pf -> page ** : <<create>> (presenter, viewModel, parent)
+        activate page
+        page -> wvm : getStateChannelParameters()
+        activate wvm
+        wvm --> page : Ok(copie des paramètres)
+        deactivate wvm
+        deactivate page
+        pf --> dvm : Ok(page)
+        deactivate pf
+    end
+end
+dvm --> dlg : Ok(pages)
+deactivate dvm
+dlg -> dlg : crée la vue de chaque page\n(IPageViewFactory)
+deactivate dlg
+win -> dlg : open()
+deactivate win
+deactivate view
+@enduml
