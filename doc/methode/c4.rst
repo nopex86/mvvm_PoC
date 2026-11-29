@@ -1,4 +1,92 @@
 Le modèle C4
 ================================================================
 
-.. note:: Page à rédiger.
+Le modèle C4, proposé par Simon Brown, décrit un logiciel en quatre niveaux de zoom,
+chacun pour un public différent :
+
+#. **Contexte** : le système, ses utilisateurs et les systèmes avec lesquels il
+   échange ;
+#. **Conteneurs** : les applications et les stockages qui composent le système ;
+#. **Composants** : les briques d'un conteneur et leurs dépendances ;
+#. **Code** : l'organisation interne d'un composant (classes, interfaces).
+
+Chaque niveau se lit sans le suivant : on descend d'un niveau seulement quand on a
+besoin du détail.
+
+Dans ce PoC
+------------------------------------------------
+
+Je n'ai adopté C4 qu'en cours de route (:doc:`demarche`) : les niveaux n'ont pas tous
+été traités de la même façon.
+
+Niveaux 1 et 2 : contexte et conteneurs
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Ils ne sont pas dessinés. Le PoC n'a qu'un conteneur, l'application opérateur, et
+son contexte (l'opérateur, le banc, la carte d'acquisition) est simulé dans le même
+processus. Ces deux niveaux prendront leur sens avec le logiciel complet, quand le
+cœur d'acquisition, l'IHM et le banc seront des éléments distincts.
+
+Niveau 3 : composants
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+C'est le niveau qui a le plus servi. Il existe en deux versions, présentées dans
+:doc:`../architecture/index` :
+
+- le **C3 fait main**, en PlantUML : il range les composants par couche et explique
+  les intentions (notes, dépendances privées) ;
+- le **C3 généré** par CMake : ce que les ``CMakeLists.txt`` déclarent vraiment.
+
+Le C3 fait main porte la date de sa dernière synchronisation. Si le C3 généré a
+changé depuis (``git log`` sur ``doc-gen/cmake/targets_reduced.dot``), les deux
+sont comparés à la main et le C3 fait main est mis à jour
+(:doc:`../adr/0025-organisation-du-depot`). Aucun script ne les compare : ce serait
+du code à maintenir.
+
+Niveau 4 : code
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Entièrement généré : un diagramme de classes et un diagramme de possession par
+composant (clang-uml), sur chaque page de :doc:`../architecture/index`. Les
+diagrammes ne sont jamais dessinés à la main, donc jamais en retard sur le code.
+
+La méthode visée
+------------------------------------------------
+
+Le PoC a été conçu à l'envers : classes d'abord, composants ensuite. La méthode que
+j'en tire pour les prochaines architectures part du niveau 3 :
+
+#. **Dessiner le C3 à la main**, en PlantUML : les composants, leurs dépendances,
+   les interfaces qui les séparent. C'est le premier diagramme, et le support des
+   discussions de conception.
+#. **Le traduire en composants CMake** : une cible par composant, avec les
+   dépendances du C3. L'architecture devient vérifiée par la compilation.
+#. **Concevoir chaque composant par ses en-têtes** : interfaces et classes
+   publiques, commentées au format Doxygen. Le diagramme de classes du composant
+   existe dès que ses en-têtes existent : on le génère, on le relit, on corrige
+   les en-têtes.
+#. **Écrire les implémentations**, puis régénérer les diagrammes pour vérifier que
+   le résultat correspond à la conception.
+#. **Faire évoluer** : une décision d'architecture modifie d'abord le C3 fait main
+   et un ADR, puis les ``CMakeLists.txt`` ; le C3 généré confirme le changement.
+
+Les niveaux 1 et 2 viendront au-dessus quand le système aura plusieurs conteneurs.
+Pour les niveaux 3 et 4, l'ensemble forme une documentation qui se lit de haut en
+bas : un nouveau développeur découvre les couches, puis les composants, puis les
+classes d'un composant, puis la référence de l'API d'une classe.
+
+Compromis
+------------------------------------------------
+
+- **Le C3 fait main peut dériver** : la date de synchronisation le signale, mais
+  rien ne l'empêche. C'est le prix d'un diagramme qui dit une intention.
+- **Les diagrammes générés montrent tout** : sur un gros composant, ils deviennent
+  chargés, et c'est le découpage du composant qu'il faut revoir plutôt que le
+  diagramme.
+- **La génération est longue** (une dizaine de minutes pour tout le projet) : elle
+  se lance à la demande, pas à chaque compilation.
+
+Décisions liées : :doc:`../adr/0015-workflow-de-documentation-vise`,
+:doc:`../adr/0016-decoupage-en-composants-cmake`,
+:doc:`../adr/0020-diagrammes-generes-depuis-le-code`,
+:doc:`../adr/0025-organisation-du-depot`.
