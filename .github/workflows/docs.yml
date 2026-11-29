@@ -29,6 +29,8 @@ concurrency:
 env:
   # Version fixée : celle d'Ubuntu (1.9.x) ne gère pas Mermaid.
   DOXYGEN_VERSION: "1.17.0"
+  # PlantUML dessine les .puml (clang-uml, C3, séquences) à la construction du site (ADR-0027).
+  PLANTUML_VERSION: "1.2026.10"
 
 jobs:
   build:
@@ -49,6 +51,13 @@ jobs:
             | tar -xz -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/doxygen-${DOXYGEN_VERSION}/bin" >> "$GITHUB_PATH"
 
+      - name: PlantUML (Java est déjà installé sur la VM)
+        run: |
+          jar="$RUNNER_TEMP/plantuml.jar"
+          curl -fsSL -o "$jar" \
+            "https://github.com/plantuml/plantuml/releases/download/v${PLANTUML_VERSION}/plantuml-${PLANTUML_VERSION}.jar"
+          echo "PLANTUML=java -Djava.awt.headless=true -DPLANTUML_LIMIT_SIZE=16384 -jar $jar" >> "$GITHUB_ENV"
+
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -65,7 +74,13 @@ jobs:
           doxygen doc/Doxyfile
 
       - name: Site Sphinx (build/site, avec api/)
-        run: sphinx-build -W --keep-going -b html doc build/site
+        # Les avertissements sont aussi publiés en annotations du run (visibles sans ouvrir les logs).
+        run: |
+          status=0
+          touch "$RUNNER_TEMP/sphinx-warnings.txt"
+          sphinx-build -W --keep-going -w "$RUNNER_TEMP/sphinx-warnings.txt" -b html doc build/site || status=$?
+          while IFS= read -r line; do echo "::warning title=Sphinx::$line"; done < "$RUNNER_TEMP/sphinx-warnings.txt"
+          exit $status
 
       - uses: actions/configure-pages@v5
 

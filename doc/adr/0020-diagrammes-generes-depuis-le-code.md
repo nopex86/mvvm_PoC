@@ -1,6 +1,6 @@
 # ADR-0020 — Diagrammes générés depuis le code, doc/ archivé, pas de scripts maison
 
-- **Statut :** Acceptée, remplacée en partie par ADR-0021 et ADR-0025
+- **Statut :** Acceptée, remplacée en partie par ADR-0021, ADR-0025 et ADR-0027
 - **Date :** 2026-11-28
 
 ## Contexte

@@ -21,20 +21,24 @@ Site du projet : <https://nopex86.github.io/mvvm_PoC/> (référence de l'API Dox
 ├── components/               Un dossier par composant (voir ci-dessous)
 ├── doc/                      Documentation faite main et source du site Sphinx
 │   ├── conf.py               Configuration Sphinx
-│   ├── index.rst             Page d'accueil du site
 │   ├── requirements.txt      Paquets Python du site (installés sur la VM GitHub)
+│   ├── index.rst             Page d'accueil du site
+│   ├── poc/                  Partie « Le PoC » (questions, limites)
+│   ├── architecture/         Partie « L'architecture » et C3 fait main (c3_components.puml),
+│   │   └── composants/         synchronisé avec le C3 généré ; une page par composant
+│   ├── methode/              Partie « La méthode » (outils, C4, retour d'expérience, maquette)
+│   ├── decisions.rst         Sommaire des ADR dans le site
+│   ├── adr/                  Décisions d'architecture, en Markdown (index : README.md du dossier)
 │   ├── Doxyfile              Configuration Doxygen (référence de l'API, /api/ du site)
-│   ├── api-mainpage.md       Page d'accueil du site Doxygen
-│   ├── adr/                  Décisions d'architecture (index : README.md du dossier)
-│   └── architecture/         C3 fait main (c3_components.puml + .png), synchronisé avec le C3 généré
+│   └── api-mainpage.md       Page d'accueil du site Doxygen
 └── doc-gen/                  Documentation générée depuis le code (ne pas éditer)
     ├── clang-uml.yml.in        Configuration clang-uml (modèles de diagramme par composant)
     ├── CMakeGraphVizOptions.cmake  Options du graphe des cibles CMake
-    ├── clang-uml/              <composant>.puml|png, <composant>_ownership.puml|png, velaryon_packages
-    └── cmake/                  targets.dot (complet), targets_reduced.dot, targets.png (C3 généré)
+    ├── clang-uml/              <composant>.puml, <composant>_ownership.puml, velaryon_packages.puml
+    └── cmake/                  targets.dot (complet), targets_reduced.dot (C3 généré)
 ```
 
-Non versionnés (voir `.gitignore`) : `build/` (dossiers de build des presets), `.cache/` (index clangd), `.aisource/` (sources de travail locales : anciens diagrammes, maquette PySide6, notes).
+Non versionnés (voir `.gitignore`) : `build/` (dossiers de build des presets, site généré), `.cache/` (index clangd), `.aisource/` (sources de travail locales : anciens diagrammes, maquette PySide6, notes), et les PNG des diagrammes produits en local (le site les dessine en SVG à partir des sources).
 
 ### Composants
 
@@ -75,8 +79,10 @@ components/<composant>/
   1. créer `components/<composant>/` selon l'organisation ci-dessus ;
   2. l'ajouter à `VELARYON_COMPONENTS` dans le `CMakeLists.txt` principal (après ses dépendances) ;
   3. terminer son `CMakeLists.txt` par `add_component_header_check(<composant>)` puis `add_component_docs(<composant>)` ;
-  4. pour un composant d'IHM, ajouter une démo avec `velaryon_add_demo`.
+  4. pour un composant d'IHM, ajouter une démo avec `velaryon_add_demo` ;
+  5. créer sa page `doc/architecture/composants/<composant>.rst` (rôle, diagrammes de `doc-gen/`).
 - Toute décision d'architecture ou de conception est consignée dans un ADR (`doc/adr/`).
+- Documentation : les pages sont en reStructuredText, les ADR en Markdown. Un diagramme est versionné sous forme de source (`.puml`, `.dot`) et dessiné en SVG par le site ; les croquis et captures d'écran sont des PNG (ADR-0027).
 
 ## Commandes
 
@@ -98,7 +104,7 @@ Outils de la doc générée : clang-uml, Java + plantuml.jar, Graphviz (`dot`, `
 
 ## Documentation
 
-- **Référence : le code** et ses diagrammes générés dans `doc-gen/` (ADR-0020, ADR-0022) : à régénérer après toute modification de code.
+- **Référence : le code** et ses diagrammes générés dans `doc-gen/` (ADR-0020, ADR-0022) : à régénérer après toute modification de code et à commiter (seules les sources `.puml` / `.dot` sont versionnées, ADR-0027).
 - **C3 fait main** : `doc/architecture/c3_components.puml`, à garder synchronisé avec le C3 généré (`doc-gen/cmake/targets_reduced.dot`) ; voir ADR-0025.
 - **Décisions** : `doc/adr/` (index : `doc/adr/README.md`).
-- **Site** : généré et publié par GitHub Actions à chaque push sur `main` (ADR-0026) ; rien à installer en local. Pour voir la référence de l'API en local : `doxygen doc/Doxyfile` depuis la racine, puis ouvrir `build/doxygen/api/index.html`.
+- **Site** : généré et publié par GitHub Actions à chaque push sur `main` (ADR-0026, ADR-0027), diagrammes compris ; rien à installer en local. Les avertissements de Sphinx apparaissent en annotations du run. Pour voir la référence de l'API en local : `doxygen doc/Doxyfile` depuis la racine, puis ouvrir `build/doxygen/api/index.html`.

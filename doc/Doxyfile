@@ -3,8 +3,8 @@
 # Chemins relatifs à la racine du dépôt : lancer « doxygen doc/Doxyfile » depuis la racine.
 
 PROJECT_NAME           = Velaryon
-PROJECT_BRIEF          = "MVVM PoC, C++20 / Qt 6 — API reference"
-OUTPUT_LANGUAGE        = English
+PROJECT_BRIEF          = "PoC MVVM C++20 / Qt 6 — référence de l'API"
+OUTPUT_LANGUAGE        = French
 
 # --- Entrées ---------------------------------------------------------------
 INPUT                  = doc/api-mainpage.md components apps

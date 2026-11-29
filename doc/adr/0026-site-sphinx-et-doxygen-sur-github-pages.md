@@ -1,6 +1,6 @@
 # ADR-0026 — Site du projet : Sphinx et Doxygen liés, générés sur GitHub
 
-- **Statut :** Acceptée
+- **Statut :** Acceptée, remplacée en partie par ADR-0027
 - **Date :** 2026-11-29
 
 ## Contexte

@@ -12,3 +12,8 @@ build/
 
 # Python
 __pycache__/
+
+# Images des diagrammes : dessinées en SVG par le site à partir des sources versionnées
+# (.puml, .dot) ; les PNG produits en local servent seulement à la relecture (ADR-0027).
+doc-gen/**/*.png
+doc/architecture/*.png

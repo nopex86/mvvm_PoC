@@ -23,10 +23,11 @@ Une décision par fichier ; une décision qui change est remplacée par un nouve
 | [0017](0017-namespace-egal-composant.md) | Namespace = composant, arborescence par composant | Acceptée |
 | [0018](0018-facades-d-assemblage.md) | Façades d'assemblage et registre en composant d'interface | Acceptée |
 | [0019](0019-garde-fous-d-architecture.md) | Garde-fous d'architecture et démos des composants d'IHM | Acceptée, remplacée en partie par ADR-0020 et ADR-0021 |
-| [0020](0020-diagrammes-generes-depuis-le-code.md) | Diagrammes générés depuis le code, doc/ archivé, pas de scripts maison | Acceptée, remplacée en partie par ADR-0021 et ADR-0025 |
+| [0020](0020-diagrammes-generes-depuis-le-code.md) | Diagrammes générés depuis le code, doc/ archivé, pas de scripts maison | Acceptée, remplacée en partie par ADR-0021, ADR-0025 et ADR-0027 |
 | [0021](0021-retrait-de-la-verification-des-en-tetes.md) | Retrait de la vérification automatique des en-têtes | Acceptée, remplacée en partie par ADR-0023 |
 | [0022](0022-diagrammes-par-composant.md) | Diagrammes générés par composant, à partir de modèles | Acceptée, remplacée en partie par ADR-0023 |
 | [0023](0023-controle-des-en-tetes-par-composant.md) | Contrôle des en-têtes publics par composant (modèle « headersclean » de Qt) | Acceptée |
 | [0024](0024-ownership-inter-composants-et-graphe-reduit.md) | Ownership vers les autres composants et graphe des composants réduit | Acceptée |
-| [0025](0025-organisation-du-depot.md) | Organisation du dépôt, emplacement des ADR et synchronisation du C3 | Acceptée |
-| [0026](0026-site-sphinx-et-doxygen-sur-github-pages.md) | Site du projet : Sphinx et Doxygen liés, générés sur GitHub | Acceptée |
+| [0025](0025-organisation-du-depot.md) | Organisation du dépôt, emplacement des ADR et synchronisation du C3 | Acceptée, remplacée en partie par ADR-0027 |
+| [0026](0026-site-sphinx-et-doxygen-sur-github-pages.md) | Site du projet : Sphinx et Doxygen liés, générés sur GitHub | Acceptée, remplacée en partie par ADR-0027 |
+| [0027](0027-documentation-redigee-et-diagrammes-dessines-par-le-site.md) | Documentation rédigée, diagrammes dessinés par le site | Acceptée |

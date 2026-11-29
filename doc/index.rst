@@ -1,12 +1,18 @@
-Velaryon — MVVM PoC, C++20 / Qt 6
-=================================
+Velaryon — PoC MVVM C++20 / Qt 6
+================================================
 
-Proof of concept of the operator HMI of a liquid-propellant rocket engine test
-bench: an editable layout of displays, fed by a simulated bench. MVVM architecture
-split into CMake components.
+Preuve de concept de l'IHM opérateur d'un banc d'essai de moteur-fusée à ergols
+liquides : un plan d'afficheurs éditable, alimenté par un banc simulé. Architecture
+MVVM découpée en composants CMake.
 
-The written documentation (components, architecture decisions, method) is coming.
+- `Référence de l'API (Doxygen) <api/index.html>`_ : classes, fichiers, graphes
+  d'inclusion, d'héritage et de collaboration, code source navigable.
+- `Dépôt GitHub <https://github.com/nopex86/mvvm_PoC>`_
 
-- `API reference (Doxygen) <api/index.html>`_: classes, files, include,
-  inheritance and collaboration graphs, browsable source code.
-- `GitHub repository <https://github.com/nopex86/mvvm_PoC>`_
+.. toctree::
+   :maxdepth: 2
+
+   poc/index
+   architecture/index
+   methode/index
+   decisions
