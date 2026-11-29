@@ -24,6 +24,7 @@ Le projet veut un site public : une documentation rédigée (présentation du Po
 - **Générer le site par CMake** (`doxygen_add_docs`, cible `site`) : demanderait Qt sur la VM, plusieurs minutes à chaque push.
 - **Régénérer les diagrammes clang-uml sur la VM** : demande Qt et une base de compilation ; plus de 10 minutes par push.
 - **Graphes Doxygen en PNG** : pas de zoom ni de déplacement dans les grands graphes.
+- **Interface en français** : la traduction française de Doxygen n'est plus à jour depuis la 1.9.5, des phrases restaient en anglais.
 - **Graphes de classes au style Doxygen par défaut** (boîtes avec le seul nom de la classe) : ne montrent pas les membres.
 
 ## Conséquences et compromis
@@ -34,5 +35,6 @@ Le projet veut un site public : une documentation rédigée (présentation du Po
 - Les graphes d'appels de Doxygen viennent de son propre analyseur, pas d'un compilateur : ils peuvent manquer des appels (templates, lambdas, signaux et slots de Qt).
 - Le style UML agrandit les graphes, surtout ceux de collaboration (chaque classe liée est détaillée), et recoupe en partie les diagrammes de clang-uml.
 - Mermaid demande Internet pour être affiché (CDN) ; le zoom des SVG interactifs repose sur le JavaScript du site.
-- Doxygen 1.17 n'a pas fini sa traduction française : certaines phrases du site Doxygen restent en anglais (avertissement à chaque génération).
+- Les noms de classe sont affichés sans leur namespace (`HIDE_SCOPE_NAMES`), sur les pages comme dans les graphes : deux classes de même nom dans des namespaces différents (par exemple `core::Result` et un `Result` de `logic_pages`) ne se distinguent plus qu'en suivant le lien ou dans l'arborescence.
+- L'interface des deux sites est en anglais (`OUTPUT_LANGUAGE`, `language`) ; les commentaires Doxygen du code restent en français tant qu'ils ne sont pas traduits, d'où un site mixte.
 - GitHub Pages et les minutes de GitHub Actions sont gratuits pour un dépôt public ; un dépôt privé demanderait un abonnement payant.

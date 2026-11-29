@@ -1,5 +1,5 @@
-# Velaryon — référence de l'API
+# Velaryon — API reference
 
-Référence générée depuis le code des composants et de l'application : classes, fichiers, graphes d'inclusion, d'héritage et de collaboration, code source navigable.
+Reference generated from the code of the components and the application: classes, files, include, inheritance and collaboration graphs, browsable source code.
 
-[Retour au site du projet](../index.html)
+[Back to the project site](../index.html)

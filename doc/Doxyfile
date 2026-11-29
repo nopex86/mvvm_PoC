@@ -3,8 +3,8 @@
 # Chemins relatifs à la racine du dépôt : lancer « doxygen doc/Doxyfile » depuis la racine.
 
 PROJECT_NAME           = Velaryon
-PROJECT_BRIEF          = "PoC MVVM C++20 / Qt 6 — référence de l'API"
-OUTPUT_LANGUAGE        = French
+PROJECT_BRIEF          = "MVVM PoC, C++20 / Qt 6 — API reference"
+OUTPUT_LANGUAGE        = English
 
 # --- Entrées ---------------------------------------------------------------
 INPUT                  = doc/api-mainpage.md components apps
@@ -21,6 +21,9 @@ EXTRACT_PRIVATE        = YES
 EXTRACT_STATIC         = YES
 EXTRACT_ANON_NSPACES   = YES
 SOURCE_BROWSER         = YES
+# Noms de classe sans leur namespace (pages et graphes) : plus lisible ; le namespace
+# reste dans l'arborescence et le fil d'Ariane.
+HIDE_SCOPE_NAMES       = YES
 
 # Macros Qt sans effet sur la structure (signals/slots sont reconnus par Doxygen).
 MACRO_EXPANSION        = YES

@@ -4,10 +4,10 @@
 
 project = "Velaryon"
 author = "Velaryon"
-language = "fr"
+language = "en"
 
 html_theme = "furo"
-html_title = "Velaryon — PoC MVVM C++20 / Qt 6"
+html_title = "Velaryon — MVVM PoC, C++20 / Qt 6"
 
 # Copie le contenu de build/doxygen (le dossier api/) à la racine du site.
 html_extra_path = ["../build/doxygen"]
