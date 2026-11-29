@@ -1,0 +1,149 @@
+@startuml
+title widget_logic_dialog : classes, héritage, dépendances
+skinparam classAttributeIconSize 0
+package [view_model_provider_interface] as C_0014706446750463686184 {
+abstract "IViewModelProvider" as C_0003399075516688948670
+abstract C_0003399075516688948670 {
+#IViewModelProvider() = default : void
+#IViewModelProvider(const IViewModelProvider &) = default : void
++~IViewModelProvider() constexpr = default : void
+..
+#operator=(const IViewModelProvider &) constexpr = default : IViewModelProvider &
+..
+{abstract} +viewModel() const = 0 : QObject *
+__
+}
+}
+package [widget_logic_dialog] as C_0008745647667020153407 {
+package [page_interface] as C_0015293199588921802924 {
+abstract "BasePageViewModel" as C_0007602731454258568732
+abstract C_0007602731454258568732 {
++BasePageViewModel(QObject * parent = nullptr) : void
++~BasePageViewModel() = default : void
+..
+{abstract} +apply() = 0 : core::Result<bool,QString>
++metaObject() const : const QMetaObject *
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
+{abstract} +title() const = 0 : QString
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
+__
+{static} +staticMetaObject : const QMetaObject
+}
+class "BasePageView" as C_0008998680845617447743
+class C_0008998680845617447743 {
+#BasePageView(BasePageViewModel & viewModel, QWidget * parent = nullptr) : void
++~BasePageView() = default : void
+..
+#addContentWidget(QWidget & widget) : void
+#clearContent() : void
++metaObject() const : const QMetaObject *
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
++sizeHint() const : QSize
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
++viewModel() const : BasePageViewModel *
+__
+-m_contentLayout : QPointer<QVBoxLayout>
+-m_viewModel : QPointer<BasePageViewModel>
+{static} +staticMetaObject : const QMetaObject
+}
+abstract "IPageViewModelFactory" as C_0002768286463148677440
+abstract C_0002768286463148677440 {
+#IPageViewModelFactory() = default : void
+#IPageViewModelFactory(const IPageViewModelFactory &) = default : void
++~IPageViewModelFactory() constexpr = default : void
+..
+#operator=(const IPageViewModelFactory &) constexpr = default : IPageViewModelFactory &
+..
+{abstract} +createViewModel(ILogicWidget & logicWidget, QObject * parent) const = 0 : core::Result<QPointer<BasePageViewModel>,QString>
+{abstract} +isRelevantFor(const ILogicWidget & logicWidget) const = 0 : bool
+__
+}
+abstract "IPageViewFactory" as C_0010944639211073056273
+abstract C_0010944639211073056273 {
+#IPageViewFactory() = default : void
+#IPageViewFactory(const IPageViewFactory &) = default : void
++~IPageViewFactory() constexpr = default : void
+..
+#operator=(const IPageViewFactory &) constexpr = default : IPageViewFactory &
+..
+{abstract} +createView(BasePageViewModel & page, QWidget * parent) const = 0 : core::Result<QPointer<BasePageView>,QString>
+{abstract} +isRelevantFor(const BasePageViewModel & page) const = 0 : bool
+__
+}
+}
+class "WidgetLogicDialogViewModel" as C_0002148323405430620367
+class C_0002148323405430620367 {
++WidgetLogicDialogViewModel(QObject & logicWidget, PageViewModelFactoryList pageFactoryList, QObject * parent = nullptr) : void
++~WidgetLogicDialogViewModel() = default : void
+..
++applyAll() : core::Result<bool,QString>
+{static} +isEditable(const QObject & object) : bool
++metaObject() const : const QMetaObject *
++pageViewModels() : core::Result<QList<BasePageViewModel *>,QString>
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
+__
+-m_logicWidget : QPointer<QObject>
+-m_pageFactoryList : PageViewModelFactoryList
+-m_pageViewModels : QList<QPointer<BasePageViewModel>>
+-m_pagesBuilt : bool
+{static} +staticMetaObject : const QMetaObject
+}
+class "WidgetLogicDialogView" as C_0010348544984727984658
+class C_0010348544984727984658 {
++WidgetLogicDialogView(WidgetLogicDialogViewModel & widgetLogicDialogViewModel, const PageViewFactoryList & pageViewFactoryList, QWidget * parent = nullptr) : void
++~WidgetLogicDialogView() = default : void
+..
+-addErrorPage(const QString & title, const QString & message) : void
+-addPage(const QString & title, QWidget & page) : void
+-applyChanges() : bool
+-buildPages(const PageViewFactoryList & pageViewFactoryList) : void
++metaObject() const : const QMetaObject *
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
++viewModel() const : WidgetLogicDialogViewModel *
+__
+-m_pageList : QPointer<QListWidget>
+-m_pageStack : QPointer<QStackedWidget>
+-m_widgetLogicDialogViewModel : QPointer<WidgetLogicDialogViewModel>
+{static} +staticMetaObject : const QMetaObject
+}
+}
+package [logic_widget_interface] as C_0012349092111907315056 {
+class "ILogicWidget" as C_0007097241367944324291
+class C_0007097241367944324291 {
+#ILogicWidget() = default : void
+#ILogicWidget(const ILogicWidget &) = default : void
++~ILogicWidget() constexpr = default : void
+..
+#operator=(const ILogicWidget &) constexpr = default : ILogicWidget &
+__
+}
+}
+C_0008998680845617447743 ..> C_0007602731454258568732
+C_0003399075516688948670 <|-- C_0008998680845617447743
+C_0002768286463148677440 ..> C_0007097241367944324291
+C_0002768286463148677440 ..> C_0007602731454258568732
+C_0010944639211073056273 ..> C_0007602731454258568732
+C_0010944639211073056273 ..> C_0008998680845617447743
+C_0002148323405430620367 ..> C_0002768286463148677440
+C_0002148323405430620367 ..> C_0007602731454258568732
+C_0010348544984727984658 ..> C_0002148323405430620367
+C_0010348544984727984658 ..> C_0010944639211073056273
+C_0003399075516688948670 <|-- C_0010348544984727984658
+
+'Generated with clang-uml, version 0.6.3
+'LLVM version clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+@enduml

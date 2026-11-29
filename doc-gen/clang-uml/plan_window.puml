@@ -1,0 +1,455 @@
+@startuml
+title plan_window : classes, héritage, dépendances
+skinparam classAttributeIconSize 0
+package [plan_widget_interface] as C_0011612595339743335637 {
+abstract "IPlanWidgetFactory" as C_0009133636581255944651
+abstract C_0009133636581255944651 {
+#IPlanWidgetFactory() = default : void
+#IPlanWidgetFactory(const IPlanWidgetFactory &) = default : void
++~IPlanWidgetFactory() constexpr = default : void
+..
+#operator=(const IPlanWidgetFactory &) constexpr = default : IPlanWidgetFactory &
+..
+{abstract} +createPreviewView() = 0 : core::Result<std::unique_ptr<QWidget>,QString>
+{abstract} +createWidget() = 0 : core::Result<std::unique_ptr<QWidget>,QString>
+{abstract} +defaultSize() const = 0 : QSizeF
+{abstract} +displayName() const = 0 : QString
+{abstract} +typeId() const = 0 : QString
+__
+}
+}
+package [plan_widget_registry_interface] as C_0006836048341900749453 {
+abstract "IPlanWidgetFactoryRegistry" as C_0014991219616974206852
+abstract C_0014991219616974206852 {
+#IPlanWidgetFactoryRegistry() = default : void
+#IPlanWidgetFactoryRegistry(const IPlanWidgetFactoryRegistry &) = default : void
++~IPlanWidgetFactoryRegistry() constexpr = default : void
+..
+#operator=(const IPlanWidgetFactoryRegistry &) constexpr = default : IPlanWidgetFactoryRegistry &
+..
+{abstract} +factories() const = 0 : std::vector<std::shared_ptr<IPlanWidgetFactory>>
+{abstract} +factory(const QString & typeId) const = 0 : core::Result<std::shared_ptr<IPlanWidgetFactory>,QString>
+__
+}
+abstract "IPlanWidgetFactoryRegistrar" as C_0002387556973201177066
+abstract C_0002387556973201177066 {
+#IPlanWidgetFactoryRegistrar() = default : void
+#IPlanWidgetFactoryRegistrar(const IPlanWidgetFactoryRegistrar &) = default : void
++~IPlanWidgetFactoryRegistrar() constexpr = default : void
+..
+#operator=(const IPlanWidgetFactoryRegistrar &) constexpr = default : IPlanWidgetFactoryRegistrar &
+..
+{abstract} +registerFactory(std::shared_ptr<IPlanWidgetFactory> factory) = 0 : core::Result<bool,QString>
+__
+}
+}
+package [plan_window] as C_0010660631128032660621 {
+package [overlay] as C_0003251963357535855803 {
+package [palette] as C_0001205850959146868338 {
+class "WidgetPalette" as C_0009536548650192372869
+class C_0009536548650192372869 {
++WidgetPalette(const plan_widget_registry_interface::IPlanWidgetFactoryRegistry & factoryRegistry, QWidget * parent = nullptr) : void
++~WidgetPalette() = default : void
+..
+#dragEnterEvent(QDragEnterEvent * event) : void
+#dragMoveEvent(QDragMoveEvent * event) : void
+#dropEvent(QDropEvent * event) : void
++metaObject() const : const QMetaObject *
+#mousePressEvent(QMouseEvent * event) : void
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
+#wheelEvent(QWheelEvent * event) : void
+__
+{static} +PANEL_WIDTH : const int
+{static} +PREVIEW_WIDTH : const int
+{static} +staticMetaObject : const QMetaObject
+}
+class "PaletteItem" as C_0011879939153947966362
+class C_0011879939153947966362 {
++PaletteItem(const QString & typeId, const QString & displayName, const QPixmap & preview, QWidget * parent = nullptr) : void
++~PaletteItem() = default : void
+..
++metaObject() const : const QMetaObject *
+#mouseMoveEvent(QMouseEvent * event) : void
+#mousePressEvent(QMouseEvent * event) : void
+#mouseReleaseEvent(QMouseEvent * event) : void
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
+__
+-m_pressPos : std::optional<QPoint>
+-m_typeId : QString
+{static} +staticMetaObject : const QMetaObject
+}
+}
+class "EditOverlay" as C_0017495735540160472349
+class C_0017495735540160472349 {
++EditOverlay(plan::PlanView & view, plan::PlanViewModel & planViewModel, const plan_widget_registry_interface::IPlanWidgetFactoryRegistry & factoryRegistry) : void
++~EditOverlay() = default : void
+..
+-isPaletteShown() const : bool
++metaObject() const : const QMetaObject *
+-onEditModeChanged(bool enabled) : void
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
++relayout() : void
++setPaletteOpen(bool opened) : void
++togglePalette() : void
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
+__
+{static} +MARGIN : const int
+-m_editButton : QPointer<QPushButton>
+-m_palette : QPointer<palette::WidgetPalette>
+-m_paletteOpen : bool
+-m_panelButton : QPointer<QPushButton>
+-m_planViewModel : QPointer<plan::PlanViewModel>
+-m_view : QPointer<plan::PlanView>
+{static} +staticMetaObject : const QMetaObject
+}
+}
+package [plan] as C_0009874652568055934666 {
+package [layout_store_interface] as C_0008838029473187511906 {
+class "PlacedWidget" as C_0010364020888777554287
+class C_0010364020888777554287 {
+__
++geometry : QRectF
++id : std::uint64_t
++typeId : QString
+}
+class "PlanLayout" as C_0005253859234516430887
+class C_0005253859234516430887 {
+__
++displayFrame : std::optional<QRectF>
++widgets : std::vector<PlacedWidget>
+}
+abstract "IPlanLayoutStore" as C_0012815599107874191893
+abstract C_0012815599107874191893 {
+#IPlanLayoutStore() = default : void
+#IPlanLayoutStore(const IPlanLayoutStore &) = default : void
++~IPlanLayoutStore() constexpr = default : void
+..
+#operator=(const IPlanLayoutStore &) constexpr = default : IPlanLayoutStore &
+..
+{abstract} +load() = 0 : core::Result<PlanLayout,QString>
+{abstract} +save(const PlanLayout & layout) = 0 : core::Result<bool,QString>
+__
+}
+}
+class "PlanViewModel" as C_0009225775402377115941
+class C_0009225775402377115941 {
++PlanViewModel(std::shared_ptr<IPlanWidgetFactoryRegistry> factoryRegistry, std::shared_ptr<IPlanLayoutStore> layoutStore, QObject * parent = nullptr) : void
++~PlanViewModel() = default : void
+..
++addWidget(const QString & typeId, const QPointF & center) : core::Result<std::uint64_t,QString>
++bringForward(std::uint64_t id) : void
++bringToFront(std::uint64_t id) : void
++canBringForward(std::uint64_t id) const : bool
++canBringToFront(std::uint64_t id) const : bool
++canSendBackward(std::uint64_t id) const : bool
++canSendToBack(std::uint64_t id) const : bool
++displayFrame() const : std::optional<QRectF>
++displayFrameChanged() : void
++editModeChanged(bool enabled) : void
+-find(std::uint64_t id) : PlacedWidget *
++geometryChanged(std::uint64_t id) : void
++isEditMode() const : bool
++layoutReset() : void
++load() : core::Result<bool,QString>
++metaObject() const : const QMetaObject *
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
++removeWidget(std::uint64_t id) : void
++save() : core::Result<bool,QString>
++sendBackward(std::uint64_t id) : void
++sendToBack(std::uint64_t id) : void
++setDisplayFrame(const QRectF & frame) : void
++setEditMode(bool enabled) : void
++setGeometry(std::uint64_t id, const QRectF & geometry) : void
++stackOrderChanged() : void
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
++widget(std::uint64_t id) const : core::Result<PlacedWidget,QString>
++widgetAdded(std::uint64_t id) : void
++widgetRemoved(std::uint64_t id) : void
++widgets() const : const std::vector<PlacedWidget> &
+__
+-m_displayFrame : std::optional<QRectF>
+-m_editMode : bool
+-m_factoryRegistry : std::shared_ptr<IPlanWidgetFactoryRegistry>
+-m_layoutStore : std::shared_ptr<IPlanLayoutStore>
+-m_nextId : std::uint64_t
+-m_widgets : std::vector<PlacedWidget>
+{static} +staticMetaObject : const QMetaObject
+}
+package [editable_item] as C_0013969482663036452364 {
+enum "ResizeHandle" as C_0017299260355556614086
+enum C_0017299260355556614086 {
+TopLeft
+Top
+TopRight
+Left
+Right
+BottomLeft
+Bottom
+BottomRight
+}
+class "ResizeInteraction" as C_0006449660203899085096
+class C_0006449660203899085096 {
++begin(ResizeHandle handle, const QPointF & scenePos, const QRectF & sceneRect) : void
+{static} +cursorFor(std::optional<ResizeHandle> handle) : Qt::CursorShape
++end() : void
++handleAt(const QRectF & rect, double handleSize, const QPointF & pos) const : std::optional<ResizeHandle>
++handleRects(const QRectF & rect, double handleSize) const : std::array<QRectF,RESIZE_HANDLE_COUNT>
++isActive() const : bool
++update(const QPointF & scenePos, const QSizeF & minimumSize) const : QRectF
+__
+-m_activeHandle : std::optional<ResizeHandle>
+-m_pressRect : QRectF
+-m_pressScenePos : QPointF
+}
+class "EditableWidgetItem" as C_0007403339810674004263
+class C_0007403339810674004263 {
++EditableWidgetItem(std::unique_ptr<QWidget> content, const QRectF & geometry, QGraphicsItem * parent = nullptr) : void
++~EditableWidgetItem() = default : void
+..
+-applyInteractionMode() : void
++boundingRect() const : QRectF
++geometryEdited(const QRectF & geometry) : void
+-handleSize() const : double
+#hoverMoveEvent(QGraphicsSceneHoverEvent * event) : void
++isEditMode() const : bool
++metaObject() const : const QMetaObject *
+#mouseMoveEvent(QGraphicsSceneMouseEvent * event) : void
+#mousePressEvent(QGraphicsSceneMouseEvent * event) : void
+#mouseReleaseEvent(QGraphicsSceneMouseEvent * event) : void
++paint(QPainter * painter, const QStyleOptionGraphicsItem * option, QWidget * widget = nullptr) : void
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
++sceneGeometry() const : QRectF
++setEditMode(bool enabled) : void
++setSceneGeometry(const QRectF & geometry) : void
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
++viewModel() const : QObject *
+-viewScale() const : double
+__
+{static} +HANDLE_PX : const double
+{static} +MIN_SIZE : const QSizeF
+-m_editMode : bool
+-m_minimumSize : QSizeF
+-m_moveStartPos : std::optional<QPointF>
+-m_proxy : QPointer<QGraphicsProxyWidget>
+-m_rect : QRectF
+-m_resizeInteraction : ResizeInteraction
+{static} +staticMetaObject : const QMetaObject
+}
+}
+class "PlanView" as C_0008533661793855258424
+class C_0008533661793855258424 {
++PlanView(PlanViewModel & viewModel, std::shared_ptr<IPlanWidgetFactoryRegistry> factoryRegistry, QWidget * parent = nullptr) : void
++~PlanView() = default : void
+..
++configureRequested(QPointer<plan_window::plan::editable_item::EditableWidgetItem> item) : void
+#contextMenuEvent(QContextMenuEvent * event) : void
+#dragEnterEvent(QDragEnterEvent * event) : void
+#dragMoveEvent(QDragMoveEvent * event) : void
+#dropEvent(QDropEvent * event) : void
++errorOccurred(const QString & message) : void
+-fitFrame() : void
+-idAt(const QPoint & pos) const : std::optional<std::uint64_t>
+-isConfigurable(const EditableWidgetItem & item) const : bool
+#keyPressEvent(QKeyEvent * event) : void
++layoutChanged() : void
++metaObject() const : const QMetaObject *
+#mouseDoubleClickEvent(QMouseEvent * event) : void
+-onEditModeChanged(bool enabled) : void
+-onGeometryChanged(std::uint64_t id) : void
+-onLayoutReset() : void
+-onStackOrderChanged() : void
+-onWidgetAdded(std::uint64_t id) : void
+-onWidgetRemoved(std::uint64_t id) : void
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
+#resizeEvent(QResizeEvent * event) : void
+#showEvent(QShowEvent * event) : void
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
++viewModel() const : PlanViewModel *
++visibleSceneRect() const : QRectF
+#wheelEvent(QWheelEvent * event) : void
+__
+{static} +ZOOM_MAX : const double
+{static} +ZOOM_MIN : const double
+{static} +ZOOM_STEP : const double
+-m_centered : bool
+-m_factoryRegistry : std::shared_ptr<IPlanWidgetFactoryRegistry>
+-m_items : std::unordered_map<std::uint64_t,QPointer<EditableWidgetItem>>
+-m_scene : QPointer<QGraphicsScene>
+-m_viewModel : QPointer<PlanViewModel>
+{static} +staticMetaObject : const QMetaObject
+}
+}
+package [widget_catalog] as C_0012582304239079051197 {
+class "PlanWidgetFactoryRegistry" as C_0015340304438244992783
+class C_0015340304438244992783 {
++PlanWidgetFactoryRegistry() = default : void
+..
++factories() const : std::vector<std::shared_ptr<IPlanWidgetFactory>>
++factory(const QString & typeId) const : core::Result<std::shared_ptr<IPlanWidgetFactory>,QString>
++registerFactory(std::shared_ptr<IPlanWidgetFactory> factory) : core::Result<bool,QString>
+__
+-m_factories : std::vector<std::shared_ptr<IPlanWidgetFactory>>
+}
+}
+class "PlanWindow" as C_0014075577559952657766
+class C_0014075577559952657766 {
++PlanWindow(plan::PlanViewModel & planViewModel, std::shared_ptr<IPlanWidgetFactoryRegistry> factoryRegistry, PageViewModelFactoryList pageViewModelFactories, PageViewFactoryList pageViewFactories, QWidget * parent = nullptr) : void
++~PlanWindow() = default : void
+..
++metaObject() const : const QMetaObject *
+-openLogicDialog(QPointer<plan::editable_item::EditableWidgetItem> item) : void
++planView() : plan::PlanView &
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
+-showError(const QString & message) : void
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
+__
+-m_overlay : QPointer<overlay::EditOverlay>
+-m_pageViewFactories : PageViewFactoryList
+-m_pageViewModelFactories : PageViewModelFactoryList
+-m_planView : QPointer<plan::PlanView>
+{static} +staticMetaObject : const QMetaObject
+}
+}
+package [view_model_provider_interface] as C_0014706446750463686184 {
+abstract "IViewModelProvider" as C_0003399075516688948670
+abstract C_0003399075516688948670 {
+#IViewModelProvider() = default : void
+#IViewModelProvider(const IViewModelProvider &) = default : void
++~IViewModelProvider() constexpr = default : void
+..
+#operator=(const IViewModelProvider &) constexpr = default : IViewModelProvider &
+..
+{abstract} +viewModel() const = 0 : QObject *
+__
+}
+}
+package [logic_widget_interface] as C_0012349092111907315056 {
+class "ILogicWidget" as C_0007097241367944324291
+class C_0007097241367944324291 {
+#ILogicWidget() = default : void
+#ILogicWidget(const ILogicWidget &) = default : void
++~ILogicWidget() constexpr = default : void
+..
+#operator=(const ILogicWidget &) constexpr = default : ILogicWidget &
+__
+}
+}
+package [widget_logic_dialog] as C_0008745647667020153407 {
+package [page_interface] as C_0015293199588921802924 {
+abstract "BasePageViewModel" as C_0007602731454258568732
+abstract C_0007602731454258568732 {
++BasePageViewModel(QObject * parent = nullptr) : void
++~BasePageViewModel() = default : void
+..
+{abstract} +apply() = 0 : core::Result<bool,QString>
++metaObject() const : const QMetaObject *
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
+{abstract} +title() const = 0 : QString
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
+__
+{static} +staticMetaObject : const QMetaObject
+}
+class "BasePageView" as C_0008998680845617447743
+class C_0008998680845617447743 {
+#BasePageView(BasePageViewModel & viewModel, QWidget * parent = nullptr) : void
++~BasePageView() = default : void
+..
+#addContentWidget(QWidget & widget) : void
+#clearContent() : void
++metaObject() const : const QMetaObject *
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
++sizeHint() const : QSize
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
++viewModel() const : BasePageViewModel *
+__
+-m_contentLayout : QPointer<QVBoxLayout>
+-m_viewModel : QPointer<BasePageViewModel>
+{static} +staticMetaObject : const QMetaObject
+}
+abstract "IPageViewFactory" as C_0010944639211073056273
+abstract C_0010944639211073056273 {
+#IPageViewFactory() = default : void
+#IPageViewFactory(const IPageViewFactory &) = default : void
++~IPageViewFactory() constexpr = default : void
+..
+#operator=(const IPageViewFactory &) constexpr = default : IPageViewFactory &
+..
+{abstract} +createView(BasePageViewModel & page, QWidget * parent) const = 0 : core::Result<QPointer<BasePageView>,QString>
+{abstract} +isRelevantFor(const BasePageViewModel & page) const = 0 : bool
+__
+}
+abstract "IPageViewModelFactory" as C_0002768286463148677440
+abstract C_0002768286463148677440 {
+#IPageViewModelFactory() = default : void
+#IPageViewModelFactory(const IPageViewModelFactory &) = default : void
++~IPageViewModelFactory() constexpr = default : void
+..
+#operator=(const IPageViewModelFactory &) constexpr = default : IPageViewModelFactory &
+..
+{abstract} +createViewModel(ILogicWidget & logicWidget, QObject * parent) const = 0 : core::Result<QPointer<BasePageViewModel>,QString>
+{abstract} +isRelevantFor(const ILogicWidget & logicWidget) const = 0 : bool
+__
+}
+}
+}
+C_0014991219616974206852 ..> C_0009133636581255944651
+C_0002387556973201177066 ..> C_0009133636581255944651
+C_0009536548650192372869 ..> C_0014991219616974206852
+C_0017495735540160472349 ..> C_0008533661793855258424
+C_0017495735540160472349 ..> C_0009225775402377115941
+C_0017495735540160472349 ..> C_0014991219616974206852
+C_0012815599107874191893 ..> C_0005253859234516430887
+C_0009225775402377115941 ..> C_0010364020888777554287
+C_0006449660203899085096 ..> C_0017299260355556614086
+C_0003399075516688948670 <|-- C_0007403339810674004263
+C_0008533661793855258424 ..> C_0009225775402377115941
+C_0008533661793855258424 ..> C_0007403339810674004263
+C_0003399075516688948670 <|-- C_0008533661793855258424
+C_0015340304438244992783 ..> C_0009133636581255944651
+C_0014991219616974206852 <|-- C_0015340304438244992783
+C_0002387556973201177066 <|-- C_0015340304438244992783
+C_0014075577559952657766 ..> C_0009225775402377115941
+C_0014075577559952657766 ..> C_0014991219616974206852
+C_0014075577559952657766 ..> C_0002768286463148677440
+C_0014075577559952657766 ..> C_0010944639211073056273
+C_0014075577559952657766 ..> C_0008533661793855258424
+C_0014075577559952657766 ..> C_0007403339810674004263
+C_0008998680845617447743 ..> C_0007602731454258568732
+C_0003399075516688948670 <|-- C_0008998680845617447743
+C_0010944639211073056273 ..> C_0007602731454258568732
+C_0010944639211073056273 ..> C_0008998680845617447743
+C_0002768286463148677440 ..> C_0007097241367944324291
+C_0002768286463148677440 ..> C_0007602731454258568732
+
+'Generated with clang-uml, version 0.6.3
+'LLVM version clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+@enduml

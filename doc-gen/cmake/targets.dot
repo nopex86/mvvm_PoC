@@ -1,0 +1,71 @@
+digraph "Velaryon - composants (C3 généré)" {
+node [ fontsize = "12" ];
+concentrate = true;
+rankdir = TB;
+subgraph clusterLegend {
+  label = "Legend";
+  color = black;
+  edge [ style = invis ];
+  legendNode0 [ label = "Executable", shape = egg ];
+  legendNode1 [ label = "Static Library", shape = octagon ];
+  legendNode2 [ label = "Shared Library", shape = doubleoctagon ];
+  legendNode3 [ label = "Module Library", shape = tripleoctagon ];
+  legendNode4 [ label = "Interface Library", shape = pentagon ];
+  legendNode5 [ label = "Object Library", shape = hexagon ];
+  legendNode6 [ label = "Unknown Library", shape = septagon ];
+  legendNode7 [ label = "Custom Target", shape = box ];
+  legendNode0 -> legendNode1 [ style = solid ];
+  legendNode0 -> legendNode2 [ style = solid ];
+  legendNode0 -> legendNode3;
+  legendNode1 -> legendNode4 [ label = "Interface", style = dashed ];
+  legendNode2 -> legendNode5 [ label = "Private", style = dotted ];
+  legendNode3 -> legendNode6 [ style = solid ];
+  legendNode0 -> legendNode7;
+}
+    "node0" [ label = "VelaryonV3", shape = egg ];
+    "node0" -> "node0"  // VelaryonV3 -> VelaryonV3
+    "node1" [ label = "velaryon_data_simulation\n(velaryon::data_simulation)", shape = octagon ];
+    "node2" [ label = "velaryon_core\n(velaryon::core)", shape = pentagon ];
+    "node1" -> "node2"  // velaryon_data_simulation -> velaryon_core
+    "node3" [ label = "velaryon_data_interface\n(velaryon::data_interface)", shape = pentagon ];
+    "node3" -> "node2" [ style = dashed ] // velaryon_data_interface -> velaryon_core
+    "node1" -> "node3"  // velaryon_data_simulation -> velaryon_data_interface
+    "node4" [ label = "velaryon_logic_pages\n(velaryon::logic_pages)", shape = octagon ];
+    "node4" -> "node2"  // velaryon_logic_pages -> velaryon_core
+    "node4" -> "node3"  // velaryon_logic_pages -> velaryon_data_interface
+    "node5" [ label = "velaryon_data_reader_interface\n(velaryon::data_reader_interface)", shape = pentagon ];
+    "node5" -> "node2" [ style = dashed ] // velaryon_data_reader_interface -> velaryon_core
+    "node4" -> "node5" [ style = dotted ] // velaryon_logic_pages -> velaryon_data_reader_interface
+    "node6" [ label = "velaryon_widget_logic_dialog\n(velaryon::widget_logic_dialog)", shape = octagon ];
+    "node6" -> "node2"  // velaryon_widget_logic_dialog -> velaryon_core
+    "node7" [ label = "velaryon_logic_widget_interface\n(velaryon::logic_widget_interface)", shape = pentagon ];
+    "node6" -> "node7"  // velaryon_widget_logic_dialog -> velaryon_logic_widget_interface
+    "node8" [ label = "velaryon_view_model_provider_interface\n(velaryon::view_model_provider_interface)", shape = pentagon ];
+    "node6" -> "node8"  // velaryon_widget_logic_dialog -> velaryon_view_model_provider_interface
+    "node4" -> "node6"  // velaryon_logic_pages -> velaryon_widget_logic_dialog
+    "node9" [ label = "velaryon_plan_window\n(velaryon::plan_window)", shape = octagon ];
+    "node9" -> "node2"  // velaryon_plan_window -> velaryon_core
+    "node9" -> "node7" [ style = dotted ] // velaryon_plan_window -> velaryon_logic_widget_interface
+    "node10" [ label = "velaryon_plan_widget_interface\n(velaryon::plan_widget_interface)", shape = pentagon ];
+    "node10" -> "node2" [ style = dashed ] // velaryon_plan_widget_interface -> velaryon_core
+    "node10" -> "node8" [ style = dashed ] // velaryon_plan_widget_interface -> velaryon_view_model_provider_interface
+    "node9" -> "node10"  // velaryon_plan_window -> velaryon_plan_widget_interface
+    "node11" [ label = "velaryon_plan_widget_registry_interface\n(velaryon::plan_widget_registry_interface)", shape = pentagon ];
+    "node11" -> "node2" [ style = dashed ] // velaryon_plan_widget_registry_interface -> velaryon_core
+    "node11" -> "node10" [ style = dashed ] // velaryon_plan_widget_registry_interface -> velaryon_plan_widget_interface
+    "node9" -> "node11"  // velaryon_plan_window -> velaryon_plan_widget_registry_interface
+    "node9" -> "node8"  // velaryon_plan_window -> velaryon_view_model_provider_interface
+    "node9" -> "node6"  // velaryon_plan_window -> velaryon_widget_logic_dialog
+    "node12" [ label = "velaryon_valve_control_widget\n(velaryon::valve_control_widget)", shape = octagon ];
+    "node12" -> "node2"  // velaryon_valve_control_widget -> velaryon_core
+    "node12" -> "node3"  // velaryon_valve_control_widget -> velaryon_data_interface
+    "node12" -> "node5"  // velaryon_valve_control_widget -> velaryon_data_reader_interface
+    "node12" -> "node7"  // velaryon_valve_control_widget -> velaryon_logic_widget_interface
+    "node12" -> "node10"  // velaryon_valve_control_widget -> velaryon_plan_widget_interface
+    "node12" -> "node11"  // velaryon_valve_control_widget -> velaryon_plan_widget_registry_interface
+    "node12" -> "node8"  // velaryon_valve_control_widget -> velaryon_view_model_provider_interface
+    "node0" -> "node1" [ style = dotted ] // VelaryonV3 -> velaryon_data_simulation
+    "node0" -> "node4" [ style = dotted ] // VelaryonV3 -> velaryon_logic_pages
+    "node0" -> "node9" [ style = dotted ] // VelaryonV3 -> velaryon_plan_window
+    "node0" -> "node12" [ style = dotted ] // VelaryonV3 -> velaryon_valve_control_widget
+}

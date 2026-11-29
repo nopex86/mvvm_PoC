@@ -1,0 +1,268 @@
+@startuml
+title data_simulation : classes, héritage, dépendances
+skinparam classAttributeIconSize 0
+package [data_interface] as C_0014856968095828474027 {
+package [state_data] as C_0002828121737498204809 {
+abstract "IStateChannelObserver" as C_0011306970608590433310
+abstract C_0011306970608590433310 {
+#IStateChannelObserver() = default : void
+#IStateChannelObserver(const IStateChannelObserver &) = default : void
++~IStateChannelObserver() constexpr = default : void
+..
+#operator=(const IStateChannelObserver &) constexpr = default : IStateChannelObserver &
+..
+{abstract} +onStateReceived(std::uint64_t stateId, std::uint64_t stateChannelId) = 0 : void
+__
+}
+class "State" as C_0003218816499700261802
+class C_0003218816499700261802 {
+__
++channelId : std::uint64_t
++id : std::uint64_t
++stateValueId : std::uint64_t
++timestamp : double
+}
+class "StateChannel" as C_0007914474402058565085
+class C_0007914474402058565085 {
+__
++description : std::string
++id : std::uint64_t
++key : std::string
++label : std::string
++sourceId : std::uint64_t
+}
+class "StateValue" as C_0017229328643317343571
+class C_0017229328643317343571 {
+__
++channelId : std::uint64_t
++id : std::uint64_t
++label : std::string
++valueCode : std::uint8_t
+}
+abstract "IStateChannelPresenter" as C_0011763070239288793292
+abstract C_0011763070239288793292 {
+#IStateChannelPresenter() = default : void
+#IStateChannelPresenter(const IStateChannelPresenter &) = default : void
++~IStateChannelPresenter() constexpr = default : void
+..
+#operator=(const IStateChannelPresenter &) constexpr = default : IStateChannelPresenter &
+..
+{abstract} +addObserver(std::weak_ptr<IStateChannelObserver> observer) = 0 : core::Result<bool,std::string>
+{abstract} +getAllStateChannelIds() const = 0 : core::Result<std::vector<std::uint64_t>,std::string>
+{abstract} +getLatestState(std::uint64_t stateChannelId) const = 0 : core::Result<State,std::string>
+{abstract} +getState(std::uint64_t stateId) const = 0 : core::Result<State,std::string>
+{abstract} +getStateChannel(std::uint64_t stateChannelId) const = 0 : core::Result<StateChannel,std::string>
+{abstract} +getStateChannelIds(std::uint64_t sourceId) const = 0 : core::Result<std::vector<std::uint64_t>,std::string>
+{abstract} +getStateIds(std::uint64_t channelId) const = 0 : core::Result<std::vector<std::uint64_t>,std::string>
+{abstract} +getStateValue(std::uint64_t stateValueId) const = 0 : core::Result<StateValue,std::string>
+{abstract} +getStateValueIds(std::uint64_t channelId) const = 0 : core::Result<std::vector<std::uint64_t>,std::string>
+__
+}
+}
+package [telemetry_data] as C_0015189486855515986587 {
+class "Calibration" as C_0017649104575946278653
+class C_0017649104575946278653 {
+__
++description : std::string
++fileName : std::string
++id : std::uint64_t
++telemetryChannelId : std::uint64_t
+}
+abstract "ITelemetryChannelObserver" as C_0010171411814502187622
+abstract C_0010171411814502187622 {
+#ITelemetryChannelObserver() = default : void
+#ITelemetryChannelObserver(const ITelemetryChannelObserver &) = default : void
++~ITelemetryChannelObserver() constexpr = default : void
+..
+#operator=(const ITelemetryChannelObserver &) constexpr = default : ITelemetryChannelObserver &
+..
+{abstract} +onTelemetryReceived(std::uint64_t telemetryId, std::uint64_t telemetryChannelId) = 0 : void
+__
+}
+class "Telemetry" as C_0004277669512241154862
+class C_0004277669512241154862 {
+__
++id : std::uint64_t
++telemetryChannelId : std::uint64_t
++timestamp : double
++value : double
+}
+class "TelemetryChannel" as C_0007996617547101453977
+class C_0007996617547101453977 {
+__
++description : std::string
++id : std::uint64_t
++key : std::string
++label : std::string
++sourceId : std::uint64_t
++unit : std::string
+}
+class "TelemetryChannelConstraint" as C_0014065307049850753654
+class C_0014065307049850753654 {
+__
++description : std::string
++id : std::uint64_t
++maxValue : double
++minValue : double
++severity : std::uint8_t
++telemetryChannelId : std::uint64_t
++validFrom : double
++validTo : double
+}
+abstract "ITelemetryChannelPresenter" as C_0005045730285373981828
+abstract C_0005045730285373981828 {
+#ITelemetryChannelPresenter() = default : void
+#ITelemetryChannelPresenter(const ITelemetryChannelPresenter &) = default : void
++~ITelemetryChannelPresenter() constexpr = default : void
+..
+#operator=(const ITelemetryChannelPresenter &) constexpr = default : ITelemetryChannelPresenter &
+..
+{abstract} +addObserver(std::weak_ptr<ITelemetryChannelObserver> observer) = 0 : core::Result<bool,std::string>
+{abstract} +getAllTelemetryChannelIds() const = 0 : core::Result<std::vector<std::uint64_t>,std::string>
+{abstract} +getCalibration(std::uint64_t calibrationId) const = 0 : core::Result<Calibration,std::string>
+{abstract} +getCalibrationIds(std::uint64_t telemetryChannelId) const = 0 : core::Result<std::vector<std::uint64_t>,std::string>
+{abstract} +getLatestTelemetry(std::uint64_t telemetryChannelId) const = 0 : core::Result<Telemetry,std::string>
+{abstract} +getTelemetry(std::uint64_t telemetryId) const = 0 : core::Result<Telemetry,std::string>
+{abstract} +getTelemetryChannel(std::uint64_t telemetryChannelId) const = 0 : core::Result<TelemetryChannel,std::string>
+{abstract} +getTelemetryChannelConstraint(std::uint64_t telemetryChannelConstraintId) const = 0 : core::Result<TelemetryChannelConstraint,std::string>
+{abstract} +getTelemetryChannelConstraintIds(std::uint64_t telemetryChannelId) const = 0 : core::Result<std::vector<std::uint64_t>,std::string>
+{abstract} +getTelemetryChannelIds(std::uint64_t sourceId) const = 0 : core::Result<std::vector<std::uint64_t>,std::string>
+{abstract} +getTelemetryIds(std::uint64_t telemetryChannelId) const = 0 : core::Result<std::vector<std::uint64_t>,std::string>
+__
+}
+}
+}
+package [data_simulation] as C_0006004860656863637351 {
+class "BenchConfiguration" as C_0011019626478840067451
+class C_0011019626478840067451 {
+__
++emissionPeriod : std::chrono::milliseconds
++stateChannels : std::vector<data_interface::state_data::StateChannel>
++stateValues : std::vector<data_interface::state_data::StateValue>
++telemetryChannels : std::vector<data_interface::telemetry_data::TelemetryChannel>
+}
+class "SimulatedBench" as C_0017417719994017615231
+class C_0017417719994017615231 {
+__
++statePresenter : std::shared_ptr<data_interface::state_data::IStateChannelPresenter>
++telemetryPresenter : std::shared_ptr<data_interface::telemetry_data::ITelemetryChannelPresenter>
+}
+class "SimulatedStateChannelPresenter" as C_0003115328156264822145
+class C_0003115328156264822145 {
++SimulatedStateChannelPresenter(std::vector<StateChannel> channels, std::vector<StateValue> values, Sampler sampler, std::chrono::milliseconds period, std::chrono::steady_clock::time_point epoch) : void
++SimulatedStateChannelPresenter(const SimulatedStateChannelPresenter &) = deleted : void
++~SimulatedStateChannelPresenter() : void
+..
++operator=(const SimulatedStateChannelPresenter &) = deleted : SimulatedStateChannelPresenter &
+..
++addObserver(std::weak_ptr<IStateChannelObserver> observer) : core::Result<bool,std::string>
+-channelIndex(std::uint64_t stateChannelId) const : std::optional<std::size_t>
++getAllStateChannelIds() const : core::Result<IdList,std::string>
++getLatestState(std::uint64_t stateChannelId) const : core::Result<State,std::string>
++getState(std::uint64_t stateId) const : core::Result<State,std::string>
++getStateChannel(std::uint64_t stateChannelId) const : core::Result<StateChannel,std::string>
++getStateChannelIds(std::uint64_t sourceId) const : core::Result<IdList,std::string>
++getStateIds(std::uint64_t channelId) const : core::Result<IdList,std::string>
++getStateValue(std::uint64_t stateValueId) const : core::Result<StateValue,std::string>
++getStateValueIds(std::uint64_t channelId) const : core::Result<IdList,std::string>
+-run() : void
++start() : void
+-stateValueId(std::uint64_t channelId, std::uint8_t valueCode) const : std::optional<std::uint64_t>
++stop() : void
++tick(double time) : void
+__
+{static} +RING_CAPACITY : const std::size_t
+-m_channels : const std::vector<StateChannel>
+-m_dataMutex : std::shared_mutex
+-m_epoch : const std::chrono::steady_clock::time_point
+-m_nextStateId : std::uint64_t
+-m_observers : std::vector<std::weak_ptr<IStateChannelObserver>>
+-m_observersMutex : std::mutex
+-m_period : const std::chrono::milliseconds
+-m_rings : std::vector<Ring>
+-m_runCondition : std::condition_variable
+-m_runMutex : std::mutex
+-m_sampler : const Sampler
+-m_stopRequested : bool
+-m_thread : std::thread
+-m_values : const std::vector<StateValue>
+}
+class "SimulatedTelemetryChannelPresenter" as C_0003856705321270310895
+class C_0003856705321270310895 {
++SimulatedTelemetryChannelPresenter(std::vector<TelemetryChannel> channels, Sampler sampler, std::chrono::milliseconds period, std::chrono::steady_clock::time_point epoch) : void
++SimulatedTelemetryChannelPresenter(const SimulatedTelemetryChannelPresenter &) = deleted : void
++~SimulatedTelemetryChannelPresenter() : void
+..
++operator=(const SimulatedTelemetryChannelPresenter &) = deleted : SimulatedTelemetryChannelPresenter &
+..
++addObserver(std::weak_ptr<ITelemetryChannelObserver> observer) : core::Result<bool,std::string>
+-channelIndex(std::uint64_t telemetryChannelId) const : std::optional<std::size_t>
++getAllTelemetryChannelIds() const : core::Result<IdList,std::string>
++getCalibration(std::uint64_t calibrationId) const : core::Result<Calibration,std::string>
++getCalibrationIds(std::uint64_t telemetryChannelId) const : core::Result<IdList,std::string>
++getLatestTelemetry(std::uint64_t telemetryChannelId) const : core::Result<Telemetry,std::string>
++getTelemetry(std::uint64_t telemetryId) const : core::Result<Telemetry,std::string>
++getTelemetryChannel(std::uint64_t telemetryChannelId) const : core::Result<TelemetryChannel,std::string>
++getTelemetryChannelConstraint(std::uint64_t telemetryChannelConstraintId) const : core::Result<TelemetryChannelConstraint,std::string>
++getTelemetryChannelConstraintIds(std::uint64_t telemetryChannelId) const : core::Result<IdList,std::string>
++getTelemetryChannelIds(std::uint64_t sourceId) const : core::Result<IdList,std::string>
++getTelemetryIds(std::uint64_t telemetryChannelId) const : core::Result<IdList,std::string>
+-run() : void
++start() : void
++stop() : void
++tick(double time) : void
+__
+{static} +RING_CAPACITY : const std::size_t
+-m_channels : const std::vector<TelemetryChannel>
+-m_dataMutex : std::shared_mutex
+-m_epoch : const std::chrono::steady_clock::time_point
+-m_nextTelemetryId : std::uint64_t
+-m_observers : std::vector<std::weak_ptr<ITelemetryChannelObserver>>
+-m_observersMutex : std::mutex
+-m_period : const std::chrono::milliseconds
+-m_rings : std::vector<Ring>
+-m_runCondition : std::condition_variable
+-m_runMutex : std::mutex
+-m_sampler : const Sampler
+-m_stopRequested : bool
+-m_thread : std::thread
+}
+class "TestBenchScenario" as C_0005827956170686231813
+class C_0005827956170686231813 {
++pressureAt(const std::string & channelKey, double time) const : double
++stateCodeAt(const std::string & channelKey, double time) const : std::uint8_t
+__
+{static} +CYCLE_DURATION : const double
+{static} +TEST_ABORT : const std::uint8_t
+{static} +TEST_ARMED : const std::uint8_t
+{static} +TEST_FIRE : const std::uint8_t
+{static} +TEST_SAFING : const std::uint8_t
+{static} +TEST_STANDBY : const std::uint8_t
+{static} +VALVE_CLOSED : const std::uint8_t
+{static} +VALVE_OPEN : const std::uint8_t
+}
+}
+C_0011763070239288793292 ..> C_0011306970608590433310
+C_0011763070239288793292 ..> C_0007914474402058565085
+C_0011763070239288793292 ..> C_0017229328643317343571
+C_0011763070239288793292 ..> C_0003218816499700261802
+C_0005045730285373981828 ..> C_0007996617547101453977
+C_0005045730285373981828 ..> C_0014065307049850753654
+C_0005045730285373981828 ..> C_0017649104575946278653
+C_0005045730285373981828 ..> C_0004277669512241154862
+C_0005045730285373981828 ..> C_0010171411814502187622
+C_0003115328156264822145 ..> C_0007914474402058565085
+C_0003115328156264822145 ..> C_0017229328643317343571
+C_0003115328156264822145 ..> C_0011306970608590433310
+C_0003115328156264822145 ..> C_0003218816499700261802
+C_0011763070239288793292 <|-- C_0003115328156264822145
+C_0003856705321270310895 ..> C_0007996617547101453977
+C_0003856705321270310895 ..> C_0014065307049850753654
+C_0003856705321270310895 ..> C_0017649104575946278653
+C_0003856705321270310895 ..> C_0004277669512241154862
+C_0003856705321270310895 ..> C_0010171411814502187622
+C_0005045730285373981828 <|-- C_0003856705321270310895
+
+'Generated with clang-uml, version 0.6.3
+'LLVM version clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+@enduml

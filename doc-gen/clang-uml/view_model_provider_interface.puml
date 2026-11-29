@@ -1,0 +1,20 @@
+@startuml
+title view_model_provider_interface : classes, héritage, dépendances
+skinparam classAttributeIconSize 0
+package [view_model_provider_interface] as C_0014706446750463686184 {
+abstract "IViewModelProvider" as C_0003399075516688948670
+abstract C_0003399075516688948670 {
+#IViewModelProvider() = default : void
+#IViewModelProvider(const IViewModelProvider &) = default : void
++~IViewModelProvider() constexpr = default : void
+..
+#operator=(const IViewModelProvider &) constexpr = default : IViewModelProvider &
+..
+{abstract} +viewModel() const = 0 : QObject *
+__
+}
+}
+
+'Generated with clang-uml, version 0.6.3
+'LLVM version clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+@enduml

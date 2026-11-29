@@ -1,0 +1,51 @@
+@startuml
+title plan_widget_registry_interface : classes, héritage, dépendances
+skinparam classAttributeIconSize 0
+package [plan_widget_interface] as C_0011612595339743335637 {
+abstract "IPlanWidgetFactory" as C_0009133636581255944651
+abstract C_0009133636581255944651 {
+#IPlanWidgetFactory() = default : void
+#IPlanWidgetFactory(const IPlanWidgetFactory &) = default : void
++~IPlanWidgetFactory() constexpr = default : void
+..
+#operator=(const IPlanWidgetFactory &) constexpr = default : IPlanWidgetFactory &
+..
+{abstract} +createPreviewView() = 0 : core::Result<std::unique_ptr<QWidget>,QString>
+{abstract} +createWidget() = 0 : core::Result<std::unique_ptr<QWidget>,QString>
+{abstract} +defaultSize() const = 0 : QSizeF
+{abstract} +displayName() const = 0 : QString
+{abstract} +typeId() const = 0 : QString
+__
+}
+}
+package [plan_widget_registry_interface] as C_0006836048341900749453 {
+abstract "IPlanWidgetFactoryRegistrar" as C_0002387556973201177066
+abstract C_0002387556973201177066 {
+#IPlanWidgetFactoryRegistrar() = default : void
+#IPlanWidgetFactoryRegistrar(const IPlanWidgetFactoryRegistrar &) = default : void
++~IPlanWidgetFactoryRegistrar() constexpr = default : void
+..
+#operator=(const IPlanWidgetFactoryRegistrar &) constexpr = default : IPlanWidgetFactoryRegistrar &
+..
+{abstract} +registerFactory(std::shared_ptr<IPlanWidgetFactory> factory) = 0 : core::Result<bool,QString>
+__
+}
+abstract "IPlanWidgetFactoryRegistry" as C_0014991219616974206852
+abstract C_0014991219616974206852 {
+#IPlanWidgetFactoryRegistry() = default : void
+#IPlanWidgetFactoryRegistry(const IPlanWidgetFactoryRegistry &) = default : void
++~IPlanWidgetFactoryRegistry() constexpr = default : void
+..
+#operator=(const IPlanWidgetFactoryRegistry &) constexpr = default : IPlanWidgetFactoryRegistry &
+..
+{abstract} +factories() const = 0 : std::vector<std::shared_ptr<IPlanWidgetFactory>>
+{abstract} +factory(const QString & typeId) const = 0 : core::Result<std::shared_ptr<IPlanWidgetFactory>,QString>
+__
+}
+}
+C_0002387556973201177066 ..> C_0009133636581255944651
+C_0014991219616974206852 ..> C_0009133636581255944651
+
+'Generated with clang-uml, version 0.6.3
+'LLVM version clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+@enduml

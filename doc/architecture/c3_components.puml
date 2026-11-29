@@ -1,0 +1,88 @@
+@startuml c3_components
+' C4 niveau 3 : composants du conteneur « Application opérateur » (ADR-0016, ADR-0018).
+' Fait main, synchronisé avec le C3 généré doc-gen/cmake/targets_reduced.dot (ADR-0025) :
+' quand ce fichier généré change (git log / git diff), mettre ce diagramme à jour
+' et la date de synchronisation de la légende ci-dessous.
+' Flèche pleine = dépendance déclarée (target_link_libraries) ; pointillés = dépendance privée.
+' <<interface>> = composant fait seulement d'en-têtes (bibliothèque INTERFACE).
+skinparam componentStyle rectangle
+skinparam defaultTextAlignment center
+title Velaryon — composants de l'application opérateur (C3)
+caption Synchronisé avec doc-gen/cmake/targets_reduced.dot le 2026-11-29
+
+package "Exécutables" {
+    component "apps/velaryon\n(racine de composition)" as app
+}
+
+package "IHM : afficheurs" {
+    component "valve_control_widget\nContrôle de vanne" as valve
+}
+
+package "IHM : plan et fenêtre de logique" {
+    component "plan_window\nPlan, overlay, palette, registre d'afficheurs" as plan
+    component "logic_pages\nPages State / Telemetry / Command / Display State\n+ composants de page" as pages
+    component "widget_logic_dialog\nCadre de la fenêtre de logique, page_interface" as dialog
+}
+
+package "Interfaces d'IHM" {
+    component "plan_widget_interface\nÉcrire un afficheur posable sur le plan" as pwi <<interface>>
+    component "plan_widget_registry_interface\nRegistre d'afficheurs (lecture / écriture)" as pwri <<interface>>
+    component "data_reader_interface\nCapacités de paramétrage d'un afficheur" as dri <<interface>>
+    component "logic_widget_interface\nAfficheur paramétrable" as lwi <<interface>>
+    component "view_model_provider_interface\nVue exposant son View-Model" as vmpi <<interface>>
+}
+
+package "Données" {
+    component "data_simulation\nBanc simulé (émetteurs, scénario)" as sim
+    component "data_interface\nCanaux d'état et de télémétrie" as di <<interface>>
+}
+
+package "Fondations" {
+    component "core\nResult, RingBuffer" as core <<interface>>
+}
+
+app --> plan
+app --> pages
+app --> valve
+app --> sim
+
+valve --> pwi
+valve --> pwri
+valve --> dri
+valve --> lwi
+valve --> di
+valve --> vmpi
+
+plan --> pwi
+plan --> pwri
+plan --> dialog
+plan ..> lwi : privé
+
+pages --> dialog
+pages ..> dri : privé
+pages --> di
+
+dialog --> lwi
+dialog --> vmpi
+
+pwi --> vmpi
+pwri --> pwi
+pwri --> core
+pwi --> core
+dri --> core
+sim --> di
+di --> core
+
+note right of app
+  Seul composant à connaître les implémentations
+  concrètes (simulation, afficheurs, pages), qu'il
+  assemble par leurs façades (ADR-0018).
+  Passer au banc réel : remplacer startSimulatedBench
+  par la façade du composant d'acquisition.
+end note
+
+note bottom of core
+  Utilisé par presque tous les composants
+  (flèches vers core omises sauf pour les interfaces).
+end note
+@enduml

@@ -1,0 +1,14 @@
+# Dossiers de build des presets (build/<preset>/)
+build/
+
+# Index de clangd (autocomplétion de l'éditeur)
+.cache/
+
+# Réglages locaux de l'éditeur
+.vscode/
+
+# Sources de travail locales : anciens diagrammes, maquette, notes (jamais versionnées)
+.aisource/
+
+# Python
+__pycache__/

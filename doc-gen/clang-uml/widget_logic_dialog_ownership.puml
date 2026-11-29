@@ -1,0 +1,94 @@
+@startuml
+title widget_logic_dialog : ownership (composition, agrégation, association)
+skinparam classAttributeIconSize 0
+package [view_model_provider_interface] as C_0014706446750463686184 {
+class "IViewModelProvider" as C_0003399075516688948670
+class C_0003399075516688948670 {
+__
+}
+}
+package [core] as C_0017205139818296233332 {
+class "ok_tag_t" as C_0003134948952259421718
+class C_0003134948952259421718 {
+__
+}
+class "err_tag_t" as C_0017176235074744747339
+class C_0017176235074744747339 {
+__
+}
+class "bad_result_access" as C_0014414028830328657328
+class C_0014414028830328657328 {
+__
+}
+class "Ok<T>" as C_0008602512124965407116
+class C_0008602512124965407116 {
+__
+}
+class "Err<E>" as C_0014730263832478090894
+class C_0014730263832478090894 {
+__
+}
+class "Result<T,E>" as C_0004301246212157218680
+class C_0004301246212157218680 {
+__
+}
+class "Result<bool,QString>" as C_0006080316334953316793
+class C_0006080316334953316793 {
+__
+}
+class "Result<QPointer<widget_logic_dialog::page_interface::BasePageViewModel>,QString>" as C_0013589508513291973930
+class C_0013589508513291973930 {
+__
+}
+class "Result<QList<widget_logic_dialog::page_interface::BasePageViewModel *>,QString>" as C_0000717946325297621667
+class C_0000717946325297621667 {
+__
+}
+class "Result<QPointer<widget_logic_dialog::page_interface::BasePageView>,QString>" as C_0012403291671424130129
+class C_0012403291671424130129 {
+__
+}
+}
+package [widget_logic_dialog] as C_0008745647667020153407 {
+package [page_interface] as C_0015293199588921802924 {
+class "BasePageViewModel" as C_0007602731454258568732
+class C_0007602731454258568732 {
+__
+}
+class "BasePageView" as C_0008998680845617447743
+class C_0008998680845617447743 {
+__
+}
+class "IPageViewModelFactory" as C_0002768286463148677440
+class C_0002768286463148677440 {
+__
+}
+class "IPageViewFactory" as C_0010944639211073056273
+class C_0010944639211073056273 {
+__
+}
+}
+class "WidgetLogicDialogViewModel" as C_0002148323405430620367
+class C_0002148323405430620367 {
+__
+}
+class "WidgetLogicDialogView" as C_0010348544984727984658
+class C_0010348544984727984658 {
+__
+}
+}
+package [logic_widget_interface] as C_0012349092111907315056 {
+class "ILogicWidget" as C_0007097241367944324291
+class C_0007097241367944324291 {
+__
+}
+}
+C_0008998680845617447743 --> C_0007602731454258568732 : -m_viewModel
+C_0002148323405430620367 o-- C_0002768286463148677440 : -m_pageFactoryList
+C_0002148323405430620367 o-- C_0007602731454258568732 : -m_pageViewModels
+C_0010348544984727984658 --> C_0002148323405430620367 : -m_widgetLogicDialogViewModel
+remove @unlinked
+
+'Generated with clang-uml, version 0.6.3
+'LLVM version clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+@enduml

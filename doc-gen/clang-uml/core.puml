@@ -1,0 +1,90 @@
+@startuml
+title core : classes, héritage, dépendances
+skinparam classAttributeIconSize 0
+package [core] as C_0017205139818296233332 {
+class "ok_tag_t" as C_0003134948952259421718
+class C_0003134948952259421718 {
++ok_tag_t() = default : void
+__
+}
+class "err_tag_t" as C_0017176235074744747339
+class C_0017176235074744747339 {
++err_tag_t() = default : void
+__
+}
+class "bad_result_access" as C_0014414028830328657328
+class C_0014414028830328657328 {
++logic_error(const char *) : void
+__
+}
+class "Ok<T>" as C_0008602512124965407116
+class C_0008602512124965407116 {
++Ok<U=T>(U && v) : void
+__
++value : T
+}
+class "Err<E>" as C_0014730263832478090894
+class C_0014730263832478090894 {
++Err<U=E>(U && v) : void
+__
++value : E
+}
+class "Result<T,E>" as C_0004301246212157218680
+class C_0004301246212157218680 {
++Result(core::Ok<T> ok) : void
++Result(core::Err<E> err) : void
++Result<Args...>(ok_tag_t, Args &&... args) : void
++Result<Args...>(err_tag_t, Args &&... args) : void
+..
++and_then<F>(F && f) constexpr const : std::invoke_result_t<F, const T &>
++err() constexpr const : std::optional<E>
++is_err() constexpr const noexcept : bool
++is_ok() constexpr const noexcept : bool
++map<F>(F && f) constexpr const : Result<std::invoke_result_t<F, const T &>, E>
++map_err<F>(F && f) constexpr const : Result<T, std::invoke_result_t<F, const E &> >
++match<FOk,FErr>(FOk && on_ok, FErr && on_err) constexpr const : auto
++ok() constexpr const : std::optional<T>
++operator bool() constexpr const noexcept : bool
++or_else<F>(F && f) constexpr const : std::invoke_result_t<F, const E &>
++unwrap() constexpr const : const T &
++unwrap() constexpr : T &&
++unwrap_err() constexpr const : const E &
++unwrap_or<U>(U && fallback) constexpr const : T
++unwrap_or_else<F>(F && f) constexpr const : T
+__
+-storage_ : std::variant<T,E>
+}
+package [ring_buffer] as C_0001841128862522440389 {
+class "RingBuffer<T,std::size_t N>" as C_0008713958084322312450
+class C_0008713958084322312450 {
++at(std::size_t index) const : core::Result<T,std::string>
+{static} +capacity() constexpr : std::size_t
++clear() : void
++empty() const : bool
++forEach<F>(F && f) const : void
++latest() const : core::Result<T,std::string>
++push(T value) : void
++size() const : std::size_t
+-slotOf(std::size_t index) const : std::size_t
+__
+-m_next : std::size_t
+-m_size : std::size_t
+-m_slots : std::array<T,N>
+}
+}
+class "Result<T,std::string>" as C_0014203676407270067541
+class C_0014203676407270067541 {
+__
+}
+}
+C_0004301246212157218680 ..> C_0008602512124965407116
+C_0004301246212157218680 ..> C_0014730263832478090894
+C_0004301246212157218680 ..> C_0003134948952259421718
+C_0004301246212157218680 ..> C_0017176235074744747339
+C_0008713958084322312450 ..> C_0014203676407270067541
+C_0008713958084322312450 ..> C_0004301246212157218680
+C_0014203676407270067541 ..|> C_0004301246212157218680
+
+'Generated with clang-uml, version 0.6.3
+'LLVM version clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+@enduml

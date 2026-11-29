@@ -1,0 +1,220 @@
+@startuml
+title plan_window : ownership (composition, agrégation, association)
+skinparam classAttributeIconSize 0
+package [core] as C_0017205139818296233332 {
+class "ok_tag_t" as C_0003134948952259421718
+class C_0003134948952259421718 {
+__
+}
+class "err_tag_t" as C_0017176235074744747339
+class C_0017176235074744747339 {
+__
+}
+class "bad_result_access" as C_0014414028830328657328
+class C_0014414028830328657328 {
+__
+}
+class "Ok<T>" as C_0008602512124965407116
+class C_0008602512124965407116 {
+__
+}
+class "Err<E>" as C_0014730263832478090894
+class C_0014730263832478090894 {
+__
+}
+class "Result<T,E>" as C_0004301246212157218680
+class C_0004301246212157218680 {
+__
+}
+class "Result<std::unique_ptr<QWidget>,QString>" as C_0012255925439741132411
+class C_0012255925439741132411 {
+__
+}
+class "Result<std::shared_ptr<plan_widget_interface::IPlanWidgetFactory>,QString>" as C_0002569047290810972062
+class C_0002569047290810972062 {
+__
+}
+class "Result<plan_window::plan::layout_store_interface::PlanLayout,QString>" as C_0010071262231485159823
+class C_0010071262231485159823 {
+__
+}
+class "Result<bool,QString>" as C_0006080316334953316793
+class C_0006080316334953316793 {
+__
+}
+class "Result<plan_window::plan::layout_store_interface::PlacedWidget,QString>" as C_0008339352883043752299
+class C_0008339352883043752299 {
+__
+}
+class "Result<std::uint64_t,QString>" as C_0010583960841065756943
+class C_0010583960841065756943 {
+__
+}
+class "Result<QPointer<widget_logic_dialog::page_interface::BasePageView>,QString>" as C_0012403291671424130129
+class C_0012403291671424130129 {
+__
+}
+class "Result<QPointer<widget_logic_dialog::page_interface::BasePageViewModel>,QString>" as C_0013589508513291973930
+class C_0013589508513291973930 {
+__
+}
+class "Result<QList<widget_logic_dialog::page_interface::BasePageViewModel *>,QString>" as C_0000717946325297621667
+class C_0000717946325297621667 {
+__
+}
+}
+package [plan_widget_interface] as C_0011612595339743335637 {
+class "IPlanWidgetFactory" as C_0009133636581255944651
+class C_0009133636581255944651 {
+__
+}
+}
+package [plan_widget_registry_interface] as C_0006836048341900749453 {
+class "IPlanWidgetFactoryRegistry" as C_0014991219616974206852
+class C_0014991219616974206852 {
+__
+}
+class "IPlanWidgetFactoryRegistrar" as C_0002387556973201177066
+class C_0002387556973201177066 {
+__
+}
+}
+package [plan_window] as C_0010660631128032660621 {
+package [overlay] as C_0003251963357535855803 {
+package [palette] as C_0001205850959146868338 {
+class "WidgetPalette" as C_0009536548650192372869
+class C_0009536548650192372869 {
+__
+}
+class "PaletteItem" as C_0011879939153947966362
+class C_0011879939153947966362 {
+__
+}
+}
+class "EditOverlay" as C_0017495735540160472349
+class C_0017495735540160472349 {
+__
+}
+}
+package [plan] as C_0009874652568055934666 {
+package [layout_store_interface] as C_0008838029473187511906 {
+class "PlacedWidget" as C_0010364020888777554287
+class C_0010364020888777554287 {
+__
+}
+class "PlanLayout" as C_0005253859234516430887
+class C_0005253859234516430887 {
+__
+}
+class "IPlanLayoutStore" as C_0012815599107874191893
+class C_0012815599107874191893 {
+__
+}
+}
+class "PlanViewModel" as C_0009225775402377115941
+class C_0009225775402377115941 {
+__
+}
+package [editable_item] as C_0013969482663036452364 {
+enum "ResizeHandle" as C_0017299260355556614086
+enum C_0017299260355556614086 {
+TopLeft
+Top
+TopRight
+Left
+Right
+BottomLeft
+Bottom
+BottomRight
+}
+class "ResizeInteraction" as C_0006449660203899085096
+class C_0006449660203899085096 {
+__
+}
+class "EditableWidgetItem" as C_0007403339810674004263
+class C_0007403339810674004263 {
+__
+}
+}
+class "PlanView" as C_0008533661793855258424
+class C_0008533661793855258424 {
+__
+}
+}
+package [widget_catalog] as C_0012582304239079051197 {
+class "PlanWidgetFactoryRegistry" as C_0015340304438244992783
+class C_0015340304438244992783 {
+__
+}
+}
+class "PlanWindow" as C_0014075577559952657766
+class C_0014075577559952657766 {
+__
+}
+}
+package [view_model_provider_interface] as C_0014706446750463686184 {
+class "IViewModelProvider" as C_0003399075516688948670
+class C_0003399075516688948670 {
+__
+}
+}
+package [logic_widget_interface] as C_0012349092111907315056 {
+class "ILogicWidget" as C_0007097241367944324291
+class C_0007097241367944324291 {
+__
+}
+}
+package [widget_logic_dialog] as C_0008745647667020153407 {
+package [page_interface] as C_0015293199588921802924 {
+class "BasePageViewModel" as C_0007602731454258568732
+class C_0007602731454258568732 {
+__
+}
+class "BasePageView" as C_0008998680845617447743
+class C_0008998680845617447743 {
+__
+}
+class "IPageViewFactory" as C_0010944639211073056273
+class C_0010944639211073056273 {
+__
+}
+class "IPageViewModelFactory" as C_0002768286463148677440
+class C_0002768286463148677440 {
+__
+}
+}
+class "WidgetLogicDialogViewModel" as C_0002148323405430620367
+class C_0002148323405430620367 {
+__
+}
+class "WidgetLogicDialogView" as C_0010348544984727984658
+class C_0010348544984727984658 {
+__
+}
+}
+C_0017495735540160472349 --> C_0008533661793855258424 : -m_view
+C_0017495735540160472349 --> C_0009225775402377115941 : -m_planViewModel
+C_0017495735540160472349 --> C_0009536548650192372869 : -m_palette
+C_0005253859234516430887 o-- C_0010364020888777554287 : +widgets
+C_0009225775402377115941 --> C_0014991219616974206852 : -m_factoryRegistry
+C_0009225775402377115941 --> C_0012815599107874191893 : -m_layoutStore
+C_0009225775402377115941 o-- C_0010364020888777554287 : -m_widgets
+C_0006449660203899085096 o-- C_0017299260355556614086 : -m_activeHandle
+C_0007403339810674004263 o-- C_0006449660203899085096 : -m_resizeInteraction
+C_0008533661793855258424 --> C_0009225775402377115941 : -m_viewModel
+C_0008533661793855258424 --> C_0014991219616974206852 : -m_factoryRegistry
+C_0008533661793855258424 o-- C_0007403339810674004263 : -m_items
+C_0015340304438244992783 o-- C_0009133636581255944651 : -m_factories
+C_0014075577559952657766 --> C_0008533661793855258424 : -m_planView
+C_0014075577559952657766 --> C_0017495735540160472349 : -m_overlay
+C_0014075577559952657766 o-- C_0002768286463148677440 : -m_pageViewModelFactories
+C_0014075577559952657766 o-- C_0010944639211073056273 : -m_pageViewFactories
+C_0008998680845617447743 --> C_0007602731454258568732 : -m_viewModel
+C_0002148323405430620367 o-- C_0002768286463148677440 : -m_pageFactoryList
+C_0002148323405430620367 o-- C_0007602731454258568732 : -m_pageViewModels
+C_0010348544984727984658 --> C_0002148323405430620367 : -m_widgetLogicDialogViewModel
+remove @unlinked
+
+'Generated with clang-uml, version 0.6.3
+'LLVM version clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+@enduml

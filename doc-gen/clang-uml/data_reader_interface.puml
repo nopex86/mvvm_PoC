@@ -1,0 +1,115 @@
+@startuml
+title data_reader_interface : classes, héritage, dépendances
+skinparam classAttributeIconSize 0
+package [data_reader_interface] as C_0003492181049646240015 {
+package [state_data_reader] as C_0010075534107535491033 {
+class "CommandChannelParameters" as C_0004241437222510607717
+class C_0004241437222510607717 {
+__
++commandChannelId : std::uint64_t
++commandedStateValueId : std::uint64_t
++label : std::string
++sourceChannelId : std::uint64_t
+}
+class "DisplayStateChannelParameters" as C_0014642574342095685529
+class C_0014642574342095685529 {
+__
++displayChannelId : std::uint64_t
++label : std::string
++sourceChannelId : std::uint64_t
+}
+class "DisplayStateValueParameters" as C_0010087018605446305651
+class C_0010087018605446305651 {
+__
++displayChannelId : std::uint64_t
++displayStateValueId : std::uint64_t
++label : std::string
++stateValueId : std::uint64_t
+}
+abstract "ICommandEmitter" as C_0016595959788894325857
+abstract C_0016595959788894325857 {
+#ICommandEmitter() = default : void
+#ICommandEmitter(const ICommandEmitter &) = default : void
++~ICommandEmitter() constexpr = default : void
+..
+#operator=(const ICommandEmitter &) constexpr = default : ICommandEmitter &
+..
+{abstract} +getCommandChannelParameters() const = 0 : core::Result<std::vector<CommandChannelParameters>,std::string>
+{abstract} +setCommandChannelParameters(const CommandChannelParameters & parameters) = 0 : core::Result<bool,std::string>
+__
+}
+class "StateChannelParameters" as C_0007132161116132935569
+class C_0007132161116132935569 {
+__
++displayChannelId : std::uint64_t
++label : std::string
++sourceChannelId : std::uint64_t
+}
+class "StateValueParameters" as C_0016684922856565009915
+class C_0016684922856565009915 {
+__
++color : std::string
++stateValueId : std::uint64_t
+}
+abstract "IStateChannelReader" as C_0014706917743801889199
+abstract C_0014706917743801889199 {
+#IStateChannelReader() = default : void
+#IStateChannelReader(const IStateChannelReader &) = default : void
++~IStateChannelReader() constexpr = default : void
+..
+#operator=(const IStateChannelReader &) constexpr = default : IStateChannelReader &
+..
+{abstract} +getStateChannelParameters() const = 0 : core::Result<std::vector<StateChannelParameters>,std::string>
+{abstract} +getStateValueParameters() const = 0 : core::Result<std::vector<StateValueParameters>,std::string>
+{abstract} +setStateChannelParameters(const StateChannelParameters & parameters) = 0 : core::Result<bool,std::string>
+{abstract} +setStateValueParameters(const StateValueParameters & parameters) = 0 : core::Result<bool,std::string>
+__
+}
+abstract "IStateDisplay" as C_0017589782152776658069
+abstract C_0017589782152776658069 {
+#IStateDisplay() = default : void
+#IStateDisplay(const IStateDisplay &) = default : void
++~IStateDisplay() constexpr = default : void
+..
+#operator=(const IStateDisplay &) constexpr = default : IStateDisplay &
+..
+{abstract} +getDisplayStateChannelParameters() const = 0 : core::Result<std::vector<DisplayStateChannelParameters>,std::string>
+{abstract} +getDisplayStateValueParameters() const = 0 : core::Result<std::vector<DisplayStateValueParameters>,std::string>
+{abstract} +setDisplayStateChannelParameters(const DisplayStateChannelParameters & parameters) = 0 : core::Result<bool,std::string>
+{abstract} +setDisplayStateValueParameters(const DisplayStateValueParameters & parameters) = 0 : core::Result<bool,std::string>
+__
+}
+}
+package [telemetry_data_reader] as C_0006588342813853348019 {
+class "TelemetryChannelParameters" as C_0012322487848845868277
+class C_0012322487848845868277 {
+__
++displayChannelId : std::uint64_t
++label : std::string
++rounding : std::uint8_t
++sourceChannelId : std::uint64_t
+}
+abstract "ITelemetryChannelReader" as C_0009100359293392501759
+abstract C_0009100359293392501759 {
+#ITelemetryChannelReader() = default : void
+#ITelemetryChannelReader(const ITelemetryChannelReader &) = default : void
++~ITelemetryChannelReader() constexpr = default : void
+..
+#operator=(const ITelemetryChannelReader &) constexpr = default : ITelemetryChannelReader &
+..
+{abstract} +getTelemetryChannelParameters() const = 0 : core::Result<std::vector<TelemetryChannelParameters>,std::string>
+{abstract} +setTelemetryChannelParameters(const TelemetryChannelParameters & parameters) = 0 : core::Result<bool,std::string>
+__
+}
+}
+}
+C_0016595959788894325857 ..> C_0004241437222510607717
+C_0014706917743801889199 ..> C_0007132161116132935569
+C_0014706917743801889199 ..> C_0016684922856565009915
+C_0017589782152776658069 ..> C_0014642574342095685529
+C_0017589782152776658069 ..> C_0010087018605446305651
+C_0009100359293392501759 ..> C_0012322487848845868277
+
+'Generated with clang-uml, version 0.6.3
+'LLVM version clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+@enduml

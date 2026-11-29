@@ -1,0 +1,89 @@
+# Configuration clang-uml (ADR-0020, ADR-0022) : diagrammes générés depuis le code.
+# Modèle rempli par CMake (configure_file) dans le dossier de build ; ne pas éditer
+# les fichiers générés.
+#
+# - Deux modèles de diagramme paramétrés par le composant, utilisés par les cibles
+#   docs_<composant> (fonction add_component_docs, cmake/ComponentDocs.cmake) :
+#     component_classes   -> <composant>.puml : classes (avec membres), héritage,
+#                            dépendances d'usage, et les types des autres composants
+#                            directement liés ;
+#     component_ownership -> <composant>_ownership.puml : composition, agrégation,
+#                            association (QPointer = association), y compris vers les
+#                            autres composants, sans membres ni classes isolées.
+#   Variables : component (nom du composant = son namespace) et glob (fichiers .cpp à lire).
+# - Un diagramme global, velaryon_packages (cible docs) : dépendances entre namespaces.
+#
+# Les méthodes ajoutées par Q_OBJECT (metaObject, qt_metacast...) restent visibles.
+
+compilation_database_dir: @CMAKE_BINARY_DIR@
+output_directory: @CMAKE_SOURCE_DIR@/doc-gen/clang-uml
+# Récupère les en-têtes système du compilateur (le code n'est pas compilé avec clang).
+query_driver: .
+generate_method_arguments: full
+generate_template_argument_dependencies: true
+package_type: namespace
+plantuml:
+  before:
+    - "skinparam classAttributeIconSize 0"
+
+diagram_templates:
+  component_classes:
+    description: Classes, héritage et dépendances d'un composant
+    type: class
+    template: |
+      {{ component }}:
+        type: class
+        title: "{{ component }} : classes, héritage, dépendances"
+        glob: [{{ glob }}]
+        generate_packages: true
+        using_namespace: velaryon
+        filter_mode: advanced
+        include:
+          allof:
+            namespaces: [velaryon]
+            relationships: [extension, instantiation, dependency]
+          anyof:
+            namespaces: [velaryon::{{ component }}]
+            parents: [{r: "velaryon::{{ component }}::.*"}]
+            dependencies: [{r: "velaryon::{{ component }}::.*"}]
+        exclude:
+          anyof:
+            {% if component != "core" %}namespaces: [velaryon::core]{% endif %}
+            elements: [{r: ".*QPrivateSignal.*"}]
+
+  component_ownership:
+    description: Composition, agrégation et association d'un composant
+    type: class
+    template: |
+      {{ component }}_ownership:
+        type: class
+        title: "{{ component }} : ownership (composition, agrégation, association)"
+        glob: [{{ glob }}]
+        generate_packages: true
+        using_namespace: velaryon
+        relationship_hints:
+          QPointer: association
+        # Tout velaryon : les types des autres composants que celui-ci possède ou observe
+        # (ex. presenters de data_interface) apparaissent ; des relations internes aux
+        # composants voisins dont les en-têtes sont inclus apparaissent aussi.
+        include:
+          namespaces: [velaryon]
+          relationships: [composition, aggregation, association]
+        exclude:
+          elements: [{r: ".*QPrivateSignal.*"}]
+          access: [public, protected, private]
+        plantuml:
+          after: ["remove @unlinked"]
+
+diagrams:
+  velaryon_packages:
+    type: package
+    title: "Namespaces velaryon et dépendances entre eux"
+    glob:
+      - @CMAKE_SOURCE_DIR@/components/*/src/**/*.cpp
+      - @CMAKE_BINARY_DIR@/components/*/headers.cpp
+      - @CMAKE_SOURCE_DIR@/apps/*/*.cpp
+    using_namespace: velaryon
+    include:
+      namespaces:
+        - velaryon

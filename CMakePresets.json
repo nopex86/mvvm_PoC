@@ -1,0 +1,58 @@
+{
+    "version": 3,
+    "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+            }
+        },
+        {
+            "name": "windows-qt-mingw",
+            "displayName": "Windows - Qt 6.10.1 MinGW",
+            "description": "Qt et son compilateur MinGW installés dans C:/Qt.",
+            "inherits": "base",
+            "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" },
+            "environment": {
+                "PATH": "C:/Qt/Tools/mingw1310_64/bin;C:/Qt/6.10.1/mingw_64/bin;$penv{PATH}"
+            },
+            "cacheVariables": {
+                "CMAKE_PREFIX_PATH": "C:/Qt/6.10.1/mingw_64",
+                "CMAKE_CXX_COMPILER": "C:/Qt/Tools/mingw1310_64/bin/g++.exe"
+            }
+        },
+        {
+            "name": "macos-qt",
+            "displayName": "macOS - Qt 6.10.1",
+            "description": "Qt installé par l'installeur officiel dans ~/Qt (adapter le chemin si besoin).",
+            "inherits": "base",
+            "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin" },
+            "cacheVariables": {
+                "CMAKE_PREFIX_PATH": "$env{HOME}/Qt/6.10.1/macos"
+            }
+        }
+    ],
+    "buildPresets": [
+        { "name": "windows-qt-mingw", "configurePreset": "windows-qt-mingw" },
+        { "name": "macos-qt", "configurePreset": "macos-qt" },
+        {
+            "name": "docs-windows",
+            "displayName": "Diagrammes générés (Windows)",
+            "description": "Régénère doc-gen/ depuis le code : clang-uml, PlantUML, graphe CMake (ADR-0020).",
+            "configurePreset": "windows-qt-mingw",
+            "targets": [ "docs" ]
+        },
+        {
+            "name": "docs-macos",
+            "displayName": "Diagrammes générés (macOS)",
+            "description": "Régénère doc-gen/ depuis le code : clang-uml, PlantUML, graphe CMake (ADR-0020).",
+            "configurePreset": "macos-qt",
+            "targets": [ "docs" ]
+        }
+    ]
+}

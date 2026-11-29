@@ -1,0 +1,598 @@
+@startuml
+title logic_pages : classes, héritage, dépendances
+skinparam classAttributeIconSize 0
+package [data_reader_interface] as C_0003492181049646240015 {
+package [state_data_reader] as C_0010075534107535491033 {
+class "CommandChannelParameters" as C_0004241437222510607717
+class C_0004241437222510607717 {
+__
++commandChannelId : std::uint64_t
++commandedStateValueId : std::uint64_t
++label : std::string
++sourceChannelId : std::uint64_t
+}
+abstract "ICommandEmitter" as C_0016595959788894325857
+abstract C_0016595959788894325857 {
+#ICommandEmitter() = default : void
+#ICommandEmitter(const ICommandEmitter &) = default : void
++~ICommandEmitter() constexpr = default : void
+..
+#operator=(const ICommandEmitter &) constexpr = default : ICommandEmitter &
+..
+{abstract} +getCommandChannelParameters() const = 0 : core::Result<std::vector<CommandChannelParameters>,std::string>
+{abstract} +setCommandChannelParameters(const CommandChannelParameters & parameters) = 0 : core::Result<bool,std::string>
+__
+}
+class "DisplayStateChannelParameters" as C_0014642574342095685529
+class C_0014642574342095685529 {
+__
++displayChannelId : std::uint64_t
++label : std::string
++sourceChannelId : std::uint64_t
+}
+class "DisplayStateValueParameters" as C_0010087018605446305651
+class C_0010087018605446305651 {
+__
++displayChannelId : std::uint64_t
++displayStateValueId : std::uint64_t
++label : std::string
++stateValueId : std::uint64_t
+}
+abstract "IStateDisplay" as C_0017589782152776658069
+abstract C_0017589782152776658069 {
+#IStateDisplay() = default : void
+#IStateDisplay(const IStateDisplay &) = default : void
++~IStateDisplay() constexpr = default : void
+..
+#operator=(const IStateDisplay &) constexpr = default : IStateDisplay &
+..
+{abstract} +getDisplayStateChannelParameters() const = 0 : core::Result<std::vector<DisplayStateChannelParameters>,std::string>
+{abstract} +getDisplayStateValueParameters() const = 0 : core::Result<std::vector<DisplayStateValueParameters>,std::string>
+{abstract} +setDisplayStateChannelParameters(const DisplayStateChannelParameters & parameters) = 0 : core::Result<bool,std::string>
+{abstract} +setDisplayStateValueParameters(const DisplayStateValueParameters & parameters) = 0 : core::Result<bool,std::string>
+__
+}
+class "StateChannelParameters" as C_0007132161116132935569
+class C_0007132161116132935569 {
+__
++displayChannelId : std::uint64_t
++label : std::string
++sourceChannelId : std::uint64_t
+}
+class "StateValueParameters" as C_0016684922856565009915
+class C_0016684922856565009915 {
+__
++color : std::string
++stateValueId : std::uint64_t
+}
+abstract "IStateChannelReader" as C_0014706917743801889199
+abstract C_0014706917743801889199 {
+#IStateChannelReader() = default : void
+#IStateChannelReader(const IStateChannelReader &) = default : void
++~IStateChannelReader() constexpr = default : void
+..
+#operator=(const IStateChannelReader &) constexpr = default : IStateChannelReader &
+..
+{abstract} +getStateChannelParameters() const = 0 : core::Result<std::vector<StateChannelParameters>,std::string>
+{abstract} +getStateValueParameters() const = 0 : core::Result<std::vector<StateValueParameters>,std::string>
+{abstract} +setStateChannelParameters(const StateChannelParameters & parameters) = 0 : core::Result<bool,std::string>
+{abstract} +setStateValueParameters(const StateValueParameters & parameters) = 0 : core::Result<bool,std::string>
+__
+}
+}
+package [telemetry_data_reader] as C_0006588342813853348019 {
+class "TelemetryChannelParameters" as C_0012322487848845868277
+class C_0012322487848845868277 {
+__
++displayChannelId : std::uint64_t
++label : std::string
++rounding : std::uint8_t
++sourceChannelId : std::uint64_t
+}
+abstract "ITelemetryChannelReader" as C_0009100359293392501759
+abstract C_0009100359293392501759 {
+#ITelemetryChannelReader() = default : void
+#ITelemetryChannelReader(const ITelemetryChannelReader &) = default : void
++~ITelemetryChannelReader() constexpr = default : void
+..
+#operator=(const ITelemetryChannelReader &) constexpr = default : ITelemetryChannelReader &
+..
+{abstract} +getTelemetryChannelParameters() const = 0 : core::Result<std::vector<TelemetryChannelParameters>,std::string>
+{abstract} +setTelemetryChannelParameters(const TelemetryChannelParameters & parameters) = 0 : core::Result<bool,std::string>
+__
+}
+}
+}
+package [logic_pages] as C_0010445504200383473764 {
+package [page_components] as C_0007946218438285732600 {
+class "SourceChannelOption" as C_0005444372507395817457
+class C_0005444372507395817457 {
+__
++channelId : std::uint64_t
++text : QString
+}
+class "StateValueOption" as C_0002042921021561804027
+class C_0002042921021561804027 {
+__
++stateValueId : std::uint64_t
++text : QString
+}
+class "Row" as C_0013081660670849427728
+class C_0013081660670849427728 {
++Row(QWidget * parent = nullptr) : void
++~Row() = default : void
+..
++addSpacing(int size) : void
++addStretch() : void
++addWidget(QWidget & widget, int stretch = 0) : void
++count() const : int
++insertWidget(int index, QWidget & widget, int stretch = 0) : void
++metaObject() const : const QMetaObject *
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
+__
+-m_layout : QPointer<QHBoxLayout>
+{static} +staticMetaObject : const QMetaObject
+}
+class "CollapsibleGroup" as C_0000748535920234199007
+class C_0000748535920234199007 {
++CollapsibleGroup(QWidget * parent = nullptr) : void
++~CollapsibleGroup() = default : void
+..
++addHeaderWidget(QWidget & widget, int stretch = 0) : void
++addRow(Row & row) : void
++isExpanded() const : bool
++metaObject() const : const QMetaObject *
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
++setExpanded(bool expanded) : void
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
+__
+{static} +TOGGLE_WIDTH : const int
+-m_body : QPointer<QWidget>
+-m_bodyLayout : QPointer<QVBoxLayout>
+-m_header : QPointer<Row>
+-m_toggle : QPointer<QToolButton>
+{static} +staticMetaObject : const QMetaObject
+}
+}
+package [command_channel_page] as C_0004550623949486961045 {
+class "CommandChannelsPageViewModel" as C_0004014450019435826257
+class C_0004014450019435826257 {
++CommandChannelsPageViewModel(std::shared_ptr<IStateChannelPresenter> stateChannelPresenter, QObject & logicWidget, QObject * parent = nullptr) : void
++~CommandChannelsPageViewModel() = default : void
+..
++apply() : core::Result<bool,QString>
++commandParameters() const : const std::vector<CommandChannelParameters> &
+-emitter() const : ICommandEmitter *
++errorOccurred(const QString & message) : void
+-find(std::uint64_t commandChannelId) : CommandChannelParameters *
++load() : void
++metaObject() const : const QMetaObject *
++presentationChanged() : void
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
++setCommandedState(std::uint64_t commandChannelId, std::uint64_t stateValueId) : void
++setSourceChannel(std::uint64_t commandChannelId, std::uint64_t sourceChannelId) : void
++sourceOptions() const : const std::vector<SourceChannelOption> &
++stateValueOptions(std::uint64_t sourceChannelId) const : std::vector<StateValueOption>
++title() const : QString
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
+__
+-m_commandParameters : std::vector<CommandChannelParameters>
+-m_logicWidget : QPointer<QObject>
+-m_sourceOptions : std::vector<SourceChannelOption>
+-m_stateChannelPresenter : std::shared_ptr<IStateChannelPresenter>
+{static} +staticMetaObject : const QMetaObject
+}
+class "CommandChannelsPage" as C_0009603871826031821273
+class C_0009603871826031821273 {
++CommandChannelsPage(CommandChannelsPageViewModel & viewModel, QWidget * parent = nullptr) : void
++~CommandChannelsPage() = default : void
+..
++commandedStateChangeRequested(std::uint64_t commandChannelId, std::uint64_t stateValueId) : void
++metaObject() const : const QMetaObject *
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
+-rebuild() : void
++sourceChannelSelectionChanged(std::uint64_t commandChannelId, std::uint64_t sourceChannelId) : void
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
+__
+-m_viewModel : QPointer<CommandChannelsPageViewModel>
+{static} +staticMetaObject : const QMetaObject
+}
+class "CommandChannelsPageViewFactory" as C_0010981256854545778658
+class C_0010981256854545778658 {
++createView(widget_logic_dialog::page_interface::BasePageViewModel & page, QWidget * parent) const : core::Result<QPointer<widget_logic_dialog::page_interface::BasePageView>,QString>
++isRelevantFor(const widget_logic_dialog::page_interface::BasePageViewModel & page) const : bool
+__
+}
+class "CommandChannelsPageViewModelFactory" as C_0006129358184442795529
+class C_0006129358184442795529 {
++CommandChannelsPageViewModelFactory(std::shared_ptr<IStateChannelPresenter> stateChannelPresenter) : void
+..
++createViewModel(ILogicWidget & logicWidget, QObject * parent) const : core::Result<QPointer<widget_logic_dialog::page_interface::BasePageViewModel>,QString>
++isRelevantFor(const ILogicWidget & logicWidget) const : bool
+__
+-m_stateChannelPresenter : std::shared_ptr<IStateChannelPresenter>
+}
+}
+package [display_state_page] as C_0001299420882688299986 {
+class "DisplayStatePageViewModel" as C_0014745814624745881696
+class C_0014745814624745881696 {
++DisplayStatePageViewModel(std::shared_ptr<IStateChannelPresenter> stateChannelPresenter, QObject & logicWidget, QObject * parent = nullptr) : void
++~DisplayStatePageViewModel() = default : void
+..
++apply() : core::Result<bool,QString>
++channelParameters() const : const std::vector<DisplayStateChannelParameters> &
++errorOccurred(const QString & message) : void
++load() : void
++metaObject() const : const QMetaObject *
++presentationChanged() : void
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
++setDisplayStateValue(std::uint64_t displayStateValueId, std::uint64_t sourceStateValueId) : void
++setSourceChannel(std::uint64_t displayChannelId, std::uint64_t sourceChannelId) : void
++sourceOptions() const : const std::vector<SourceChannelOption> &
+-stateDisplay() const : IStateDisplay *
++stateValueOptions(std::uint64_t sourceChannelId) const : std::vector<StateValueOption>
++title() const : QString
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
++valueParameters(std::uint64_t displayChannelId) const : std::vector<DisplayStateValueParameters>
+__
+-m_channelParameters : std::vector<DisplayStateChannelParameters>
+-m_logicWidget : QPointer<QObject>
+-m_sourceOptions : std::vector<SourceChannelOption>
+-m_stateChannelPresenter : std::shared_ptr<IStateChannelPresenter>
+-m_valueParameters : std::vector<DisplayStateValueParameters>
+{static} +staticMetaObject : const QMetaObject
+}
+class "DisplayStatePage" as C_0007302665032381225610
+class C_0007302665032381225610 {
++DisplayStatePage(DisplayStatePageViewModel & viewModel, QWidget * parent = nullptr) : void
++~DisplayStatePage() = default : void
+..
++displayStateValueChangeRequested(std::uint64_t displayStateValueId, std::uint64_t sourceStateValueId) : void
++metaObject() const : const QMetaObject *
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
+-rebuild() : void
++sourceChannelSelectionChanged(std::uint64_t displayChannelId, std::uint64_t sourceChannelId) : void
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
+__
+{static} +LABEL_WIDTH : const int
+-m_viewModel : QPointer<DisplayStatePageViewModel>
+{static} +staticMetaObject : const QMetaObject
+}
+class "DisplayStatePageViewFactory" as C_0001917520365475161551
+class C_0001917520365475161551 {
++createView(widget_logic_dialog::page_interface::BasePageViewModel & page, QWidget * parent) const : core::Result<QPointer<widget_logic_dialog::page_interface::BasePageView>,QString>
++isRelevantFor(const widget_logic_dialog::page_interface::BasePageViewModel & page) const : bool
+__
+}
+class "DisplayStatePageViewModelFactory" as C_0013045311864407707054
+class C_0013045311864407707054 {
++DisplayStatePageViewModelFactory(std::shared_ptr<IStateChannelPresenter> stateChannelPresenter) : void
+..
++createViewModel(ILogicWidget & logicWidget, QObject * parent) const : core::Result<QPointer<widget_logic_dialog::page_interface::BasePageViewModel>,QString>
++isRelevantFor(const ILogicWidget & logicWidget) const : bool
+__
+-m_stateChannelPresenter : std::shared_ptr<IStateChannelPresenter>
+}
+}
+package [state_channel_page] as C_0014590634893218334697 {
+class "StateValueRow" as C_0001610090166542765081
+class C_0001610090166542765081 {
+__
++color : QString
++label : QString
++stateValueId : std::uint64_t
+}
+class "StateChannelsPageViewModel" as C_0000054439936349962457
+class C_0000054439936349962457 {
++StateChannelsPageViewModel(std::shared_ptr<IStateChannelPresenter> stateChannelPresenter, QObject & logicWidget, QObject * parent = nullptr) : void
++~StateChannelsPageViewModel() = default : void
+..
++apply() : core::Result<bool,QString>
++channelParameters() const : const std::vector<StateChannelParameters> &
++errorOccurred(const QString & message) : void
++load() : void
++metaObject() const : const QMetaObject *
++presentationChanged() : void
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
+-reader() const : IStateChannelReader *
++setSourceChannel(std::uint64_t displayChannelId, std::uint64_t sourceChannelId) : void
++setStateValueColor(std::uint64_t stateValueId, const QString & color) : void
++sourceOptions() const : const std::vector<SourceChannelOption> &
++stateValueRows(std::uint64_t displayChannelId) const : std::vector<StateValueRow>
++title() const : QString
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
+__
+{static} +DEFAULT_COLOR : const char[8]
+-m_channelParameters : std::vector<StateChannelParameters>
+-m_colors : std::vector<StateValueParameters>
+-m_logicWidget : QPointer<QObject>
+-m_sourceOptions : std::vector<SourceChannelOption>
+-m_stateChannelPresenter : std::shared_ptr<IStateChannelPresenter>
+{static} +staticMetaObject : const QMetaObject
+}
+class "StateChannelsPage" as C_0004683794111410548465
+class C_0004683794111410548465 {
++StateChannelsPage(StateChannelsPageViewModel & viewModel, QWidget * parent = nullptr) : void
++~StateChannelsPage() = default : void
+..
+-chooseColor(QPushButton & button, std::uint64_t stateValueId, const QString & label) : void
++metaObject() const : const QMetaObject *
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
+-rebuild() : void
++sourceChannelSelectionChanged(std::uint64_t displayChannelId, std::uint64_t sourceChannelId) : void
++stateValueColorChangeRequested(std::uint64_t stateValueId, const QString & color) : void
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
+__
+-m_viewModel : QPointer<StateChannelsPageViewModel>
+{static} +staticMetaObject : const QMetaObject
+}
+class "StateChannelsPageViewFactory" as C_0014902809099748744986
+class C_0014902809099748744986 {
++createView(widget_logic_dialog::page_interface::BasePageViewModel & page, QWidget * parent) const : core::Result<QPointer<widget_logic_dialog::page_interface::BasePageView>,QString>
++isRelevantFor(const widget_logic_dialog::page_interface::BasePageViewModel & page) const : bool
+__
+}
+class "StateChannelsPageViewModelFactory" as C_0009730130597086196641
+class C_0009730130597086196641 {
++StateChannelsPageViewModelFactory(std::shared_ptr<IStateChannelPresenter> stateChannelPresenter) : void
+..
++createViewModel(ILogicWidget & logicWidget, QObject * parent) const : core::Result<QPointer<widget_logic_dialog::page_interface::BasePageViewModel>,QString>
++isRelevantFor(const ILogicWidget & logicWidget) const : bool
+__
+-m_stateChannelPresenter : std::shared_ptr<IStateChannelPresenter>
+}
+}
+package [telemetry_channel_page] as C_0009720947485494158599 {
+class "TelemetryChannelsPageViewModel" as C_0016510942636342809833
+class C_0016510942636342809833 {
++TelemetryChannelsPageViewModel(std::shared_ptr<ITelemetryChannelPresenter> telemetryChannelPresenter, QObject & logicWidget, QObject * parent = nullptr) : void
++~TelemetryChannelsPageViewModel() = default : void
+..
++apply() : core::Result<bool,QString>
++channelParameters() const : const std::vector<TelemetryChannelParameters> &
++errorOccurred(const QString & message) : void
+-find(std::uint64_t displayChannelId) : TelemetryChannelParameters *
++load() : void
++metaObject() const : const QMetaObject *
++presentationChanged() : void
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
+-reader() const : ITelemetryChannelReader *
++setRounding(std::uint64_t displayChannelId, std::uint8_t decimals) : void
++setSourceChannel(std::uint64_t displayChannelId, std::uint64_t sourceChannelId) : void
++sourceOptions() const : const std::vector<SourceChannelOption> &
++title() const : QString
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
+__
+-m_channelParameters : std::vector<TelemetryChannelParameters>
+-m_logicWidget : QPointer<QObject>
+-m_sourceOptions : std::vector<SourceChannelOption>
+-m_telemetryChannelPresenter : std::shared_ptr<ITelemetryChannelPresenter>
+{static} +staticMetaObject : const QMetaObject
+}
+class "TelemetryChannelsPage" as C_0014360336454368900257
+class C_0014360336454368900257 {
++TelemetryChannelsPage(TelemetryChannelsPageViewModel & viewModel, QWidget * parent = nullptr) : void
++~TelemetryChannelsPage() = default : void
+..
+-build() : void
++metaObject() const : const QMetaObject *
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
++roundingChangeRequested(std::uint64_t displayChannelId, std::uint8_t decimals) : void
++sourceChannelSelectionChanged(std::uint64_t displayChannelId, std::uint64_t sourceChannelId) : void
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
+__
+{static} +MAX_ROUNDING : const int
+-m_viewModel : QPointer<TelemetryChannelsPageViewModel>
+{static} +staticMetaObject : const QMetaObject
+}
+class "TelemetryChannelsPageViewFactory" as C_0011591821210954414218
+class C_0011591821210954414218 {
++createView(widget_logic_dialog::page_interface::BasePageViewModel & page, QWidget * parent) const : core::Result<QPointer<widget_logic_dialog::page_interface::BasePageView>,QString>
++isRelevantFor(const widget_logic_dialog::page_interface::BasePageViewModel & page) const : bool
+__
+}
+class "TelemetryChannelsPageViewModelFactory" as C_0003919705448554312945
+class C_0003919705448554312945 {
++TelemetryChannelsPageViewModelFactory(std::shared_ptr<ITelemetryChannelPresenter> telemetryChannelPresenter) : void
+..
++createViewModel(ILogicWidget & logicWidget, QObject * parent) const : core::Result<QPointer<widget_logic_dialog::page_interface::BasePageViewModel>,QString>
++isRelevantFor(const ILogicWidget & logicWidget) const : bool
+__
+-m_telemetryChannelPresenter : std::shared_ptr<ITelemetryChannelPresenter>
+}
+}
+class "PageFactories" as C_0002942988199282033471
+class C_0002942988199282033471 {
+__
++viewFactories : std::vector<std::shared_ptr<widget_logic_dialog::page_interface::IPageViewFactory>>
++viewModelFactories : std::vector<std::shared_ptr<widget_logic_dialog::page_interface::IPageViewModelFactory>>
+}
+}
+package [widget_logic_dialog] as C_0008745647667020153407 {
+package [page_interface] as C_0015293199588921802924 {
+abstract "BasePageViewModel" as C_0007602731454258568732
+abstract C_0007602731454258568732 {
++BasePageViewModel(QObject * parent = nullptr) : void
++~BasePageViewModel() = default : void
+..
+{abstract} +apply() = 0 : core::Result<bool,QString>
++metaObject() const : const QMetaObject *
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
+{abstract} +title() const = 0 : QString
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
+__
+{static} +staticMetaObject : const QMetaObject
+}
+class "BasePageView" as C_0008998680845617447743
+class C_0008998680845617447743 {
+#BasePageView(BasePageViewModel & viewModel, QWidget * parent = nullptr) : void
++~BasePageView() = default : void
+..
+#addContentWidget(QWidget & widget) : void
+#clearContent() : void
++metaObject() const : const QMetaObject *
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
++sizeHint() const : QSize
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
++viewModel() const : BasePageViewModel *
+__
+-m_contentLayout : QPointer<QVBoxLayout>
+-m_viewModel : QPointer<BasePageViewModel>
+{static} +staticMetaObject : const QMetaObject
+}
+abstract "IPageViewFactory" as C_0010944639211073056273
+abstract C_0010944639211073056273 {
+#IPageViewFactory() = default : void
+#IPageViewFactory(const IPageViewFactory &) = default : void
++~IPageViewFactory() constexpr = default : void
+..
+#operator=(const IPageViewFactory &) constexpr = default : IPageViewFactory &
+..
+{abstract} +createView(BasePageViewModel & page, QWidget * parent) const = 0 : core::Result<QPointer<BasePageView>,QString>
+{abstract} +isRelevantFor(const BasePageViewModel & page) const = 0 : bool
+__
+}
+abstract "IPageViewModelFactory" as C_0002768286463148677440
+abstract C_0002768286463148677440 {
+#IPageViewModelFactory() = default : void
+#IPageViewModelFactory(const IPageViewModelFactory &) = default : void
++~IPageViewModelFactory() constexpr = default : void
+..
+#operator=(const IPageViewModelFactory &) constexpr = default : IPageViewModelFactory &
+..
+{abstract} +createViewModel(ILogicWidget & logicWidget, QObject * parent) const = 0 : core::Result<QPointer<BasePageViewModel>,QString>
+{abstract} +isRelevantFor(const ILogicWidget & logicWidget) const = 0 : bool
+__
+}
+}
+}
+package [view_model_provider_interface] as C_0014706446750463686184 {
+abstract "IViewModelProvider" as C_0003399075516688948670
+abstract C_0003399075516688948670 {
+#IViewModelProvider() = default : void
+#IViewModelProvider(const IViewModelProvider &) = default : void
++~IViewModelProvider() constexpr = default : void
+..
+#operator=(const IViewModelProvider &) constexpr = default : IViewModelProvider &
+..
+{abstract} +viewModel() const = 0 : QObject *
+__
+}
+}
+package [logic_widget_interface] as C_0012349092111907315056 {
+class "ILogicWidget" as C_0007097241367944324291
+class C_0007097241367944324291 {
+#ILogicWidget() = default : void
+#ILogicWidget(const ILogicWidget &) = default : void
++~ILogicWidget() constexpr = default : void
+..
+#operator=(const ILogicWidget &) constexpr = default : ILogicWidget &
+__
+}
+}
+C_0016595959788894325857 ..> C_0004241437222510607717
+C_0017589782152776658069 ..> C_0014642574342095685529
+C_0017589782152776658069 ..> C_0010087018605446305651
+C_0014706917743801889199 ..> C_0007132161116132935569
+C_0014706917743801889199 ..> C_0016684922856565009915
+C_0009100359293392501759 ..> C_0012322487848845868277
+C_0000748535920234199007 ..> C_0013081660670849427728
+C_0004014450019435826257 ..> C_0004241437222510607717
+C_0004014450019435826257 ..> C_0005444372507395817457
+C_0004014450019435826257 ..> C_0002042921021561804027
+C_0004014450019435826257 ..> C_0016595959788894325857
+C_0007602731454258568732 <|-- C_0004014450019435826257
+C_0009603871826031821273 ..> C_0004014450019435826257
+C_0008998680845617447743 <|-- C_0009603871826031821273
+C_0010981256854545778658 ..> C_0007602731454258568732
+C_0010981256854545778658 ..> C_0008998680845617447743
+C_0010944639211073056273 <|-- C_0010981256854545778658
+C_0006129358184442795529 ..> C_0007097241367944324291
+C_0006129358184442795529 ..> C_0007602731454258568732
+C_0002768286463148677440 <|-- C_0006129358184442795529
+C_0014745814624745881696 ..> C_0014642574342095685529
+C_0014745814624745881696 ..> C_0010087018605446305651
+C_0014745814624745881696 ..> C_0005444372507395817457
+C_0014745814624745881696 ..> C_0002042921021561804027
+C_0014745814624745881696 ..> C_0017589782152776658069
+C_0007602731454258568732 <|-- C_0014745814624745881696
+C_0007302665032381225610 ..> C_0014745814624745881696
+C_0008998680845617447743 <|-- C_0007302665032381225610
+C_0001917520365475161551 ..> C_0007602731454258568732
+C_0001917520365475161551 ..> C_0008998680845617447743
+C_0010944639211073056273 <|-- C_0001917520365475161551
+C_0013045311864407707054 ..> C_0007097241367944324291
+C_0013045311864407707054 ..> C_0007602731454258568732
+C_0002768286463148677440 <|-- C_0013045311864407707054
+C_0000054439936349962457 ..> C_0007132161116132935569
+C_0000054439936349962457 ..> C_0005444372507395817457
+C_0000054439936349962457 ..> C_0001610090166542765081
+C_0000054439936349962457 ..> C_0014706917743801889199
+C_0007602731454258568732 <|-- C_0000054439936349962457
+C_0004683794111410548465 ..> C_0000054439936349962457
+C_0008998680845617447743 <|-- C_0004683794111410548465
+C_0014902809099748744986 ..> C_0007602731454258568732
+C_0014902809099748744986 ..> C_0008998680845617447743
+C_0010944639211073056273 <|-- C_0014902809099748744986
+C_0009730130597086196641 ..> C_0007097241367944324291
+C_0009730130597086196641 ..> C_0007602731454258568732
+C_0002768286463148677440 <|-- C_0009730130597086196641
+C_0016510942636342809833 ..> C_0012322487848845868277
+C_0016510942636342809833 ..> C_0005444372507395817457
+C_0016510942636342809833 ..> C_0009100359293392501759
+C_0007602731454258568732 <|-- C_0016510942636342809833
+C_0014360336454368900257 ..> C_0016510942636342809833
+C_0008998680845617447743 <|-- C_0014360336454368900257
+C_0011591821210954414218 ..> C_0007602731454258568732
+C_0011591821210954414218 ..> C_0008998680845617447743
+C_0010944639211073056273 <|-- C_0011591821210954414218
+C_0003919705448554312945 ..> C_0007097241367944324291
+C_0003919705448554312945 ..> C_0007602731454258568732
+C_0002768286463148677440 <|-- C_0003919705448554312945
+C_0008998680845617447743 ..> C_0007602731454258568732
+C_0003399075516688948670 <|-- C_0008998680845617447743
+C_0010944639211073056273 ..> C_0007602731454258568732
+C_0010944639211073056273 ..> C_0008998680845617447743
+C_0002768286463148677440 ..> C_0007097241367944324291
+C_0002768286463148677440 ..> C_0007602731454258568732
+
+'Generated with clang-uml, version 0.6.3
+'LLVM version clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+@enduml

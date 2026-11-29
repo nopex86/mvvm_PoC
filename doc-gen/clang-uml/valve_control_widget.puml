@@ -1,0 +1,292 @@
+@startuml
+title valve_control_widget : classes, héritage, dépendances
+skinparam classAttributeIconSize 0
+package [valve_control_widget] as C_0005073842317518086242 {
+class "ValveControlWidgetPresentation" as C_0003070124655859493173
+class C_0003070124655859493173 {
++operator==(const ValveControlWidgetPresentation & other) const = default : bool
+__
++commandEnabled : bool
++commandText : QString
++locked : bool
++pressureDeltaText : QString
++stateColor : QString
++stateText : QString
++title : QString
+}
+class "ValveControlWidgetChannelDefaults" as C_0002658488948727484826
+class C_0002658488948727484826 {
+__
++armedValueId : std::uint64_t
++closedValueId : std::uint64_t
++downstreamPressureChannelId : std::uint64_t
++fireValueId : std::uint64_t
++openValueId : std::uint64_t
++positionChannelId : std::uint64_t
++testChannelId : std::uint64_t
++upstreamPressureChannelId : std::uint64_t
+}
+class "ValveControlWidgetViewModel" as C_0013045725395322677297
+class C_0013045725395322677297 {
++ValveControlWidgetViewModel(std::shared_ptr<ITelemetryChannelPresenter> telemetryPresenter, std::shared_ptr<IStateChannelPresenter> statePresenter, QTimer & refreshTimer, const ValveControlWidgetChannelDefaults & defaults, QObject * parent = nullptr) : void
++~ValveControlWidgetViewModel() = default : void
+..
+-computePresentation() const : ValveControlWidgetPresentation
++getCommandChannelParameters() const : core::Result<std::vector<CommandChannelParameters>,std::string>
++getDisplayStateChannelParameters() const : core::Result<std::vector<DisplayStateChannelParameters>,std::string>
++getDisplayStateValueParameters() const : core::Result<std::vector<DisplayStateValueParameters>,std::string>
++getStateChannelParameters() const : core::Result<std::vector<StateChannelParameters>,std::string>
++getStateValueParameters() const : core::Result<std::vector<StateValueParameters>,std::string>
++getTelemetryChannelParameters() const : core::Result<std::vector<TelemetryChannelParameters>,std::string>
+-latestStateValueId(std::uint64_t stateChannelId) const : std::optional<std::uint64_t>
+-latestTelemetryValue(std::uint64_t telemetryChannelId) const : std::optional<double>
++metaObject() const : const QMetaObject *
++presentation() const : const ValveControlWidgetPresentation &
++presentationChanged() : void
+-proposedCommand(std::optional<std::uint64_t> positionValueId) const : const CommandChannelParameters *
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
++refresh() : void
+-regenerateStateValueColors() : void
++requestCommand() : void
++setCommandChannelParameters(const CommandChannelParameters & parameters) : core::Result<bool,std::string>
++setDisplayStateChannelParameters(const DisplayStateChannelParameters & parameters) : core::Result<bool,std::string>
++setDisplayStateValueParameters(const DisplayStateValueParameters & parameters) : core::Result<bool,std::string>
++setStateChannelParameters(const StateChannelParameters & parameters) : core::Result<bool,std::string>
++setStateValueParameters(const StateValueParameters & parameters) : core::Result<bool,std::string>
++setTelemetryChannelParameters(const TelemetryChannelParameters & parameters) : core::Result<bool,std::string>
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
+__
+{static} +CLOSE_COMMAND : const std::uint64_t
+{static} +DEFAULT_STATE_COLOR : const char[8]
+{static} +DOWNSTREAM_CHANNEL : const std::uint64_t
+{static} +LOCKED_ARMED_STATE : const std::uint64_t
+{static} +LOCKED_FIRE_STATE : const std::uint64_t
+{static} +OPEN_COMMAND : const std::uint64_t
+{static} +POSITION_CHANNEL : const std::uint64_t
+{static} +TEST_CHANNEL : const std::uint64_t
+{static} +UPSTREAM_CHANNEL : const std::uint64_t
+-m_commands : std::vector<CommandChannelParameters>
+-m_displayStateChannels : std::vector<DisplayStateChannelParameters>
+-m_displayStateValues : std::vector<DisplayStateValueParameters>
+-m_presentation : ValveControlWidgetPresentation
+-m_refreshTimer : QPointer<QTimer>
+-m_stateChannels : std::vector<StateChannelParameters>
+-m_statePresenter : std::shared_ptr<IStateChannelPresenter>
+-m_stateValueColors : std::vector<StateValueParameters>
+-m_telemetryChannels : std::vector<TelemetryChannelParameters>
+-m_telemetryPresenter : std::shared_ptr<ITelemetryChannelPresenter>
+{static} +staticMetaObject : const QMetaObject
+}
+class "ValveControlWidget" as C_0011103755766536147001
+class C_0011103755766536147001 {
++ValveControlWidget(QWidget * parent = nullptr) : void
++ValveControlWidget(ValveControlWidgetViewModel & viewModel, QWidget * parent = nullptr) : void
++~ValveControlWidget() = default : void
+..
+-applyPresentation(const ValveControlWidgetPresentation & presentation) : void
+-buildLayout() : void
++metaObject() const : const QMetaObject *
+-onPresentationChanged() : void
+{static} -qt_create_metaobjectdata<typename>() constexpr : auto
++qt_metacall(QMetaObject::Call, int, void **) : int
++qt_metacast(const char *) : void *
+{static} -qt_static_metacall(QObject *, QMetaObject::Call, int, void **) : void
+{static} +tr(const char * s, const char * c = nullptr, int n = -1) : QString
++viewModel() const : ValveControlWidgetViewModel *
+__
+-m_commandButton : QPointer<QPushButton>
+-m_outerFrame : QPointer<QFrame>
+-m_pressureDeltaLabel : QPointer<QLabel>
+-m_stateLabel : QPointer<QLabel>
+-m_titleLabel : QPointer<QLabel>
+-m_viewModel : QPointer<ValveControlWidgetViewModel>
+{static} +staticMetaObject : const QMetaObject
+}
+class "ValveControlWidgetFactory" as C_0013085946736468138817
+class C_0013085946736468138817 {
++ValveControlWidgetFactory(QString typeId, QString displayName, std::shared_ptr<ITelemetryChannelPresenter> telemetryPresenter, std::shared_ptr<IStateChannelPresenter> statePresenter, QTimer & refreshTimer, const ValveControlWidgetChannelDefaults & defaults) : void
+..
+#createViewModel() : core::Result<std::unique_ptr<ValveControlWidgetViewModel>,QString>
++defaultSize() const : QSizeF
++displayName() const : QString
++typeId() const : QString
+__
+-m_defaults : ValveControlWidgetChannelDefaults
+-m_displayName : QString
+-m_refreshTimer : QPointer<QTimer>
+-m_statePresenter : std::shared_ptr<IStateChannelPresenter>
+-m_telemetryPresenter : std::shared_ptr<ITelemetryChannelPresenter>
+-m_typeId : QString
+}
+class "ValveControlWidgetPreset" as C_0011386153773853998138
+class C_0011386153773853998138 {
+__
++defaults : ValveControlWidgetChannelDefaults
++displayName : QString
++typeId : QString
+}
+}
+package [data_reader_interface] as C_0003492181049646240015 {
+package [state_data_reader] as C_0010075534107535491033 {
+class "CommandChannelParameters" as C_0004241437222510607717
+class C_0004241437222510607717 {
+__
++commandChannelId : std::uint64_t
++commandedStateValueId : std::uint64_t
++label : std::string
++sourceChannelId : std::uint64_t
+}
+abstract "ICommandEmitter" as C_0016595959788894325857
+abstract C_0016595959788894325857 {
+#ICommandEmitter() = default : void
+#ICommandEmitter(const ICommandEmitter &) = default : void
++~ICommandEmitter() constexpr = default : void
+..
+#operator=(const ICommandEmitter &) constexpr = default : ICommandEmitter &
+..
+{abstract} +getCommandChannelParameters() const = 0 : core::Result<std::vector<CommandChannelParameters>,std::string>
+{abstract} +setCommandChannelParameters(const CommandChannelParameters & parameters) = 0 : core::Result<bool,std::string>
+__
+}
+class "StateChannelParameters" as C_0007132161116132935569
+class C_0007132161116132935569 {
+__
++displayChannelId : std::uint64_t
++label : std::string
++sourceChannelId : std::uint64_t
+}
+class "StateValueParameters" as C_0016684922856565009915
+class C_0016684922856565009915 {
+__
++color : std::string
++stateValueId : std::uint64_t
+}
+abstract "IStateChannelReader" as C_0014706917743801889199
+abstract C_0014706917743801889199 {
+#IStateChannelReader() = default : void
+#IStateChannelReader(const IStateChannelReader &) = default : void
++~IStateChannelReader() constexpr = default : void
+..
+#operator=(const IStateChannelReader &) constexpr = default : IStateChannelReader &
+..
+{abstract} +getStateChannelParameters() const = 0 : core::Result<std::vector<StateChannelParameters>,std::string>
+{abstract} +getStateValueParameters() const = 0 : core::Result<std::vector<StateValueParameters>,std::string>
+{abstract} +setStateChannelParameters(const StateChannelParameters & parameters) = 0 : core::Result<bool,std::string>
+{abstract} +setStateValueParameters(const StateValueParameters & parameters) = 0 : core::Result<bool,std::string>
+__
+}
+class "DisplayStateChannelParameters" as C_0014642574342095685529
+class C_0014642574342095685529 {
+__
++displayChannelId : std::uint64_t
++label : std::string
++sourceChannelId : std::uint64_t
+}
+class "DisplayStateValueParameters" as C_0010087018605446305651
+class C_0010087018605446305651 {
+__
++displayChannelId : std::uint64_t
++displayStateValueId : std::uint64_t
++label : std::string
++stateValueId : std::uint64_t
+}
+abstract "IStateDisplay" as C_0017589782152776658069
+abstract C_0017589782152776658069 {
+#IStateDisplay() = default : void
+#IStateDisplay(const IStateDisplay &) = default : void
++~IStateDisplay() constexpr = default : void
+..
+#operator=(const IStateDisplay &) constexpr = default : IStateDisplay &
+..
+{abstract} +getDisplayStateChannelParameters() const = 0 : core::Result<std::vector<DisplayStateChannelParameters>,std::string>
+{abstract} +getDisplayStateValueParameters() const = 0 : core::Result<std::vector<DisplayStateValueParameters>,std::string>
+{abstract} +setDisplayStateChannelParameters(const DisplayStateChannelParameters & parameters) = 0 : core::Result<bool,std::string>
+{abstract} +setDisplayStateValueParameters(const DisplayStateValueParameters & parameters) = 0 : core::Result<bool,std::string>
+__
+}
+}
+package [telemetry_data_reader] as C_0006588342813853348019 {
+class "TelemetryChannelParameters" as C_0012322487848845868277
+class C_0012322487848845868277 {
+__
++displayChannelId : std::uint64_t
++label : std::string
++rounding : std::uint8_t
++sourceChannelId : std::uint64_t
+}
+abstract "ITelemetryChannelReader" as C_0009100359293392501759
+abstract C_0009100359293392501759 {
+#ITelemetryChannelReader() = default : void
+#ITelemetryChannelReader(const ITelemetryChannelReader &) = default : void
++~ITelemetryChannelReader() constexpr = default : void
+..
+#operator=(const ITelemetryChannelReader &) constexpr = default : ITelemetryChannelReader &
+..
+{abstract} +getTelemetryChannelParameters() const = 0 : core::Result<std::vector<TelemetryChannelParameters>,std::string>
+{abstract} +setTelemetryChannelParameters(const TelemetryChannelParameters & parameters) = 0 : core::Result<bool,std::string>
+__
+}
+}
+}
+package [logic_widget_interface] as C_0012349092111907315056 {
+class "ILogicWidget" as C_0007097241367944324291
+class C_0007097241367944324291 {
+#ILogicWidget() = default : void
+#ILogicWidget(const ILogicWidget &) = default : void
++~ILogicWidget() constexpr = default : void
+..
+#operator=(const ILogicWidget &) constexpr = default : ILogicWidget &
+__
+}
+}
+package [view_model_provider_interface] as C_0014706446750463686184 {
+abstract "IViewModelProvider" as C_0003399075516688948670
+abstract C_0003399075516688948670 {
+#IViewModelProvider() = default : void
+#IViewModelProvider(const IViewModelProvider &) = default : void
++~IViewModelProvider() constexpr = default : void
+..
+#operator=(const IViewModelProvider &) constexpr = default : IViewModelProvider &
+..
+{abstract} +viewModel() const = 0 : QObject *
+__
+}
+}
+package [plan_widget_interface] as C_0011612595339743335637 {
+class "PlanWidgetFactory<valve_control_widget::ValveControlWidget,valve_control_widget::ValveControlWidgetViewModel>" as C_0012586980896436383048
+class C_0012586980896436383048 {
+__
+}
+}
+C_0013045725395322677297 ..> C_0002658488948727484826
+C_0013045725395322677297 ..> C_0012322487848845868277
+C_0013045725395322677297 ..> C_0007132161116132935569
+C_0013045725395322677297 ..> C_0016684922856565009915
+C_0013045725395322677297 ..> C_0004241437222510607717
+C_0013045725395322677297 ..> C_0014642574342095685529
+C_0013045725395322677297 ..> C_0010087018605446305651
+C_0007097241367944324291 <|-- C_0013045725395322677297
+C_0009100359293392501759 <|-- C_0013045725395322677297
+C_0014706917743801889199 <|-- C_0013045725395322677297
+C_0016595959788894325857 <|-- C_0013045725395322677297
+C_0017589782152776658069 <|-- C_0013045725395322677297
+C_0011103755766536147001 ..> C_0013045725395322677297
+C_0011103755766536147001 ..> C_0003070124655859493173
+C_0003399075516688948670 <|-- C_0011103755766536147001
+C_0013085946736468138817 ..> C_0013045725395322677297
+C_0012586980896436383048 <|-- C_0013085946736468138817
+C_0016595959788894325857 ..> C_0004241437222510607717
+C_0014706917743801889199 ..> C_0007132161116132935569
+C_0014706917743801889199 ..> C_0016684922856565009915
+C_0017589782152776658069 ..> C_0014642574342095685529
+C_0017589782152776658069 ..> C_0010087018605446305651
+C_0009100359293392501759 ..> C_0012322487848845868277
+C_0012586980896436383048 ..> C_0011103755766536147001
+C_0012586980896436383048 ..> C_0013045725395322677297
+
+'Generated with clang-uml, version 0.6.3
+'LLVM version clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+@enduml

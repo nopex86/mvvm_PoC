@@ -1,0 +1,278 @@
+@startuml
+title valve_control_widget : ownership (composition, agrégation, association)
+skinparam classAttributeIconSize 0
+package [valve_control_widget] as C_0005073842317518086242 {
+class "ValveControlWidgetPresentation" as C_0003070124655859493173
+class C_0003070124655859493173 {
+__
+}
+class "ValveControlWidgetChannelDefaults" as C_0002658488948727484826
+class C_0002658488948727484826 {
+__
+}
+class "ValveControlWidgetViewModel" as C_0013045725395322677297
+class C_0013045725395322677297 {
+__
+}
+class "ValveControlWidget" as C_0011103755766536147001
+class C_0011103755766536147001 {
+__
+}
+class "ValveControlWidgetFactory" as C_0013085946736468138817
+class C_0013085946736468138817 {
+__
+}
+class "ValveControlWidgetPreset" as C_0011386153773853998138
+class C_0011386153773853998138 {
+__
+}
+}
+package [core] as C_0017205139818296233332 {
+class "ok_tag_t" as C_0003134948952259421718
+class C_0003134948952259421718 {
+__
+}
+class "err_tag_t" as C_0017176235074744747339
+class C_0017176235074744747339 {
+__
+}
+class "bad_result_access" as C_0014414028830328657328
+class C_0014414028830328657328 {
+__
+}
+class "Ok<T>" as C_0008602512124965407116
+class C_0008602512124965407116 {
+__
+}
+class "Err<E>" as C_0014730263832478090894
+class C_0014730263832478090894 {
+__
+}
+class "Result<T,E>" as C_0004301246212157218680
+class C_0004301246212157218680 {
+__
+}
+class "Result<bool,std::string>" as C_0015743839345456911531
+class C_0015743839345456911531 {
+__
+}
+class "Result<data_interface::state_data::StateChannel,std::string>" as C_0005382201940726609547
+class C_0005382201940726609547 {
+__
+}
+class "Result<data_interface::state_data::StateValue,std::string>" as C_0013585694412133847269
+class C_0013585694412133847269 {
+__
+}
+class "Result<data_interface::state_data::State,std::string>" as C_0007146390065199807026
+class C_0007146390065199807026 {
+__
+}
+class "Result<std::vector<std::uint64_t>,std::string>" as C_0014114849981624042571
+class C_0014114849981624042571 {
+__
+}
+class "Result<data_interface::telemetry_data::TelemetryChannel,std::string>" as C_0005035772450616007095
+class C_0005035772450616007095 {
+__
+}
+class "Result<data_interface::telemetry_data::TelemetryChannelConstraint,std::string>" as C_0015015795678808558670
+class C_0015015795678808558670 {
+__
+}
+class "Result<data_interface::telemetry_data::Calibration,std::string>" as C_0002983237517625875827
+class C_0002983237517625875827 {
+__
+}
+class "Result<data_interface::telemetry_data::Telemetry,std::string>" as C_0006566071634669753174
+class C_0006566071634669753174 {
+__
+}
+class "Result<std::vector<data_reader_interface::state_data_reader::CommandChannelParameters>,std::string>" as C_0014009465496762732241
+class C_0014009465496762732241 {
+__
+}
+class "Result<std::vector<data_reader_interface::state_data_reader::StateChannelParameters>,std::string>" as C_0016551133096378493325
+class C_0016551133096378493325 {
+__
+}
+class "Result<std::vector<data_reader_interface::state_data_reader::StateValueParameters>,std::string>" as C_0005023945548289603851
+class C_0005023945548289603851 {
+__
+}
+class "Result<std::vector<data_reader_interface::state_data_reader::DisplayStateChannelParameters>,std::string>" as C_0004107078707968645789
+class C_0004107078707968645789 {
+__
+}
+class "Result<std::vector<data_reader_interface::state_data_reader::DisplayStateValueParameters>,std::string>" as C_0009622753911686318235
+class C_0009622753911686318235 {
+__
+}
+class "Result<std::vector<data_reader_interface::telemetry_data_reader::TelemetryChannelParameters>,std::string>" as C_0006716047789449629809
+class C_0006716047789449629809 {
+__
+}
+class "Result<std::unique_ptr<QWidget>,QString>" as C_0012255925439741132411
+class C_0012255925439741132411 {
+__
+}
+class "Result<std::unique_ptr<TViewModel>,QString>" as C_0001083089139265323414
+class C_0001083089139265323414 {
+__
+}
+class "Result<std::unique_ptr<valve_control_widget::ValveControlWidgetViewModel>,QString>" as C_0008138039166855982154
+class C_0008138039166855982154 {
+__
+}
+class "Result<bool,QString>" as C_0006080316334953316793
+class C_0006080316334953316793 {
+__
+}
+}
+package [data_interface] as C_0014856968095828474027 {
+package [state_data] as C_0002828121737498204809 {
+class "IStateChannelObserver" as C_0011306970608590433310
+class C_0011306970608590433310 {
+__
+}
+class "State" as C_0003218816499700261802
+class C_0003218816499700261802 {
+__
+}
+class "StateChannel" as C_0007914474402058565085
+class C_0007914474402058565085 {
+__
+}
+class "StateValue" as C_0017229328643317343571
+class C_0017229328643317343571 {
+__
+}
+class "IStateChannelPresenter" as C_0011763070239288793292
+class C_0011763070239288793292 {
+__
+}
+}
+package [telemetry_data] as C_0015189486855515986587 {
+class "Calibration" as C_0017649104575946278653
+class C_0017649104575946278653 {
+__
+}
+class "ITelemetryChannelObserver" as C_0010171411814502187622
+class C_0010171411814502187622 {
+__
+}
+class "Telemetry" as C_0004277669512241154862
+class C_0004277669512241154862 {
+__
+}
+class "TelemetryChannel" as C_0007996617547101453977
+class C_0007996617547101453977 {
+__
+}
+class "TelemetryChannelConstraint" as C_0014065307049850753654
+class C_0014065307049850753654 {
+__
+}
+class "ITelemetryChannelPresenter" as C_0005045730285373981828
+class C_0005045730285373981828 {
+__
+}
+}
+}
+package [data_reader_interface] as C_0003492181049646240015 {
+package [state_data_reader] as C_0010075534107535491033 {
+class "CommandChannelParameters" as C_0004241437222510607717
+class C_0004241437222510607717 {
+__
+}
+class "ICommandEmitter" as C_0016595959788894325857
+class C_0016595959788894325857 {
+__
+}
+class "StateChannelParameters" as C_0007132161116132935569
+class C_0007132161116132935569 {
+__
+}
+class "StateValueParameters" as C_0016684922856565009915
+class C_0016684922856565009915 {
+__
+}
+class "IStateChannelReader" as C_0014706917743801889199
+class C_0014706917743801889199 {
+__
+}
+class "DisplayStateChannelParameters" as C_0014642574342095685529
+class C_0014642574342095685529 {
+__
+}
+class "DisplayStateValueParameters" as C_0010087018605446305651
+class C_0010087018605446305651 {
+__
+}
+class "IStateDisplay" as C_0017589782152776658069
+class C_0017589782152776658069 {
+__
+}
+}
+package [telemetry_data_reader] as C_0006588342813853348019 {
+class "TelemetryChannelParameters" as C_0012322487848845868277
+class C_0012322487848845868277 {
+__
+}
+class "ITelemetryChannelReader" as C_0009100359293392501759
+class C_0009100359293392501759 {
+__
+}
+}
+}
+package [logic_widget_interface] as C_0012349092111907315056 {
+class "ILogicWidget" as C_0007097241367944324291
+class C_0007097241367944324291 {
+__
+}
+}
+package [view_model_provider_interface] as C_0014706446750463686184 {
+class "IViewModelProvider" as C_0003399075516688948670
+class C_0003399075516688948670 {
+__
+}
+}
+package [plan_widget_interface] as C_0011612595339743335637 {
+class "IPlanWidgetFactory" as C_0009133636581255944651
+class C_0009133636581255944651 {
+__
+}
+class "PlanWidgetFactory<TView,TViewModel>" as C_0014183932258548194637
+class C_0014183932258548194637 {
+__
+}
+class "PlanWidgetFactory<valve_control_widget::ValveControlWidget,valve_control_widget::ValveControlWidgetViewModel>" as C_0012586980896436383048
+class C_0012586980896436383048 {
+__
+}
+}
+package [plan_widget_registry_interface] as C_0006836048341900749453 {
+class "IPlanWidgetFactoryRegistrar" as C_0002387556973201177066
+class C_0002387556973201177066 {
+__
+}
+}
+C_0013045725395322677297 --> C_0005045730285373981828 : -m_telemetryPresenter
+C_0013045725395322677297 --> C_0011763070239288793292 : -m_statePresenter
+C_0013045725395322677297 o-- C_0012322487848845868277 : -m_telemetryChannels
+C_0013045725395322677297 o-- C_0007132161116132935569 : -m_stateChannels
+C_0013045725395322677297 o-- C_0016684922856565009915 : -m_stateValueColors
+C_0013045725395322677297 o-- C_0004241437222510607717 : -m_commands
+C_0013045725395322677297 o-- C_0014642574342095685529 : -m_displayStateChannels
+C_0013045725395322677297 o-- C_0010087018605446305651 : -m_displayStateValues
+C_0013045725395322677297 o-- C_0003070124655859493173 : -m_presentation
+C_0011103755766536147001 --> C_0013045725395322677297 : -m_viewModel
+C_0013085946736468138817 --> C_0005045730285373981828 : -m_telemetryPresenter
+C_0013085946736468138817 --> C_0011763070239288793292 : -m_statePresenter
+C_0013085946736468138817 o-- C_0002658488948727484826 : -m_defaults
+C_0011386153773853998138 o-- C_0002658488948727484826 : +defaults
+remove @unlinked
+
+'Generated with clang-uml, version 0.6.3
+'LLVM version clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+@enduml

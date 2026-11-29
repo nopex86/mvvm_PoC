@@ -1,0 +1,174 @@
+@startuml
+title data_simulation : ownership (composition, agrégation, association)
+skinparam classAttributeIconSize 0
+package [core] as C_0017205139818296233332 {
+class "ok_tag_t" as C_0003134948952259421718
+class C_0003134948952259421718 {
+__
+}
+class "err_tag_t" as C_0017176235074744747339
+class C_0017176235074744747339 {
+__
+}
+class "bad_result_access" as C_0014414028830328657328
+class C_0014414028830328657328 {
+__
+}
+class "Ok<T>" as C_0008602512124965407116
+class C_0008602512124965407116 {
+__
+}
+class "Err<E>" as C_0014730263832478090894
+class C_0014730263832478090894 {
+__
+}
+class "Result<T,E>" as C_0004301246212157218680
+class C_0004301246212157218680 {
+__
+}
+class "Result<bool,std::string>" as C_0015743839345456911531
+class C_0015743839345456911531 {
+__
+}
+class "Result<data_interface::state_data::StateChannel,std::string>" as C_0005382201940726609547
+class C_0005382201940726609547 {
+__
+}
+class "Result<data_interface::state_data::StateValue,std::string>" as C_0013585694412133847269
+class C_0013585694412133847269 {
+__
+}
+class "Result<data_interface::state_data::State,std::string>" as C_0007146390065199807026
+class C_0007146390065199807026 {
+__
+}
+class "Result<std::vector<std::uint64_t>,std::string>" as C_0014114849981624042571
+class C_0014114849981624042571 {
+__
+}
+class "Result<data_interface::telemetry_data::TelemetryChannel,std::string>" as C_0005035772450616007095
+class C_0005035772450616007095 {
+__
+}
+class "Result<data_interface::telemetry_data::TelemetryChannelConstraint,std::string>" as C_0015015795678808558670
+class C_0015015795678808558670 {
+__
+}
+class "Result<data_interface::telemetry_data::Calibration,std::string>" as C_0002983237517625875827
+class C_0002983237517625875827 {
+__
+}
+class "Result<data_interface::telemetry_data::Telemetry,std::string>" as C_0006566071634669753174
+class C_0006566071634669753174 {
+__
+}
+package [ring_buffer] as C_0001841128862522440389 {
+class "RingBuffer<T,std::size_t N>" as C_0008713958084322312450
+class C_0008713958084322312450 {
+__
+}
+class "RingBuffer<data_interface::state_data::State,RING_CAPACITY>" as C_0009203983589592762963
+class C_0009203983589592762963 {
+__
+}
+class "RingBuffer<data_interface::telemetry_data::Telemetry,RING_CAPACITY>" as C_0008756690740081960399
+class C_0008756690740081960399 {
+__
+}
+}
+class "Result<T,std::string>" as C_0014203676407270067541
+class C_0014203676407270067541 {
+__
+}
+}
+package [data_interface] as C_0014856968095828474027 {
+package [state_data] as C_0002828121737498204809 {
+class "IStateChannelObserver" as C_0011306970608590433310
+class C_0011306970608590433310 {
+__
+}
+class "State" as C_0003218816499700261802
+class C_0003218816499700261802 {
+__
+}
+class "StateChannel" as C_0007914474402058565085
+class C_0007914474402058565085 {
+__
+}
+class "StateValue" as C_0017229328643317343571
+class C_0017229328643317343571 {
+__
+}
+class "IStateChannelPresenter" as C_0011763070239288793292
+class C_0011763070239288793292 {
+__
+}
+}
+package [telemetry_data] as C_0015189486855515986587 {
+class "Calibration" as C_0017649104575946278653
+class C_0017649104575946278653 {
+__
+}
+class "ITelemetryChannelObserver" as C_0010171411814502187622
+class C_0010171411814502187622 {
+__
+}
+class "Telemetry" as C_0004277669512241154862
+class C_0004277669512241154862 {
+__
+}
+class "TelemetryChannel" as C_0007996617547101453977
+class C_0007996617547101453977 {
+__
+}
+class "TelemetryChannelConstraint" as C_0014065307049850753654
+class C_0014065307049850753654 {
+__
+}
+class "ITelemetryChannelPresenter" as C_0005045730285373981828
+class C_0005045730285373981828 {
+__
+}
+}
+}
+package [data_simulation] as C_0006004860656863637351 {
+class "BenchConfiguration" as C_0011019626478840067451
+class C_0011019626478840067451 {
+__
+}
+class "SimulatedBench" as C_0017417719994017615231
+class C_0017417719994017615231 {
+__
+}
+class "SimulatedStateChannelPresenter" as C_0003115328156264822145
+class C_0003115328156264822145 {
+__
+}
+class "SimulatedTelemetryChannelPresenter" as C_0003856705321270310895
+class C_0003856705321270310895 {
+__
+}
+class "TestBenchScenario" as C_0005827956170686231813
+class C_0005827956170686231813 {
+__
+}
+}
+C_0011019626478840067451 o-- C_0007996617547101453977 : +telemetryChannels
+C_0011019626478840067451 o-- C_0007914474402058565085 : +stateChannels
+C_0011019626478840067451 o-- C_0017229328643317343571 : +stateValues
+C_0017417719994017615231 --> C_0005045730285373981828 : +telemetryPresenter
+C_0017417719994017615231 --> C_0011763070239288793292 : +statePresenter
+C_0003115328156264822145 o-- C_0007914474402058565085 : -m_channels
+C_0003115328156264822145 o-- C_0017229328643317343571 : -m_values
+C_0003115328156264822145 --> C_0007914474402058565085 : -m_sampler
+C_0003115328156264822145 o-- C_0009203983589592762963 : -m_rings
+C_0003115328156264822145 o-- C_0011306970608590433310 : -m_observers
+C_0003856705321270310895 o-- C_0007996617547101453977 : -m_channels
+C_0003856705321270310895 --> C_0007996617547101453977 : -m_sampler
+C_0003856705321270310895 o-- C_0008756690740081960399 : -m_rings
+C_0003856705321270310895 o-- C_0010171411814502187622 : -m_observers
+remove @unlinked
+
+'Generated with clang-uml, version 0.6.3
+'LLVM version clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+@enduml

@@ -1,0 +1,32 @@
+@startuml
+title plan_widget_interface : classes, héritage, dépendances
+skinparam classAttributeIconSize 0
+package [plan_widget_interface] as C_0011612595339743335637 {
+abstract "IPlanWidgetFactory" as C_0009133636581255944651
+abstract C_0009133636581255944651 {
+#IPlanWidgetFactory() = default : void
+#IPlanWidgetFactory(const IPlanWidgetFactory &) = default : void
++~IPlanWidgetFactory() constexpr = default : void
+..
+#operator=(const IPlanWidgetFactory &) constexpr = default : IPlanWidgetFactory &
+..
+{abstract} +createPreviewView() = 0 : core::Result<std::unique_ptr<QWidget>,QString>
+{abstract} +createWidget() = 0 : core::Result<std::unique_ptr<QWidget>,QString>
+{abstract} +defaultSize() const = 0 : QSizeF
+{abstract} +displayName() const = 0 : QString
+{abstract} +typeId() const = 0 : QString
+__
+}
+abstract "PlanWidgetFactory<TView,TViewModel>" as C_0014183932258548194637
+abstract C_0014183932258548194637 {
++createPreviewView() : WidgetResult
+{abstract} #createViewModel() = 0 : core::Result<std::unique_ptr<TViewModel>,QString>
++createWidget() : WidgetResult
+__
+}
+}
+C_0009133636581255944651 <|-- C_0014183932258548194637
+
+'Generated with clang-uml, version 0.6.3
+'LLVM version clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+@enduml
