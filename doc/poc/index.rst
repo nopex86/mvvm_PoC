@@ -14,15 +14,31 @@ et découpé en composants CMake (voir :doc:`../architecture/index`).
 Origine
 ------------------------------------------------
 
-Ce PoC fait suite à la review d'un PoC précédent, Vyra. La réponse à mon rapport de
-review soulevait des points qui méritaient une démonstration plutôt qu'une
-discussion. Après plusieurs relectures, je les ai reformulés en questions, et j'ai
-déterminé les briques techniques qu'un nouveau PoC devait contenir pour y répondre :
-des interfaces entre le code Qt et le code C++ pur, une gestion des erreurs, un
-découpage MVVM complet sur un cas concret.
+Le banc avait déjà un PoC d'IHM, **Vyra**, écrit par un autre développeur de
+l'équipe. C'est une IHM Qt : elle reçoit la télémétrie dans un thread dédié et garde
+la dernière valeur de chaque canal ; elle dessine le synoptique du banc dans un SVG
+dont les éléments interactifs sont repérés par leurs identifiants ; elle est
+configurée par des fichiers JSON.
 
-.. note:: À compléter : ce qu'était le PoC Vyra et les points précis de la réponse à
-   la review.
+J'en ai fait une review, accompagnée d'une proposition d'architecture : un cœur en
+C++ standard (réseau, enregistrement, état du banc) et une IHM Qt organisée en MVVM,
+reliés par des interfaces fixes ; des widgets Qt posés sur le fond SVG pour tout ce
+qui est interactif ; des erreurs renvoyées dans un type ``Result`` ; des mesures
+jamais séparées de leur horodatage.
+
+La réponse acceptait plusieurs points sur le principe, mais en laissait d'autres
+ouverts :
+
+- comment garantir une interface versatile, si possible avec un exemple ;
+- placer des widgets Qt plutôt que rendre le SVG interactif, n'est-ce pas coder en
+  dur ?
+- un cœur sans Qt reste à démontrer, notamment pour le passage des types ;
+- le principe et l'intérêt du MVVM ne sont pas évidents, et l'approche semble lourde
+  pour un projet étudiant : à discuter sur un exemple concret ;
+- la gestion des erreurs : d'accord sur le principe, mais à garder simple au départ.
+
+Plutôt que de prolonger la discussion par écrit, j'ai écrit ce PoC : il répond à
+chacune de ces questions sur un cas concret, l'afficheur de contrôle de vanne.
 
 Les questions
 ------------------------------------------------
