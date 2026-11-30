@@ -74,12 +74,10 @@ set_property(TARGET VelaryonV3 PROPERTY JOB_POOL_LINK velaryon_qt_deploy)
 #   - tout : cmake --build --preset docs-windows (ou docs-macos, ou --target docs),
 #     qui lance tous les docs_<composant>, puis produit doc-gen/cmake/targets.png
 #     (C3 généré : composants et application) et doc-gen/clang-uml/velaryon_packages.
-# Outils : clang-uml, Java + plantuml.jar, Graphviz (dot, tred).
+# Outils : clang-uml, Java + plantuml.jar, Graphviz (dot).
 # ---------------------------------------------------------------------------
 find_program(DOT_EXECUTABLE dot)
-get_filename_component(_graphviz_bin_dir "${DOT_EXECUTABLE}" DIRECTORY)
-find_program(TRED_EXECUTABLE tred HINTS "${_graphviz_bin_dir}")
-if(COMPONENT_DOCS_AVAILABLE AND DOT_EXECUTABLE AND TRED_EXECUTABLE)
+if(COMPONENT_DOCS_AVAILABLE AND DOT_EXECUTABLE)
     set(_graphviz_build_dir "${CMAKE_BINARY_DIR}/graphviz")
     add_custom_target(docs
         # 1. Graphe des cibles CMake (configuration séparée : ne touche pas au build courant).
@@ -90,9 +88,8 @@ if(COMPONENT_DOCS_AVAILABLE AND DOT_EXECUTABLE AND TRED_EXECUTABLE)
                 "-DCMAKE_CXX_COMPILER=${CMAKE_CXX_COMPILER}"
                 -DBUILD_TESTING=OFF -DVELARYON_BUILD_DEMOS=OFF
                 "--graphviz=${DOCS_DIR}/cmake/targets.dot"
-        #    Réduction transitive (tred) : si A -> B -> C, la flèche directe A -> C disparaît.
-        COMMAND "${TRED_EXECUTABLE}" -o "${DOCS_DIR}/cmake/targets_reduced.dot" "${DOCS_DIR}/cmake/targets.dot"
-        COMMAND "${DOT_EXECUTABLE}" -Tpng "${DOCS_DIR}/cmake/targets_reduced.dot" -o "${DOCS_DIR}/cmake/targets.png"
+        #    Toutes les dépendances déclarées, sans réduction transitive (ADR-0031).
+        COMMAND "${DOT_EXECUTABLE}" -Tpng "${DOCS_DIR}/cmake/targets.dot" -o "${DOCS_DIR}/cmake/targets.png"
         # 2. Dépendances entre namespaces (les diagrammes des composants sont faits par docs_<composant>).
         COMMAND "${CLANG_UML_EXECUTABLE}" -c "${CMAKE_BINARY_DIR}/clang-uml.yml" -n velaryon_packages -t 16 -q
         COMMAND "${Java_JAVA_EXECUTABLE}" -DPLANTUML_LIMIT_SIZE=16384 -Djava.awt.headless=true

@@ -27,10 +27,12 @@ Une décision par fichier ; une décision qui change est remplacée par un nouve
 | [0021](0021-retrait-de-la-verification-des-en-tetes.md) | Retrait de la vérification automatique des en-têtes | Acceptée, remplacée en partie par ADR-0023 |
 | [0022](0022-diagrammes-par-composant.md) | Diagrammes générés par composant, à partir de modèles | Acceptée, remplacée en partie par ADR-0023 |
 | [0023](0023-controle-des-en-tetes-par-composant.md) | Contrôle des en-têtes publics par composant (modèle « headersclean » de Qt) | Acceptée |
-| [0024](0024-ownership-inter-composants-et-graphe-reduit.md) | Ownership vers les autres composants et graphe des composants réduit | Acceptée |
-| [0025](0025-organisation-du-depot.md) | Organisation du dépôt, emplacement des ADR et synchronisation du C3 | Acceptée, remplacée en partie par ADR-0027 |
+| [0024](0024-ownership-inter-composants-et-graphe-reduit.md) | Ownership vers les autres composants et graphe des composants réduit | Acceptée, remplacée en partie par ADR-0031 |
+| [0025](0025-organisation-du-depot.md) | Organisation du dépôt, emplacement des ADR et synchronisation du C3 | Acceptée, remplacée en partie par ADR-0027, ADR-0031 et ADR-0032 |
 | [0026](0026-site-sphinx-et-doxygen-sur-github-pages.md) | Site du projet : Sphinx et Doxygen liés, générés sur GitHub | Acceptée, remplacée en partie par ADR-0027 |
 | [0027](0027-documentation-redigee-et-diagrammes-dessines-par-le-site.md) | Documentation rédigée, diagrammes dessinés par le site | Acceptée |
 | [0028](0028-images-cliquables-sur-le-site.md) | Images cliquables sur le site | Acceptée |
 | [0029](0029-initialisation-par-accolades.md) | Initialisation par accolades | Acceptée |
 | [0030](0030-extraits-de-code-dans-la-documentation.md) | Extraits de code dans la documentation | Acceptée |
+| [0031](0031-c3-sans-reduction-transitive.md) | C3 sans réduction transitive | Acceptée |
+| [0032](0032-c3-fait-main-en-deux-vues.md) | C3 fait main en deux vues, avec légende | Acceptée |

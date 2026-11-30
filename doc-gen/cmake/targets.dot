@@ -1,6 +1,5 @@
 digraph "Velaryon - composants (C3 généré)" {
 node [ fontsize = "12" ];
-concentrate = true;
 rankdir = TB;
 subgraph clusterLegend {
   label = "Legend";

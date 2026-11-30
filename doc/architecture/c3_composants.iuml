@@ -1,0 +1,61 @@
+' C4 niveau 3 : composants du conteneur « Application opérateur » (ADR-0016, ADR-0018).
+' Partie commune des deux vues du C3 fait main (c3_dependances.puml, c3_transverses.puml) :
+' composants, couleurs et légende. Inclus par ces vues, jamais dessiné seul.
+' Fait main, synchronisé avec le C3 généré doc-gen/cmake/targets.dot (ADR-0025, ADR-0031) :
+' quand ce fichier généré change (git log / git diff), mettre les deux vues à jour
+' et la date de synchronisation de leur légende.
+' Flèches (mêmes styles que le graphe CMake) : trait plein = dépendance publique ;
+' tirets = dépendance d'un composant d'en-têtes (INTERFACE) ; pointillés = dépendance privée.
+' Une flèche par dépendance déclarée (target_link_libraries), sans réduction ;
+' chaque dépendance figure dans l'une des deux vues.
+' <<interface>> = composant fait seulement d'en-têtes (bibliothèque INTERFACE).
+' Couleurs : violet #E1BEE7 = composant d'en-têtes ; bleu #BBDEFB = exécutable.
+skinparam componentStyle rectangle
+skinparam defaultTextAlignment center
+
+package "Frontend" {
+    component "plan_widget_interface\nÉcrire un afficheur posable sur le plan" \
+        as velaryon_plan_widget_interface <<interface>> #E1BEE7
+
+    component "plan_widget_registry_interface\nRegistre d'afficheurs (lecture / écriture)" \
+        as velaryon_plan_widget_registry_interface <<interface>> #E1BEE7
+
+    component "data_reader_interface\nCapacités de paramétrage d'un afficheur" \
+        as velaryon_data_reader_interface <<interface>> #E1BEE7
+
+    component "logic_widget_interface\nAfficheur paramétrable" \
+        as velaryon_logic_widget_interface <<interface>> #E1BEE7
+
+    component "valve_control_widget\nContrôle de vanne" \
+        as velaryon_valve_control_widget
+
+    component "plan_window\nPlan, overlay, palette, registre d'afficheurs" \
+        as velaryon_plan_window
+
+    component "logic_pages\nPages State / Telemetry / Command / Display State\n+ composants de page" \
+        as velaryon_logic_pages
+
+    component "widget_logic_dialog\nCadre de la fenêtre de logique, page_interface" \
+        as velaryon_widget_logic_dialog
+}
+
+package "Backend" {
+    component "data_simulation\nBanc simulé (émetteurs, scénario)" \
+        as velaryon_data_simulation
+
+    component "data_interface\nCanaux d'état et de télémétrie" \
+        as velaryon_data_interface <<interface>> #E1BEE7
+}
+
+' Légende, sur le modèle de celle du graphe CMake : un exemple de chaque
+' type de composant et de chaque style de flèche.
+package "Légende" {
+    component "Exécutable" as legende_executable #BBDEFB
+    component "Composant compilé\n(bibliothèque STATIC)" as legende_statique
+    component "Composant d'en-têtes\n(bibliothèque INTERFACE)" \
+        as legende_interface <<interface>> #E1BEE7
+    component "Composant d'en-têtes" as legende_interface2 <<interface>> #E1BEE7
+}
+legende_executable -[dotted]-> legende_statique : privée
+legende_statique --> legende_interface : publique
+legende_interface ..> legende_interface2 : INTERFACE

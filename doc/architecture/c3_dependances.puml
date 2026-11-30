@@ -1,0 +1,58 @@
+@startuml c3_dependances
+' Vue 1/2 du C3 fait main ; composants, légende et règles de synchronisation :
+' c3_composants.iuml.
+!include c3_composants.iuml
+
+title Velaryon — composants et leurs dépendances (C3, 1/2)
+caption Synchronisé avec doc-gen/cmake/targets.dot le 2026-11-30
+
+
+component "apps/velaryon\n(racine de composition)" \
+    as VelaryonV3 #BBDEFB
+
+note right of VelaryonV3
+  Seul composant à connaître les implémentations
+  concrètes (simulation, afficheurs, pages), qu'il
+  assemble par leurs façades (ADR-0018).
+  Passer au banc réel : remplacer startSimulatedBench
+  par la façade du composant d'acquisition.
+end note
+
+VelaryonV3 -[dotted]-> velaryon_plan_window
+VelaryonV3 -[dotted]-> velaryon_valve_control_widget
+VelaryonV3 -[dotted]-> velaryon_logic_pages
+VelaryonV3 -[dotted]-> velaryon_data_simulation
+
+
+velaryon_plan_widget_interface <-- velaryon_valve_control_widget
+
+velaryon_plan_widget_registry_interface <-- velaryon_valve_control_widget
+
+velaryon_logic_widget_interface <-- velaryon_valve_control_widget
+
+'velaryon_plan_window
+velaryon_plan_window --> velaryon_plan_widget_registry_interface
+velaryon_plan_window --> velaryon_widget_logic_dialog
+velaryon_plan_window --> velaryon_plan_widget_interface
+velaryon_plan_window -[dotted]-> velaryon_logic_widget_interface
+
+'velaryon_valve_control_widget
+velaryon_valve_control_widget --> velaryon_data_interface
+velaryon_data_reader_interface <-- velaryon_valve_control_widget
+
+'velaryon_logic_pages
+velaryon_logic_pages -[dotted]-> velaryon_data_reader_interface
+velaryon_logic_pages --> velaryon_data_interface
+velaryon_widget_logic_dialog <-- velaryon_logic_pages
+
+
+'velaryon_data_simulation
+velaryon_data_interface <-- velaryon_data_simulation
+
+
+'velaryon_widget_logic_dialog
+velaryon_widget_logic_dialog --> velaryon_logic_widget_interface
+
+velaryon_plan_widget_registry_interface ..> velaryon_plan_widget_interface
+
+@enduml

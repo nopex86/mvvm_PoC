@@ -33,12 +33,14 @@ Niveau 3 : composants
 C'est le niveau qui a le plus servi. Il existe en deux versions, présentées dans
 :doc:`../architecture/index` :
 
-- le **C3 fait main**, en PlantUML : il range les composants par couche et explique
-  les intentions (notes, dépendances privées) ;
+- le **C3 fait main**, en PlantUML : il sépare le frontend du backend et explique
+  les intentions (notes, dépendances privées). Il est dessiné en deux vues, dont
+  une pour les composants utilisés de partout
+  (:doc:`../adr/0032-c3-fait-main-en-deux-vues`) ;
 - le **C3 généré** par CMake : ce que les ``CMakeLists.txt`` déclarent vraiment.
 
-Le C3 fait main porte la date de sa dernière synchronisation. Si le C3 généré a
-changé depuis (``git log`` sur ``doc-gen/cmake/targets_reduced.dot``), les deux
+Chaque vue du C3 fait main porte la date de sa dernière synchronisation. Si le C3 généré a
+changé depuis (``git log`` sur ``doc-gen/cmake/targets.dot``), les deux
 sont comparés à la main et le C3 fait main est mis à jour
 (:doc:`../adr/0025-organisation-du-depot`). Aucun script ne les compare : ce serait
 du code à maintenir.

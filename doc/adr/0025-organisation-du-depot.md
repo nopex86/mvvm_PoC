@@ -1,6 +1,6 @@
 # ADR-0025 — Organisation du dépôt, emplacement des ADR et synchronisation du C3
 
-- **Statut :** Acceptée, remplacée en partie par ADR-0027
+- **Statut :** Acceptée, remplacée en partie par ADR-0027, ADR-0031 et ADR-0032
 - **Date :** 2026-11-29
 
 ## Contexte

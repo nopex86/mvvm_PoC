@@ -1,6 +1,6 @@
 # ADR-0024 — Ownership vers les autres composants et graphe des composants réduit
 
-- **Statut :** Acceptée
+- **Statut :** Acceptée, remplacée en partie par ADR-0031
 - **Date :** 2026-11-29
 
 ## Contexte

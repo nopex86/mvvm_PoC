@@ -9,34 +9,39 @@ composant ne voit les en-têtes que des composants qu'il déclare. C'est ce qui 
 l'architecture vérifiable : une dépendance qui ne figure pas dans les
 ``CMakeLists.txt``, donc sur le graphe généré, ne compile pas.
 
-Les couches
+Frontend et backend
 ------------------------------------------------
 
-Les composants se rangent en cinq groupes, du plus stable (dont tout le monde
-dépend) au plus concret :
+Les composants se rangent en deux parties, plus un composant commun :
 
-- **Fondations** : :doc:`composants/core` (``Result``, buffer circulaire), en C++
-  standard.
-- **Données** : :doc:`composants/data_interface` décrit les canaux du banc et la
-  façon de les lire ; :doc:`composants/data_simulation` en est une implémentation,
-  le banc simulé. Les deux sont en C++ standard, sans Qt.
-- **Interfaces d'IHM** : des composants faits seulement d'en-têtes, qui fixent les
-  contrats entre les parties de l'IHM.
+- **Le backend**, en C++ standard, sans Qt : :doc:`composants/data_interface`
+  décrit les canaux du banc et la façon de les lire ;
+  :doc:`composants/data_simulation` en est une implémentation, le banc simulé. Le
+  futur cœur d'acquisition prendra la place du banc simulé, derrière la même
+  interface.
+- **Le frontend**, l'IHM en Qt :
 
-  - :doc:`composants/plan_widget_interface` : écrire un afficheur posable sur le
-    plan ;
-  - :doc:`composants/plan_widget_registry_interface` : le registre des afficheurs ;
-  - :doc:`composants/logic_widget_interface` : marquer un afficheur paramétrable ;
-  - :doc:`composants/data_reader_interface` : les capacités qu'une page de la
-    fenêtre de logique paramètre ;
-  - :doc:`composants/view_model_provider_interface` : obtenir le View-Model d'une
-    vue sans connaître son type.
+  - l'application ``apps/velaryon``, la racine de composition ;
+  - les composants d'IHM : :doc:`composants/plan_window` (le plan, son mode
+    édition, la palette, le registre), :doc:`composants/widget_logic_dialog` (le
+    cadre de la fenêtre de logique), :doc:`composants/logic_pages` (ses quatre
+    pages) et :doc:`composants/valve_control_widget` (l'afficheur de contrôle de
+    vanne) ;
+  - les interfaces d'IHM, faites seulement d'en-têtes, qui fixent les contrats
+    entre ces composants : :doc:`composants/plan_widget_interface` (écrire un
+    afficheur posable sur le plan), :doc:`composants/plan_widget_registry_interface`
+    (le registre des afficheurs), :doc:`composants/logic_widget_interface`
+    (marquer un afficheur paramétrable), :doc:`composants/data_reader_interface`
+    (les capacités qu'une page de la fenêtre de logique paramètre) et
+    :doc:`composants/view_model_provider_interface` (obtenir le View-Model d'une
+    vue sans connaître son type).
 
-- **IHM** : :doc:`composants/plan_window` (le plan, son mode édition, la palette, le
-  registre), :doc:`composants/widget_logic_dialog` (le cadre de la fenêtre de
-  logique), :doc:`composants/logic_pages` (ses quatre pages) et
-  :doc:`composants/valve_control_widget` (l'afficheur de contrôle de vanne).
-- **Application** : ``apps/velaryon``, la racine de composition.
+- **Le composant commun** : :doc:`composants/core` (``Result``, buffer
+  circulaire), en C++ standard, utilisé des deux côtés.
+
+Les composants d'IHM ne dépendent du backend que par ``data_interface`` : ils ne
+connaissent jamais l'origine des données. Seule l'application connaît le banc
+simulé, qu'elle démarre et passe aux afficheurs.
 
 Les règles
 ------------------------------------------------
@@ -66,23 +71,40 @@ Les diagrammes
 Composants (C3, fait main)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Le diagramme de référence : il est dessiné à la main, regroupe les composants par
-couche et explique les intentions. Une flèche pleine est une dépendance publique,
-une flèche pointillée une dépendance privée ; les flèches vers ``core`` sont omises
-sauf pour les interfaces.
+Le diagramme de référence : il est dessiné à la main, sépare le frontend du
+backend, distingue les interfaces (en violet) et l'exécutable (en bleu), et
+explique les intentions dans des notes. Les flèches reprennent les styles du graphe CMake, rappelés dans la légende
+de chaque vue :
 
-.. uml:: c3_components.puml
+- **trait plein** : dépendance publique ;
+- **tirets** : dépendance d'un composant fait seulement d'en-têtes (bibliothèque
+  ``INTERFACE``) ;
+- **pointillés** : dépendance privée.
+
+Comme le graphe généré, il montre toutes les dépendances déclarées : une flèche par
+ligne de ``target_link_libraries``
+(:doc:`../adr/0031-c3-sans-reduction-transitive`). Pour rester lisible, il est
+dessiné en deux vues, et chaque dépendance figure dans l'une d'elles
+(:doc:`../adr/0032-c3-fait-main-en-deux-vues`). La première montre les composants
+et leurs dépendances entre eux :
+
+.. uml:: c3_dependances.puml
+
+La seconde montre les deux composants utilisés de partout :
+``view_model_provider_interface``, par lequel une vue expose son View-Model, et
+``core``.
+
+.. uml:: c3_transverses.puml
 
 Composants (C3, généré par CMake)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Le même graphe, généré à partir des ``CMakeLists.txt`` : c'est ce que le code
-déclare vraiment. Il est réduit aux dépendances directes (une dépendance déjà
-impliquée par une autre est retirée). Le C3 fait main porte la date de sa dernière
-synchronisation avec ce graphe : s'il a changé depuis, le C3 fait main est à
-reprendre. Le graphe est large : cliquer dessus l'ouvre en pleine taille.
+déclare vraiment, dépendance par dépendance. Chaque vue du C3 fait main porte la
+date de sa dernière synchronisation avec ce graphe : s'il a changé depuis, les
+deux vues sont à reprendre. Le graphe est large : cliquer dessus l'ouvre en pleine taille.
 
-.. graphviz:: ../../doc-gen/cmake/targets_reduced.dot
+.. graphviz:: ../../doc-gen/cmake/targets.dot
 
 Dépendances entre namespaces (clang-uml)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

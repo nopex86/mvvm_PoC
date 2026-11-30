@@ -20,8 +20,8 @@ Vue d'ensemble
      - Construction, découpage en composants, dépendances déclarées, contrôle
        des en-têtes publics
      - bibliothèques, application, démos, tests
-   * - CMake ``--graphviz`` et ``tred``
-     - Graphe des cibles, réduit aux dépendances directes : le C3 généré
+   * - CMake ``--graphviz``
+     - Graphe des cibles, avec toutes les dépendances déclarées : le C3 généré
      - ``doc-gen/cmake/*.dot``
    * - clang-uml
      - Diagrammes de classes, de possession et de namespaces, lus dans le code
@@ -75,8 +75,8 @@ Les diagrammes tirés du code : CMake, clang-uml
 
 Trois diagrammes sont **générés** à partir du code, donc toujours fidèles :
 
-- le **graphe des cibles** (``cmake --graphviz``), réduit par ``tred`` (outil de
-  Graphviz) aux dépendances directes : c'est le C3 généré ;
+- le **graphe des cibles** (``cmake --graphviz``), avec toutes les dépendances
+  déclarées : c'est le C3 généré ;
 - pour chaque composant, un **diagramme de classes** et, pour les composants qui
   ont une implémentation, un **diagramme de possession** (composition,
   agrégation, association), produits par clang-uml ;
@@ -97,7 +97,7 @@ Les diagrammes faits main : PlantUML
 
 Seuls deux types de diagrammes restent dessinés à la main, parce qu'ils disent une
 **intention** que le code ne contient pas : le C3 de référence
-(``doc/architecture/c3_components.puml``) et les diagrammes de séquence des pages
+(``doc/architecture/c3_*.puml``) et les diagrammes de séquence des pages
 « Le PoC ». Ils sont écrits en PlantUML, donc versionnés comme du texte, relus dans
 un diff, et dessinés par le site comme les diagrammes générés
 (:doc:`../adr/0027-documentation-redigee-et-diagrammes-dessines-par-le-site`).

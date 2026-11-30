@@ -1,0 +1,37 @@
+@startuml c3_transverses
+' Vue 2/2 du C3 fait main ; composants, légende et règles de synchronisation :
+' c3_composants.iuml.
+!include c3_composants.iuml
+
+title Velaryon — composants transverses : View-Model et core (C3, 2/2)
+caption Synchronisé avec doc-gen/cmake/targets.dot le 2026-11-30
+
+
+component "view_model_provider_interface\nVue exposant son View-Model" \
+    as velaryon_view_model_provider_interface <<interface>> #E1BEE7
+
+velaryon_view_model_provider_interface <-- velaryon_valve_control_widget
+velaryon_view_model_provider_interface <-- velaryon_plan_window
+velaryon_view_model_provider_interface <-- velaryon_widget_logic_dialog
+velaryon_view_model_provider_interface <.. velaryon_plan_widget_interface
+
+component "core\nResult, RingBuffer" \
+    as velaryon_core <<interface>> #E1BEE7
+
+velaryon_data_simulation --> velaryon_core
+velaryon_plan_widget_registry_interface ..> velaryon_core
+velaryon_data_interface ..> velaryon_core
+velaryon_data_reader_interface ..> velaryon_core
+velaryon_plan_widget_interface  ..> velaryon_core
+velaryon_widget_logic_dialog --> velaryon_core
+velaryon_valve_control_widget --> velaryon_core
+velaryon_logic_pages --> velaryon_core
+velaryon_plan_window --> velaryon_core
+
+note right of velaryon_core
+  Utilisé par presque tous les composants :
+  chaque dépendance déclarée a sa flèche,
+  même quand un autre chemin y mène (ADR-0031).
+end note
+
+@enduml
