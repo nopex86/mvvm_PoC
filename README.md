@@ -106,6 +106,6 @@ Outils de la doc générée : clang-uml, Java + plantuml.jar, Graphviz (`dot`).
 ## Documentation
 
 - **Référence : le code** et ses diagrammes générés dans `doc-gen/` (ADR-0020, ADR-0022) : à régénérer après toute modification de code et à commiter (seules les sources `.puml` / `.dot` sont versionnées, ADR-0027).
-- **C3 fait main** : `doc/architecture/c3_dependances.puml` et `c3_transverses.puml` (partie commune : `c3_composants.iuml`), à garder synchronisé avec le C3 généré (`doc-gen/cmake/targets.dot`) ; voir ADR-0025, ADR-0031 et ADR-0032.
+- **C3 fait main** : `doc/architecture/c3_dependances.puml` et `c3_transverses.puml` (parties communes : `c3_composants.iuml`, `c3_legende.iuml`), à garder synchronisé avec le C3 généré (`doc-gen/cmake/targets.dot`) ; voir ADR-0025, ADR-0031 et ADR-0032.
 - **Décisions** : `doc/adr/` (index : `doc/adr/README.md`).
 - **Site** : généré et publié par GitHub Actions à chaque push sur `main` (ADR-0026, ADR-0027), diagrammes compris ; rien à installer en local. Les avertissements de Sphinx apparaissent en annotations du run. Pour voir la référence de l'API en local : `doxygen doc/Doxyfile` depuis la racine, puis ouvrir `build/doxygen/api/index.html`.

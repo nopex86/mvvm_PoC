@@ -1,0 +1,13 @@
+' Légende des vues du C3 fait main, incluse par c3_composants.iuml (ADR-0032).
+' Sur le modèle de celle du graphe CMake : un exemple de chaque
+' type de composant et de chaque style de flèche.
+package "Légende" {
+    component "Exécutable" as legende_executable #BBDEFB
+    component "Composant compilé\n(bibliothèque STATIC)" as legende_statique
+    component "Composant d'en-têtes\n(bibliothèque INTERFACE)" \
+        as legende_interface <<interface>> #E1BEE7
+    component "Composant d'en-têtes" as legende_interface2 <<interface>> #E1BEE7
+}
+legende_executable -[dotted]-> legende_statique : privée
+legende_statique --> legende_interface : publique
+legende_interface ..> legende_interface2 : INTERFACE

@@ -4,138 +4,95 @@ Comment implémenter la logique d'un afficheur ?
 La question
 ------------------------------------------------
 
-Chaque afficheur a une **logique paramétrable** : les canaux qu'il lit, les couleurs
-de ses états, les commandes qu'il envoie, les états de l'essai qui le bloquent. Les
-afficheurs n'ont pas tous la même logique : une jauge lit une mesure, mais n'envoie
-pas de commande. La fenêtre de paramétrage doit s'adapter à chaque afficheur sans le
-connaître, et l'opérateur doit pouvoir annuler ses modifications.
+Un afficheur ne se contente pas de montrer une valeur : il calcule (la différence
+de pression aux bornes de la vanne), il décide (la couleur de l'état, le
+verrouillage pendant l'essai, l'action proposée par le bouton) et il agit (envoyer
+une commande). Dans une architecture MVVM (:doc:`mvvm`), où placer cette logique,
+et comment la vue en reçoit-elle le résultat ?
 
 La réponse du PoC
 ------------------------------------------------
 
-La logique d'un afficheur est découpée en **capacités**, une interface par aspect
-paramétrable. Le View-Model d'un afficheur implémente les capacités qu'il offre.
-La fenêtre de logique est faite de **pages**, une par capacité, et chaque page vérifie
-elle-même que l'afficheur a la capacité qu'elle paramètre.
+Toute la logique est dans le **View-Model**
+(:api:`ValveControlWidgetViewModel <velaryon::valve_control_widget::ValveControlWidgetViewModel>`),
+en trois temps :
 
-Une interface marqueur et des capacités
+- **lire** : à chaque rafraîchissement, il relit les dernières données du banc ;
+- **décider** : il en calcule une **présentation** complète, dans une seule
+  fonction ;
+- **agir** : quand l'opérateur clique, il vérifie à nouveau que la commande est
+  permise, puis l'envoie.
+
+La vue ne fait que deux choses : elle reçoit la présentation et transmet le clic.
+
+Lire et décider à chaque rafraîchissement
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-:api:`ILogicWidget <velaryon::logic_widget_interface::ILogicWidget>` n'a aucun
-membre : elle dit seulement « cet afficheur est paramétrable ». Le plan s'en sert
-pour savoir si le double-clic et l'entrée « Paramétrer » ont un sens ; la fenêtre de
-logique n'accepte que les objets qui l'implémentent.
+Un seul ``QTimer`` à 30 Hz, créé par la racine de composition, est partagé par tous
+les afficheurs. À chaque tic, le View-Model recalcule la présentation et ne la
+signale que si elle diffère de la précédente :
 
-.. literalinclude:: ../../components/logic_widget_interface/include/velaryon/logic_widget_interface/ILogicWidget.hpp
+.. literalinclude:: ../../components/valve_control_widget/src/ValveControlWidgetViewModel.cpp
    :language: cpp
-   :caption: logic_widget_interface/ILogicWidget.hpp
-   :start-at: class ILogicWidget {
-   :end-before: } // namespace
+   :caption: valve_control_widget/ValveControlWidgetViewModel.cpp
+   :start-at: void ValveControlWidgetViewModel::refresh()
+   :end-before: std::optional<std::uint64_t> ValveControlWidgetViewModel::latestStateValueId(
 
-Les capacités sont les interfaces de ``data_reader_interface`` :
+Les décisions sont toutes prises dans ``computePresentation()``. Par exemple, le
+verrouillage pendant l'essai et l'action proposée par le bouton :
 
-- :api:`IStateChannelReader <velaryon::data_reader_interface::state_data_reader::IStateChannelReader>` :
-  canaux d'état lus et couleur de chaque état ;
-- :api:`ITelemetryChannelReader <velaryon::data_reader_interface::telemetry_data_reader::ITelemetryChannelReader>` :
-  canaux de télémétrie lus et leur arrondi ;
-- :api:`ICommandEmitter <velaryon::data_reader_interface::state_data_reader::ICommandEmitter>` :
-  commandes envoyées ;
-- :api:`IStateDisplay <velaryon::data_reader_interface::state_data_reader::IStateDisplay>` :
-  états qui modifient l'affichage (ici, ceux qui bloquent l'afficheur).
-
-Chacune est une paire de *getters* et de *setters* : le getter renvoie la liste
-fixée par l'afficheur, le setter met à jour l'entrée de même clé et renvoie une
-erreur si elle n'existe pas. Une page ne peut donc pas créer d'entrée que
-l'afficheur ne sait pas traiter.
-
-.. literalinclude:: ../../components/data_reader_interface/include/velaryon/data_reader_interface/state_data_reader/IStateChannelReader.hpp
+.. literalinclude:: ../../components/valve_control_widget/src/ValveControlWidgetViewModel.cpp
    :language: cpp
-   :caption: data_reader_interface/state_data_reader/IStateChannelReader.hpp
-   :start-at: class IStateChannelReader {
-   :end-before: protected:
+   :caption: valve_control_widget/ValveControlWidgetViewModel.cpp (computePresentation)
+   :start-at: // Verrouillage par l'état de l'essai.
+   :end-at: return presentation;
+   :dedent: 4
 
-Le View-Model de l'afficheur de vanne implémente les quatre :
+.. uml:: sequences/rafraichissement-afficheur.puml
+   :caption: Un tic du timer de rafraîchissement
 
-.. literalinclude:: ../../components/valve_control_widget/include/velaryon/valve_control_widget/ValveControlWidgetViewModel.hpp
-   :language: cpp
-   :caption: valve_control_widget/ValveControlWidgetViewModel.hpp
-   :start-at: class ValveControlWidgetViewModel : public QObject,
-   :end-before: Q_OBJECT
+Comment les données arrivent du banc jusqu'au View-Model, d'un thread à l'autre, est
+expliqué dans :doc:`types-qt-cpp`.
 
-Des pages construites par des fabriques
+Agir : la commande
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-La fenêtre de logique reçoit une liste de fabriques de pages
-(:api:`IPageViewModelFactory <velaryon::widget_logic_dialog::page_interface::IPageViewModelFactory>`).
-Chaque fabrique répond d'abord à une simple question : sa page s'applique-t-elle à
-cet afficheur ?
+Le clic appelle ``requestCommand()``. Le View-Model refait ses vérifications plutôt
+que de faire confiance à l'état du bouton : la vue a pu être affichée avec une
+présentation d'il y a 33 ms.
 
-.. literalinclude:: ../../components/logic_pages/src/state_channel_page/StateChannelsPageViewModelFactory.cpp
+.. literalinclude:: ../../components/valve_control_widget/src/ValveControlWidgetViewModel.cpp
    :language: cpp
-   :caption: logic_pages/state_channel_page/StateChannelsPageViewModelFactory.cpp
-   :start-at: bool StateChannelsPageViewModelFactory::isRelevantFor(
-   :end-before: Result<QPointer<BasePageViewModel>, QString>
+   :caption: valve_control_widget/ValveControlWidgetViewModel.cpp
+   :start-at: void ValveControlWidgetViewModel::requestCommand()
+   :end-before: void ValveControlWidgetViewModel::regenerateStateValueColors()
 
-Le View-Model de la fenêtre
-(:api:`WidgetLogicDialogViewModel <velaryon::widget_logic_dialog::WidgetLogicDialogViewModel>`)
-ne construit que les pages pertinentes :
+L'envoi au banc n'est pas écrit (:doc:`limites`) : la commande est seulement
+journalisée.
 
-.. literalinclude:: ../../components/widget_logic_dialog/src/WidgetLogicDialogViewModel.cpp
-   :language: cpp
-   :caption: widget_logic_dialog/WidgetLogicDialogViewModel.cpp
-   :start-at: for (const auto& factory : m_pageFactoryList) {
-   :end-before: m_pagesBuilt = true;
-   :dedent: 8
+Ce que ce placement apporte
+------------------------------------------------
 
-.. uml:: sequences/ouverture-fenetre-logique.puml
-   :caption: Ouverture de la fenêtre de logique (une seule fabrique montrée)
-
-La fenêtre ne connaît ni l'afficheur de vanne, ni les pages concrètes : un afficheur
-qui n'implémenterait que ``ITelemetryChannelReader`` n'aurait que la page
-« Telemetry Ch », sans une ligne de code de plus dans la fenêtre.
-
-Une copie locale, appliquée à la demande
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-À sa construction, chaque page lit les paramètres de l'afficheur par les getters et
-en garde une **copie**. L'opérateur modifie cette copie ; rien n'atteint l'afficheur
-avant « Appliquer » ou « OK ». « Annuler » détruit simplement les pages et leurs
-copies.
-
-« Appliquer » demande à chaque page de recopier ses paramètres dans l'afficheur, et
-s'arrête à la première erreur, préfixée du titre de la page :
-
-.. literalinclude:: ../../components/widget_logic_dialog/src/WidgetLogicDialogViewModel.cpp
-   :language: cpp
-   :caption: widget_logic_dialog/WidgetLogicDialogViewModel.cpp
-   :start-at: WidgetLogicDialogViewModel::applyAll()
-   :end-before: } // namespace
-
-.. literalinclude:: ../../components/logic_pages/src/state_channel_page/StateChannelsPageViewModel.cpp
-   :language: cpp
-   :caption: logic_pages/state_channel_page/StateChannelsPageViewModel.cpp
-   :start-at: Result<bool, QString> StateChannelsPageViewModel::apply()
-   :end-before: } // namespace
-
-.. uml:: sequences/application-fenetre-logique.puml
-   :caption: « Appliquer » sur la page « State Ch »
+- **La logique se teste sans fenêtre** : il suffit de donner au View-Model des
+  *presenters* simulés et de lire ``presentation()`` (ces tests ne sont pas encore
+  écrits).
+- **Toute la logique d'affichage est en un seul endroit** : pour savoir pourquoi
+  un bouton est grisé, on lit ``computePresentation()``, pas le code de la vue.
+- **La logique est paramétrable** : les canaux lus, les couleurs des états et les
+  états qui verrouillent l'afficheur ne sont pas écrits dans ce code, mais réglés
+  par l'opérateur (:doc:`widgets-sans-code-en-dur`).
 
 Compromis
 ------------------------------------------------
 
-- **Le test de capacité est un** ``dynamic_cast`` : simple et local à chaque
-  fabrique, mais vérifié à l'exécution seulement. Une page qui demande une capacité
-  mal orthographiée n'apparaît jamais, sans erreur.
-- **Pas de transaction** : si la deuxième page échoue, la première a déjà été
-  appliquée. Pour le PoC, l'opérateur voit l'erreur et corrige ; une vraie
-  annulation demanderait de sauvegarder l'état de l'afficheur avant d'appliquer.
-- **La page garde un pointeur observé** (``QPointer``) vers l'afficheur : si
-  l'afficheur est supprimé du plan pendant que la fenêtre est ouverte, la page le
-  détecte et renvoie une erreur au lieu de planter.
-- **Les capacités sont figées par l'afficheur** : une page ne peut que modifier les
-  entrées existantes. C'est voulu (l'afficheur sait ce qu'il sait traiter), mais un
-  afficheur à nombre de canaux variable demandera d'étendre les interfaces.
+- **Un rafraîchissement par interrogation** (*polling*) : chaque afficheur relit ses
+  données 30 fois par seconde, même si rien n'a changé. C'est simple et borne la
+  charge de l'IHM quel que soit le débit du banc, mais le coût croît avec le nombre
+  d'afficheurs.
+- **Jusqu'à 33 ms de retard** entre l'arrivée d'une donnée et son affichage.
+- **Une seule fonction de décision** : ``computePresentation()`` grossit avec chaque
+  règle ajoutée. Pour un afficheur plus riche, elle se découpera en fonctions par
+  aspect (état, télémétrie, commande), toujours dans le View-Model.
 
-Décisions liées : :doc:`../adr/0005-fenetre-de-logique-par-pages-et-fabriques`,
-:doc:`../adr/0006-ilogicwidget-et-capacites`,
-:doc:`../adr/0011-interfaces-de-parametrage-des-afficheurs`.
+Décisions liées : :doc:`../adr/0009-interfaces-de-donnees-et-lecture-asynchrone`,
+:doc:`../adr/0012-widget-de-controle-de-vanne`.

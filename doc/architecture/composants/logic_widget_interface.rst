@@ -24,7 +24,7 @@ Dépendances
 - **Utilisé par** : :doc:`valve_control_widget` (implémentation), :doc:`widget_logic_dialog`, :doc:`plan_window` (dépendance privée).
 - **Tests et démo** : aucun.
 
-Voir aussi :doc:`../../poc/logique-widget`. Décisions liées : :doc:`../../adr/0006-ilogicwidget-et-capacites`.
+Voir aussi :doc:`../../poc/widgets-sans-code-en-dur`. Décisions liées : :doc:`../../adr/0006-ilogicwidget-et-capacites`.
 
 Classes
 ------------------------------------------------

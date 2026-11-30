@@ -94,7 +94,7 @@ Ce que le PoC a ajouté à la maquette :
 - **des données** : le banc simulé et le rafraîchissement des afficheurs ;
 - **le MVVM** : chaque élément de la maquette a été séparé en vue et View-Model ;
 - **les capacités** : la maquette montre toujours les quatre pages, le PoC ne
-  montre que celles qui s'appliquent à l'afficheur (:doc:`../poc/logique-widget`) ;
+  montre que celles qui s'appliquent à l'afficheur (:doc:`../poc/widgets-sans-code-en-dur`) ;
 - **les fabriques et le registre** : la maquette crée ses afficheurs elle-même, le
   PoC les reçoit par des fabriques (:doc:`../poc/interface-versatile`).
 

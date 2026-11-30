@@ -8,7 +8,8 @@ Depuis l'ADR-0031, le C3 fait main montre toutes les dépendances déclarées : 
 
 ## Décision
 - **Le C3 fait main est dessiné en deux vues**, qui partagent un même fichier de composants :
-  - `doc/architecture/c3_composants.iuml` : partie commune, incluse par les deux vues (`!include`) et jamais dessinée seule : composants, regroupement frontend / backend, couleurs, légende, règles de synchronisation ;
+  - `doc/architecture/c3_composants.iuml` : partie commune, incluse par les deux vues (`!include`) et jamais dessinée seule : composants, regroupement frontend / backend, couleurs, règles de synchronisation ;
+  - `c3_legende.iuml` : la légende, dans son propre fichier inclus par `c3_composants.iuml`. Elle ne décrit aucun composant du projet et ne change pas quand l'architecture change : séparée, elle ne se mélange pas aux composants à synchroniser, et pourra servir à d'autres diagrammes faits main ;
   - `c3_dependances.puml` (vue 1/2) : l'application et les dépendances des composants entre eux ;
   - `c3_transverses.puml` (vue 2/2) : les dépendances vers les deux composants utilisés de partout, `view_model_provider_interface` et `core`.
 - **Chaque dépendance déclarée figure dans exactement une des deux vues** : à elles deux, elles ont les mêmes flèches que `doc-gen/cmake/targets.dot` (ADR-0031). Chaque vue porte la date de synchronisation.

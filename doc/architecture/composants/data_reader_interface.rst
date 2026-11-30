@@ -28,7 +28,7 @@ Dépendances
 - **Utilisé par** : :doc:`valve_control_widget` (implémentation), :doc:`logic_pages` (dépendance privée : les pages testent les capacités par ``dynamic_cast``).
 - **Tests et démo** : aucun (contrats sans logique).
 
-Voir aussi :doc:`../../poc/logique-widget`. Décisions liées : :doc:`../../adr/0006-ilogicwidget-et-capacites`, :doc:`../../adr/0011-interfaces-de-parametrage-des-afficheurs`.
+Voir aussi :doc:`../../poc/widgets-sans-code-en-dur`. Décisions liées : :doc:`../../adr/0006-ilogicwidget-et-capacites`, :doc:`../../adr/0011-interfaces-de-parametrage-des-afficheurs`.
 
 Classes
 ------------------------------------------------

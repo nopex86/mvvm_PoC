@@ -43,12 +43,16 @@ chacune de ces questions sur un cas concret, l'afficheur de contrôle de vanne.
 Les questions
 ------------------------------------------------
 
-Le PoC répond, par des exemples tirés de son code, à cinq questions :
+Le PoC répond, par des exemples tirés de son code, à six questions. Elles sont
+rangées pour que chacune s'appuie sur les précédentes : d'abord le MVVM et la
+logique d'un afficheur, puis le lien avec le cœur, la versatilité du plan, le
+paramétrage par l'opérateur et les erreurs.
 
-- :doc:`interface-versatile`
+- :doc:`mvvm`
 - :doc:`logique-widget`
 - :doc:`types-qt-cpp`
-- :doc:`mvvm`
+- :doc:`interface-versatile`
+- :doc:`widgets-sans-code-en-dur`
 - :doc:`gestion-erreurs`
 
 Ce que le PoC ne couvre pas est décrit dans :doc:`limites`.
@@ -58,10 +62,11 @@ Ce que le PoC ne couvre pas est décrit dans :doc:`limites`.
    :hidden:
 
    interface
-   interface-versatile
+   mvvm
    logique-widget
    types-qt-cpp
-   mvvm
+   interface-versatile
+   widgets-sans-code-en-dur
    gestion-erreurs
    limites
 

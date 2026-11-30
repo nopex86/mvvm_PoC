@@ -63,7 +63,7 @@ lectures prennent un verrou partagé.
    :end-before: Result<SimulatedTelemetryChannelPresenter::IdList, std::string>
 
 Le View-Model ne s'abonne pas aux nouveaux échantillons : il **relit** la dernière
-valeur à chaque rafraîchissement de l'IHM (30 Hz, voir :doc:`mvvm`). Aucun signal Qt
+valeur à chaque rafraîchissement de l'IHM (30 Hz, voir :doc:`logique-widget`). Aucun signal Qt
 ne traverse la frontière des threads, et aucun code Qt ne tourne dans le thread
 émetteur. Les *observers* du *presenter* existent, mais sont réservés aux
 traitements synchrones rapides (journalisation), appelés dans le thread émetteur.
@@ -87,7 +87,7 @@ la vue en ``QString`` :
 Dans l'autre sens, une page de la fenêtre de logique convertit ce que l'opérateur a
 saisi (``QString``) en ``std::string`` avant d'appeler le *setter* de la capacité, et
 convertit l'erreur reçue en ``QString`` pour l'afficher (voir
-``StateChannelsPageViewModel::apply()`` dans :doc:`logique-widget`).
+``StateChannelsPageViewModel::apply()`` dans :doc:`widgets-sans-code-en-dur`).
 
 Compromis
 ------------------------------------------------

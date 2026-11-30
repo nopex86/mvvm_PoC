@@ -1,6 +1,7 @@
 ' C4 niveau 3 : composants du conteneur « Application opérateur » (ADR-0016, ADR-0018).
 ' Partie commune des deux vues du C3 fait main (c3_dependances.puml, c3_transverses.puml) :
-' composants, couleurs et légende. Inclus par ces vues, jamais dessiné seul.
+' composants et couleurs ; la légende est dans c3_legende.iuml. Inclus par ces vues,
+' jamais dessiné seul.
 ' Fait main, synchronisé avec le C3 généré doc-gen/cmake/targets.dot (ADR-0025, ADR-0031) :
 ' quand ce fichier généré change (git log / git diff), mettre les deux vues à jour
 ' et la date de synchronisation de leur légende.
@@ -47,15 +48,4 @@ package "Backend" {
         as velaryon_data_interface <<interface>> #E1BEE7
 }
 
-' Légende, sur le modèle de celle du graphe CMake : un exemple de chaque
-' type de composant et de chaque style de flèche.
-package "Légende" {
-    component "Exécutable" as legende_executable #BBDEFB
-    component "Composant compilé\n(bibliothèque STATIC)" as legende_statique
-    component "Composant d'en-têtes\n(bibliothèque INTERFACE)" \
-        as legende_interface <<interface>> #E1BEE7
-    component "Composant d'en-têtes" as legende_interface2 <<interface>> #E1BEE7
-}
-legende_executable -[dotted]-> legende_statique : privée
-legende_statique --> legende_interface : publique
-legende_interface ..> legende_interface2 : INTERFACE
+!include c3_legende.iuml

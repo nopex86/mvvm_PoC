@@ -110,4 +110,4 @@ La fenêtre ne connaît pas le type concret de l'afficheur : elle reçoit son
 View-Model et des fabriques de pages
 (:api:`WidgetLogicDialogViewModel <velaryon::widget_logic_dialog::WidgetLogicDialogViewModel>`).
 Comment une page sait si elle s'applique à un afficheur est expliqué dans
-:doc:`logique-widget`.
+:doc:`widgets-sans-code-en-dur`.

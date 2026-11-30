@@ -24,7 +24,7 @@ Dépendances
 - **Utilisé par** : l'application.
 - **Tests et démo** : démo ``logic_pages_demo``.
 
-Voir aussi :doc:`../../poc/logique-widget`. Décisions liées : :doc:`../../adr/0005-fenetre-de-logique-par-pages-et-fabriques`, :doc:`../../adr/0018-facades-d-assemblage`.
+Voir aussi :doc:`../../poc/widgets-sans-code-en-dur`. Décisions liées : :doc:`../../adr/0005-fenetre-de-logique-par-pages-et-fabriques`, :doc:`../../adr/0018-facades-d-assemblage`.
 
 Classes
 ------------------------------------------------

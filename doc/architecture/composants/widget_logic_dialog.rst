@@ -24,7 +24,7 @@ Dépendances
 - **Utilisé par** : :doc:`logic_pages` (les pages), :doc:`plan_window` (ouverture de la fenêtre).
 - **Tests et démo** : démo ``widget_logic_dialog_demo``.
 
-Voir aussi :doc:`../../poc/logique-widget`. Décisions liées : :doc:`../../adr/0005-fenetre-de-logique-par-pages-et-fabriques`.
+Voir aussi :doc:`../../poc/widgets-sans-code-en-dur`. Décisions liées : :doc:`../../adr/0005-fenetre-de-logique-par-pages-et-fabriques`.
 
 Classes
 ------------------------------------------------

@@ -54,7 +54,7 @@ erreur, sans la masquer :
 
 Un message est enrichi quand il remonte d'un niveau où il perdrait son sens :
 ``applyAll()`` préfixe l'erreur d'une page par le titre de la page
-(:doc:`logique-widget`), et une page convertit le ``std::string`` de la capacité en
+(:doc:`widgets-sans-code-en-dur`), et une page convertit le ``std::string`` de la capacité en
 ``QString``.
 
 Afficher l'erreur
