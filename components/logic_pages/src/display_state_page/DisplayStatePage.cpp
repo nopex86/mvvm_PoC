@@ -14,6 +14,9 @@ namespace velaryon::logic_pages::display_state_page {
 namespace PageComponents = page_components::PageComponents;
 using page_components::CollapsibleGroup;
 using page_components::Row;
+using page_components::StateValueOption;
+using data_reader_interface::state_data_reader::DisplayStateChannelParameters;
+using data_reader_interface::state_data_reader::DisplayStateValueParameters;
 
 DisplayStatePage::DisplayStatePage(DisplayStatePageViewModel& viewModel, QWidget* parent)
     : BasePageView(viewModel, parent)
@@ -37,7 +40,7 @@ void DisplayStatePage::rebuild()
     if (m_viewModel.isNull()) {
         return;
     }
-    for (const auto& channel : m_viewModel->channelParameters()) {
+    for (const DisplayStateChannelParameters& channel : m_viewModel->channelParameters()) {
         const std::uint64_t displayChannelId = channel.displayChannelId;
 
         // Groupe, lignes et widgets : possédés par leur parent Qt.
@@ -52,8 +55,8 @@ void DisplayStatePage::rebuild()
                     emit sourceChannelSelectionChanged(displayChannelId, sourceCombo.itemData(index).toULongLong());
                 });
 
-        const auto options = m_viewModel->stateValueOptions(channel.sourceChannelId);
-        for (const auto& value : m_viewModel->valueParameters(displayChannelId)) {
+        const std::vector<StateValueOption> options{m_viewModel->stateValueOptions(channel.sourceChannelId)};
+        for (const DisplayStateValueParameters& value : m_viewModel->valueParameters(displayChannelId)) {
             const std::uint64_t displayStateValueId = value.displayStateValueId;
             auto* row = new Row(group);
             row->addWidget(PageComponents::makeLabel(QString::fromStdString(value.label), LABEL_WIDTH, *row));

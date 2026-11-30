@@ -55,17 +55,17 @@ bool near(double lhs, double rhs) { return std::abs(lhs - rhs) < 1e-9; }
 int main()
 {
     // Succès : x² - 3x + 2 = 0 -> racines 1 et 2.
-    const auto roots = solveQuadratic(1.0, -3.0, 2.0);
+    const Result<Roots, std::string> roots{solveQuadratic(1.0, -3.0, 2.0)};
     CHECK(roots.is_ok());
     CHECK(static_cast<bool>(roots));
     CHECK(near(roots.unwrap().x1, 1.0));
     CHECK(near(roots.unwrap().x2, 2.0));
 
     // Erreurs circonstanciées.
-    const auto degenerate = solveQuadratic(0.0, 1.0, 1.0);
+    const Result<Roots, std::string> degenerate{solveQuadratic(0.0, 1.0, 1.0)};
     CHECK(degenerate.is_err());
     CHECK(degenerate.unwrap_err() == "Coefficient dominant nul");
-    const auto complex = solveQuadratic(1.0, 0.0, 1.0);
+    const Result<Roots, std::string> complex{solveQuadratic(1.0, 0.0, 1.0)};
     CHECK(complex.unwrap_err() == "Discriminant négatif");
 
     // Valeur de repli et transformation.

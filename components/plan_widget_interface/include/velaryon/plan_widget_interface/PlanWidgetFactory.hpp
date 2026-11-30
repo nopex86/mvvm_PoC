@@ -55,7 +55,7 @@ public:
 
     WidgetResult createWidget() override
     {
-        auto created = createViewModel();
+        velaryon::core::Result<std::unique_ptr<TViewModel>, QString> created{createViewModel()};
         if (created.is_err()) {
             return WidgetResult(velaryon::core::err_tag, created.unwrap_err());
         }

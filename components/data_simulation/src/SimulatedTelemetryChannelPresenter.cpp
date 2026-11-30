@@ -56,7 +56,7 @@ void SimulatedTelemetryChannelPresenter::stop()
 
 void SimulatedTelemetryChannelPresenter::run()
 {
-    auto next = std::chrono::steady_clock::now();
+    std::chrono::steady_clock::time_point next{std::chrono::steady_clock::now()};
     for (;;) {
         const std::chrono::duration<double> elapsed = std::chrono::steady_clock::now() - m_epoch;
         tick(elapsed.count());
@@ -89,13 +89,13 @@ void SimulatedTelemetryChannelPresenter::tick(double time)
     std::vector<std::shared_ptr<ITelemetryChannelObserver>> observers;
     {
         std::lock_guard<std::mutex> lock(m_observersMutex);
-        for (const auto& weak : m_observers) {
-            if (auto observer = weak.lock()) {
+        for (const std::weak_ptr<ITelemetryChannelObserver>& weak : m_observers) {
+            if (std::shared_ptr<ITelemetryChannelObserver> observer{weak.lock()}) {
                 observers.push_back(std::move(observer));
             }
         }
     }
-    for (const auto& observer : observers) {
+    for (const std::shared_ptr<ITelemetryChannelObserver>& observer : observers) {
         for (const auto& [telemetryId, channelId] : received) {
             observer->onTelemetryReceived(telemetryId, channelId);
         }
@@ -117,7 +117,7 @@ std::optional<std::size_t> SimulatedTelemetryChannelPresenter::channelIndex(std:
 Result<SimulatedTelemetryChannelPresenter::TelemetryChannel, std::string>
 SimulatedTelemetryChannelPresenter::getTelemetryChannel(std::uint64_t telemetryChannelId) const
 {
-    const auto index = channelIndex(telemetryChannelId);
+    const std::optional<std::size_t> index{channelIndex(telemetryChannelId)};
     if (!index) {
         return Result<TelemetryChannel, std::string>(velaryon::core::err_tag, kUnknownChannel);
     }
@@ -142,7 +142,7 @@ SimulatedTelemetryChannelPresenter::getTelemetry(std::uint64_t telemetryId) cons
 {
     std::shared_lock<std::shared_mutex> lock(m_dataMutex);
     std::optional<Telemetry> found;
-    for (const auto& ring : m_rings) {
+    for (const Ring& ring : m_rings) {
         ring.forEach([&](const Telemetry& sample) {
             if (sample.id == telemetryId) {
                 found = sample;
@@ -159,7 +159,7 @@ SimulatedTelemetryChannelPresenter::getTelemetry(std::uint64_t telemetryId) cons
 Result<SimulatedTelemetryChannelPresenter::Telemetry, std::string>
 SimulatedTelemetryChannelPresenter::getLatestTelemetry(std::uint64_t telemetryChannelId) const
 {
-    const auto index = channelIndex(telemetryChannelId);
+    const std::optional<std::size_t> index{channelIndex(telemetryChannelId)};
     if (!index) {
         return Result<Telemetry, std::string>(velaryon::core::err_tag, kUnknownChannel);
     }
@@ -172,7 +172,7 @@ SimulatedTelemetryChannelPresenter::getAllTelemetryChannelIds() const
 {
     IdList ids;
     ids.reserve(m_channels.size());
-    for (const auto& channel : m_channels) {
+    for (const TelemetryChannel& channel : m_channels) {
         ids.push_back(channel.id);
     }
     return Result<IdList, std::string>(velaryon::core::ok_tag, std::move(ids));
@@ -182,7 +182,7 @@ Result<SimulatedTelemetryChannelPresenter::IdList, std::string>
 SimulatedTelemetryChannelPresenter::getTelemetryChannelIds(std::uint64_t sourceId) const
 {
     IdList ids;
-    for (const auto& channel : m_channels) {
+    for (const TelemetryChannel& channel : m_channels) {
         if (channel.sourceId == sourceId) {
             ids.push_back(channel.id);
         }
@@ -211,7 +211,7 @@ SimulatedTelemetryChannelPresenter::getCalibrationIds(std::uint64_t telemetryCha
 Result<SimulatedTelemetryChannelPresenter::IdList, std::string>
 SimulatedTelemetryChannelPresenter::getTelemetryIds(std::uint64_t telemetryChannelId) const
 {
-    const auto index = channelIndex(telemetryChannelId);
+    const std::optional<std::size_t> index{channelIndex(telemetryChannelId)};
     if (!index) {
         return Result<IdList, std::string>(velaryon::core::err_tag, kUnknownChannel);
     }

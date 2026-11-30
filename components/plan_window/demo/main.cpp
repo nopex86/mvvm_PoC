@@ -26,7 +26,7 @@ int main(int argc, char* argv[])
     QApplication app(argc, argv);
 
     auto registry = std::make_shared<velaryon::plan_window::widget_catalog::PlanWidgetFactoryRegistry>();
-    auto registered = velaryon::plan_window::demo::registerDemoWidgets(*registry);
+    velaryon::core::Result<bool, QString> registered{velaryon::plan_window::demo::registerDemoWidgets(*registry)};
     if (registered.is_err()) {
         qWarning().noquote() << registered.unwrap_err();
     }
@@ -34,7 +34,7 @@ int main(int argc, char* argv[])
     velaryon::plan_window::plan::PlanViewModel planViewModel(registry, nullptr);
     for (const auto& [typeId, center] : {std::pair{QStringLiteral("demo.Widget 1"), QPointF(-160, 0)},
                                          std::pair{QStringLiteral("demo.Widget 3"), QPointF(160, 0)}}) {
-        auto placed = planViewModel.addWidget(typeId, center);
+        velaryon::core::Result<std::uint64_t, QString> placed{planViewModel.addWidget(typeId, center)};
         if (placed.is_err()) {
             qWarning().noquote() << placed.unwrap_err();
         }

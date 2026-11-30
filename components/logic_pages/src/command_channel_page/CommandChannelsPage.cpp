@@ -12,6 +12,7 @@ namespace velaryon::logic_pages::command_channel_page {
 
 namespace PageComponents = page_components::PageComponents;
 using page_components::Row;
+using data_reader_interface::state_data_reader::CommandChannelParameters;
 
 CommandChannelsPage::CommandChannelsPage(CommandChannelsPageViewModel& viewModel, QWidget* parent)
     : BasePageView(viewModel, parent)
@@ -35,7 +36,7 @@ void CommandChannelsPage::rebuild()
     if (m_viewModel.isNull()) {
         return;
     }
-    for (const auto& parameters : m_viewModel->commandParameters()) {
+    for (const CommandChannelParameters& parameters : m_viewModel->commandParameters()) {
         const std::uint64_t commandChannelId = parameters.commandChannelId;
 
         // Ligne et widgets : possédés par leur parent Qt.

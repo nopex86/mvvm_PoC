@@ -16,7 +16,7 @@ PlanWidgetFactoryRegistry::registerFactory(std::shared_ptr<IPlanWidgetFactory> f
                                      QObject::tr("Fabrique d'afficheur nulle."));
     }
     const QString typeId = factory->typeId();
-    for (const auto& registered : m_factories) {
+    for (const std::shared_ptr<IPlanWidgetFactory>& registered : m_factories) {
         if (registered->typeId() == typeId) {
             return Result<bool, QString>(
                 velaryon::core::err_tag, QObject::tr("Type d'afficheur déjà enregistré : %1").arg(typeId));
@@ -36,7 +36,7 @@ Result<std::shared_ptr<PlanWidgetFactoryRegistry::IPlanWidgetFactory>, QString>
 PlanWidgetFactoryRegistry::factory(const QString& typeId) const
 {
     using FactoryResult = Result<std::shared_ptr<IPlanWidgetFactory>, QString>;
-    for (const auto& registered : m_factories) {
+    for (const std::shared_ptr<IPlanWidgetFactory>& registered : m_factories) {
         if (registered->typeId() == typeId) {
             return FactoryResult(velaryon::core::ok_tag, registered);
         }

@@ -23,7 +23,10 @@
 namespace velaryon::plan_window::plan {
 
 namespace WidgetMimeData = widget_catalog::WidgetMimeData;
+using velaryon::core::Result;
 using velaryon::logic_widget_interface::ILogicWidget;
+using velaryon::plan_widget_interface::IPlanWidgetFactory;
+using layout_store_interface::PlacedWidget;
 
 namespace {
 
@@ -107,17 +110,17 @@ void PlanView::onWidgetAdded(std::uint64_t id)
     if (m_viewModel.isNull() || !m_factoryRegistry) {
         return;
     }
-    auto placed = m_viewModel->widget(id);
+    Result<PlacedWidget, QString> placed{m_viewModel->widget(id)};
     if (placed.is_err()) {
         emit errorOccurred(placed.unwrap_err());
         return;
     }
-    auto factory = m_factoryRegistry->factory(placed.unwrap().typeId);
+    Result<std::shared_ptr<IPlanWidgetFactory>, QString> factory{m_factoryRegistry->factory(placed.unwrap().typeId)};
     if (factory.is_err()) {
         emit errorOccurred(factory.unwrap_err());
         return;
     }
-    auto content = factory.unwrap()->createWidget();
+    Result<std::unique_ptr<QWidget>, QString> content{factory.unwrap()->createWidget()};
     if (content.is_err()) {
         emit errorOccurred(content.unwrap_err());
         return;
@@ -157,7 +160,7 @@ void PlanView::onGeometryChanged(std::uint64_t id)
     if (it == m_items.end() || it->second.isNull() || m_viewModel.isNull()) {
         return;
     }
-    auto placed = m_viewModel->widget(id);
+    Result<PlacedWidget, QString> placed{m_viewModel->widget(id)};
     if (placed.is_ok()) {
         it->second->setSceneGeometry(placed.unwrap().geometry);
     }
@@ -168,7 +171,7 @@ void PlanView::onStackOrderChanged()
     if (m_viewModel.isNull()) {
         return;
     }
-    const auto& widgets = m_viewModel->widgets();
+    const std::vector<PlacedWidget>& widgets{m_viewModel->widgets()};
     for (std::size_t z = 0; z < widgets.size(); ++z) {
         const auto it = m_items.find(widgets[z].id);
         if (it != m_items.end() && !it->second.isNull()) {
@@ -206,7 +209,7 @@ void PlanView::onLayoutReset()
     }
     // Copie des identifiants : onWidgetAdded() relit le View-Model.
     std::vector<std::uint64_t> ids;
-    for (const auto& placed : m_viewModel->widgets()) {
+    for (const PlacedWidget& placed : m_viewModel->widgets()) {
         ids.push_back(placed.id);
     }
     for (const std::uint64_t id : ids) {
@@ -245,7 +248,7 @@ bool PlanView::isConfigurable(const EditableWidgetItem& item) const
 void PlanView::mouseDoubleClickEvent(QMouseEvent* event)
 {
     if (!m_viewModel.isNull() && m_viewModel->isEditMode() && event->button() == Qt::LeftButton) {
-        if (const auto id = idAt(mousePos(*event))) {
+        if (const std::optional<std::uint64_t> id{idAt(mousePos(*event))}) {
             QPointer<EditableWidgetItem> item = m_items[*id];
             // Afficheur sans logique : le double-clic ne fait rien.
             if (!item.isNull() && isConfigurable(*item)) {
@@ -349,7 +352,7 @@ void PlanView::dropEvent(QDropEvent* event)
         return;
     }
     const QPointF center = mapToScene(dropPos(*event));
-    auto added = m_viewModel->addWidget(*typeId, center);
+    Result<std::uint64_t, QString> added{m_viewModel->addWidget(*typeId, center)};
     if (added.is_err()) {
         emit errorOccurred(added.unwrap_err());
         event->ignore();

@@ -16,6 +16,7 @@ namespace velaryon::logic_pages::state_channel_page {
 namespace PageComponents = page_components::PageComponents;
 using page_components::CollapsibleGroup;
 using page_components::Row;
+using data_reader_interface::state_data_reader::StateChannelParameters;
 
 namespace {
 
@@ -51,7 +52,7 @@ void StateChannelsPage::rebuild()
     if (m_viewModel.isNull()) {
         return;
     }
-    for (const auto& parameters : m_viewModel->channelParameters()) {
+    for (const StateChannelParameters& parameters : m_viewModel->channelParameters()) {
         const std::uint64_t displayChannelId = parameters.displayChannelId;
 
         // Groupe, lignes et widgets : possédés par leur parent Qt.
@@ -66,7 +67,7 @@ void StateChannelsPage::rebuild()
                     emit sourceChannelSelectionChanged(displayChannelId, combo.itemData(index).toULongLong());
                 });
 
-        for (const auto& valueRow : m_viewModel->stateValueRows(displayChannelId)) {
+        for (const StateValueRow& valueRow : m_viewModel->stateValueRows(displayChannelId)) {
             auto* row = new Row(group);
             row->addWidget(PageComponents::makeLabel(valueRow.label, PageComponents::LABEL_WIDTH, *row));
             auto* colorButton = new QPushButton(row);

@@ -11,7 +11,7 @@ using velaryon::core::Result;
 
 Result<QPixmap, QString> make(velaryon::plan_widget_interface::IPlanWidgetFactory& factory, int targetWidth)
 {
-    auto created = factory.createPreviewView();
+    Result<std::unique_ptr<QWidget>, QString> created{factory.createPreviewView()};
     if (created.is_err()) {
         return Result<QPixmap, QString>(velaryon::core::err_tag, created.unwrap_err());
     }

@@ -13,7 +13,7 @@ velaryon::core::Result<bool, QString> registerValveControlWidgets(
     QTimer& refreshTimer, const std::vector<ValveControlWidgetPreset>& presets)
 {
     QStringList errors;
-    for (const auto& preset : presets) {
+    for (const ValveControlWidgetPreset& preset : presets) {
         auto registered = registrar.registerFactory(std::make_shared<ValveControlWidgetFactory>(
             preset.typeId, preset.displayName, telemetryPresenter, statePresenter, refreshTimer, preset.defaults));
         if (registered.is_err()) {

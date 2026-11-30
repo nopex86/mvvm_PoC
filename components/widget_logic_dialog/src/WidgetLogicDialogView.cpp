@@ -117,7 +117,7 @@ void WidgetLogicDialogView::buildPages(const PageViewFactoryList& pageViewFactor
         return;
     }
 
-    auto pages = m_widgetLogicDialogViewModel->pageViewModels();
+    core::Result<QList<BasePageViewModel*>, QString> pages{m_widgetLogicDialogViewModel->pageViewModels()};
     if (pages.is_err()) {
         addErrorPage(tr("Erreur"), pages.unwrap_err());
         return;
@@ -127,7 +127,7 @@ void WidgetLogicDialogView::buildPages(const PageViewFactoryList& pageViewFactor
         const QString title = pageViewModel->title();
 
         std::shared_ptr<IPageViewFactory> factory;
-        for (const auto& candidate : pageViewFactoryList) {
+        for (const std::shared_ptr<page_interface::IPageViewFactory>& candidate : pageViewFactoryList) {
             if (candidate && candidate->isRelevantFor(*pageViewModel)) {
                 factory = candidate;
                 break;
@@ -138,7 +138,7 @@ void WidgetLogicDialogView::buildPages(const PageViewFactoryList& pageViewFactor
             continue;
         }
 
-        auto view = factory->createView(*pageViewModel, m_pageStack);
+        core::Result<QPointer<BasePageView>, QString> view{factory->createView(*pageViewModel, m_pageStack)};
         if (view.is_err()) {
             addErrorPage(title, view.unwrap_err());
             continue;
@@ -173,7 +173,7 @@ bool WidgetLogicDialogView::applyChanges()
         QMessageBox::warning(this, windowTitle(), tr("Le View-Model de la fenêtre n'existe plus."));
         return false;
     }
-    auto applied = m_widgetLogicDialogViewModel->applyAll();
+    core::Result<bool, QString> applied{m_widgetLogicDialogViewModel->applyAll()};
     if (applied.is_err()) {
         QMessageBox::warning(this, windowTitle(), applied.unwrap_err());
         return false;

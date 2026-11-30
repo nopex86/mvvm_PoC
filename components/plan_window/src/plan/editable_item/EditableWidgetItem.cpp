@@ -132,7 +132,7 @@ void EditableWidgetItem::mousePressEvent(QGraphicsSceneMouseEvent* event)
 {
     if (m_editMode && event->button() == Qt::LeftButton) {
         if (isSelected()) {
-            const auto handle = m_resizeInteraction.handleAt(m_rect, handleSize(), event->pos());
+            const std::optional<ResizeHandle> handle{m_resizeInteraction.handleAt(m_rect, handleSize(), event->pos())};
             if (handle) {
                 m_resizeInteraction.begin(*handle, event->scenePos(), sceneGeometry());
                 event->accept();

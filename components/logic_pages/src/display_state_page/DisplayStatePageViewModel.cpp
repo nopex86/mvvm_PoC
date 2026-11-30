@@ -5,6 +5,7 @@
 namespace velaryon::logic_pages::display_state_page {
 
 using velaryon::core::Result;
+using velaryon::data_interface::state_data::StateChannel;
 
 DisplayStatePageViewModel::DisplayStatePageViewModel(std::shared_ptr<IStateChannelPresenter> stateChannelPresenter,
                                                      QObject& logicWidget, QObject* parent)
@@ -36,13 +37,14 @@ void DisplayStatePageViewModel::load()
         emit errorOccurred(tr("L'afficheur édité n'existe plus ou n'a pas d'état propre."));
         return;
     }
-    auto channels = display->getDisplayStateChannelParameters();
+    Result<std::vector<DisplayStateChannelParameters>, std::string> channels{
+        display->getDisplayStateChannelParameters()};
     if (channels.is_err()) {
         emit errorOccurred(QString::fromStdString(channels.unwrap_err()));
         return;
     }
     m_channelParameters = channels.unwrap();
-    auto values = display->getDisplayStateValueParameters();
+    Result<std::vector<DisplayStateValueParameters>, std::string> values{display->getDisplayStateValueParameters()};
     if (values.is_err()) {
         emit errorOccurred(QString::fromStdString(values.unwrap_err()));
         return;
@@ -51,10 +53,10 @@ void DisplayStatePageViewModel::load()
 
     m_sourceOptions.push_back({0, tr("— non assigné —")});
     if (m_stateChannelPresenter) {
-        auto ids = m_stateChannelPresenter->getAllStateChannelIds();
+        Result<std::vector<std::uint64_t>, std::string> ids{m_stateChannelPresenter->getAllStateChannelIds()};
         if (ids.is_ok()) {
             for (const std::uint64_t id : ids.unwrap()) {
-                auto channel = m_stateChannelPresenter->getStateChannel(id);
+                Result<StateChannel, std::string> channel{m_stateChannelPresenter->getStateChannel(id)};
                 if (channel.is_ok()) {
                     m_sourceOptions.push_back({id, QStringLiteral("%1 — %2").arg(
                                                        QString::fromStdString(channel.unwrap().key),
@@ -76,7 +78,7 @@ std::vector<DisplayStatePageViewModel::DisplayStateValueParameters>
 DisplayStatePageViewModel::valueParameters(std::uint64_t displayChannelId) const
 {
     std::vector<DisplayStateValueParameters> values;
-    for (const auto& value : m_valueParameters) {
+    for (const DisplayStateValueParameters& value : m_valueParameters) {
         if (value.displayChannelId == displayChannelId) {
             values.push_back(value);
         }
@@ -98,7 +100,7 @@ DisplayStatePageViewModel::stateValueOptions(std::uint64_t sourceChannelId) cons
 void DisplayStatePageViewModel::setSourceChannel(std::uint64_t displayChannelId, std::uint64_t sourceChannelId)
 {
     bool changed = false;
-    for (auto& channel : m_channelParameters) {
+    for (DisplayStateChannelParameters& channel : m_channelParameters) {
         if (channel.displayChannelId == displayChannelId && channel.sourceChannelId != sourceChannelId) {
             channel.sourceChannelId = sourceChannelId;
             changed = true;
@@ -108,7 +110,7 @@ void DisplayStatePageViewModel::setSourceChannel(std::uint64_t displayChannelId,
         return;
     }
     // Les valeurs choisies appartenaient à l'ancien canal source.
-    for (auto& value : m_valueParameters) {
+    for (DisplayStateValueParameters& value : m_valueParameters) {
         if (value.displayChannelId == displayChannelId) {
             value.stateValueId = 0;
         }
@@ -119,7 +121,7 @@ void DisplayStatePageViewModel::setSourceChannel(std::uint64_t displayChannelId,
 void DisplayStatePageViewModel::setDisplayStateValue(std::uint64_t displayStateValueId,
                                                      std::uint64_t sourceStateValueId)
 {
-    for (auto& value : m_valueParameters) {
+    for (DisplayStateValueParameters& value : m_valueParameters) {
         if (value.displayStateValueId == displayStateValueId) {
             value.stateValueId = sourceStateValueId;
         }
@@ -132,14 +134,14 @@ Result<bool, QString> DisplayStatePageViewModel::apply()
     if (display == nullptr) {
         return Result<bool, QString>(velaryon::core::err_tag, tr("L'afficheur édité n'existe plus."));
     }
-    for (const auto& channel : m_channelParameters) {
-        auto applied = display->setDisplayStateChannelParameters(channel);
+    for (const DisplayStateChannelParameters& channel : m_channelParameters) {
+        Result<bool, std::string> applied{display->setDisplayStateChannelParameters(channel)};
         if (applied.is_err()) {
             return Result<bool, QString>(velaryon::core::err_tag, QString::fromStdString(applied.unwrap_err()));
         }
     }
-    for (const auto& value : m_valueParameters) {
-        auto applied = display->setDisplayStateValueParameters(value);
+    for (const DisplayStateValueParameters& value : m_valueParameters) {
+        Result<bool, std::string> applied{display->setDisplayStateValueParameters(value)};
         if (applied.is_err()) {
             return Result<bool, QString>(velaryon::core::err_tag, QString::fromStdString(applied.unwrap_err()));
         }

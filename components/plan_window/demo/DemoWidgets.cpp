@@ -116,12 +116,13 @@ Result<bool, QString>
 registerDemoWidgets(velaryon::plan_widget_registry_interface::IPlanWidgetFactoryRegistrar& registrar)
 {
     QStringList errors;
-    for (auto factory : std::initializer_list<std::shared_ptr<velaryon::plan_widget_interface::IPlanWidgetFactory>>{
+    using FactoryPointer = std::shared_ptr<plan_widget_interface::IPlanWidgetFactory>;
+    for (FactoryPointer factory : std::initializer_list<FactoryPointer>{
              std::make_shared<DemoFrameFactory<kWidget1, DemoLogicViewModel>>(QSizeF(130, 80)),
              std::make_shared<DemoFrameFactory<kWidget2, DemoLogicViewModel>>(QSizeF(150, 90)),
              std::make_shared<DemoFrameFactory<kWidget3, DemoPlainViewModel>>(QSizeF(110, 70)),
          }) {
-        auto registered = registrar.registerFactory(std::move(factory));
+        Result<bool, QString> registered{registrar.registerFactory(std::move(factory))};
         if (registered.is_err()) {
             errors << registered.unwrap_err();
         }

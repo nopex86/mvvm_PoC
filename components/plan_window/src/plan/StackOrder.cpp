@@ -21,7 +21,7 @@ std::optional<std::size_t> indexOf(const PlacedWidgetList& widgets, std::uint64_
 /// Index du plus proche afficheur qui chevauche celui d'index i, au-dessus ou en dessous.
 std::optional<std::size_t> overlappingIndex(const PlacedWidgetList& widgets, std::size_t i, bool above)
 {
-    const auto& geometry = widgets[i].geometry;
+    const QRectF& geometry{widgets[i].geometry};
     if (above) {
         for (std::size_t j = i + 1; j < widgets.size(); ++j) {
             if (widgets[j].geometry.intersects(geometry)) {
@@ -41,7 +41,7 @@ std::optional<std::size_t> overlappingIndex(const PlacedWidgetList& widgets, std
 /// Déplace l'élément d'index from vers l'index to (après retrait).
 void moveTo(PlacedWidgetList& widgets, std::size_t from, std::size_t to)
 {
-    auto widget = widgets[from];
+    layout_store_interface::PlacedWidget widget{widgets[from]};
     widgets.erase(widgets.begin() + static_cast<std::ptrdiff_t>(from));
     widgets.insert(widgets.begin() + static_cast<std::ptrdiff_t>(to), std::move(widget));
 }
@@ -50,25 +50,25 @@ void moveTo(PlacedWidgetList& widgets, std::size_t from, std::size_t to)
 
 bool canBringToFront(const PlacedWidgetList& widgets, std::uint64_t id)
 {
-    const auto i = indexOf(widgets, id);
+    const std::optional<std::size_t> i{indexOf(widgets, id)};
     return i && *i + 1 < widgets.size();
 }
 
 bool canSendToBack(const PlacedWidgetList& widgets, std::uint64_t id)
 {
-    const auto i = indexOf(widgets, id);
+    const std::optional<std::size_t> i{indexOf(widgets, id)};
     return i && *i > 0;
 }
 
 bool canBringForward(const PlacedWidgetList& widgets, std::uint64_t id)
 {
-    const auto i = indexOf(widgets, id);
+    const std::optional<std::size_t> i{indexOf(widgets, id)};
     return i && overlappingIndex(widgets, *i, true).has_value();
 }
 
 bool canSendBackward(const PlacedWidgetList& widgets, std::uint64_t id)
 {
-    const auto i = indexOf(widgets, id);
+    const std::optional<std::size_t> i{indexOf(widgets, id)};
     return i && overlappingIndex(widgets, *i, false).has_value();
 }
 
@@ -92,11 +92,11 @@ bool sendToBack(PlacedWidgetList& widgets, std::uint64_t id)
 
 bool bringForward(PlacedWidgetList& widgets, std::uint64_t id)
 {
-    const auto i = indexOf(widgets, id);
+    const std::optional<std::size_t> i{indexOf(widgets, id)};
     if (!i) {
         return false;
     }
-    const auto j = overlappingIndex(widgets, *i, true);
+    const std::optional<std::size_t> j{overlappingIndex(widgets, *i, true)};
     if (!j) {
         return false;
     }
@@ -108,11 +108,11 @@ bool bringForward(PlacedWidgetList& widgets, std::uint64_t id)
 
 bool sendBackward(PlacedWidgetList& widgets, std::uint64_t id)
 {
-    const auto i = indexOf(widgets, id);
+    const std::optional<std::size_t> i{indexOf(widgets, id)};
     if (!i) {
         return false;
     }
-    const auto j = overlappingIndex(widgets, *i, false);
+    const std::optional<std::size_t> j{overlappingIndex(widgets, *i, false)};
     if (!j) {
         return false;
     }

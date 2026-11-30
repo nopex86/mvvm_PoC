@@ -69,17 +69,17 @@ void testTelemetryPresenter()
     }
     CHECK(observer->count == 25 * 3);
 
-    const auto ids = presenter.getTelemetryIds(1001).unwrap();
+    const SimulatedTelemetryChannelPresenter::IdList ids{presenter.getTelemetryIds(1001).unwrap()};
     CHECK(ids.size() == SimulatedTelemetryChannelPresenter::RING_CAPACITY);
     for (std::size_t i = 1; i < ids.size(); ++i) {
         CHECK(ids[i] > ids[i - 1]);
     }
     CHECK(presenter.getTelemetry(1).is_err());  // écrasé
-    const auto oldest = presenter.getTelemetry(ids.front()).unwrap();
+    const SimulatedTelemetryChannelPresenter::Telemetry oldest{presenter.getTelemetry(ids.front()).unwrap()};
     CHECK(oldest.telemetryChannelId == 1001);
     CHECK(oldest.timestamp == 5.0);
 
-    const auto latest = presenter.getLatestTelemetry(1002).unwrap();
+    const SimulatedTelemetryChannelPresenter::Telemetry latest{presenter.getLatestTelemetry(1002).unwrap()};
     CHECK(latest.timestamp == 24.0);
     CHECK(latest.value == 24.0 * 10.0 + 1002.0);
 
@@ -117,9 +117,9 @@ void testStatePresenter()
     }
     CHECK(observer->count == 20);  // 30 ticks, 10 ignorés
 
-    const auto ids = presenter.getStateIds(2001).unwrap();
+    const SimulatedStateChannelPresenter::IdList ids{presenter.getStateIds(2001).unwrap()};
     CHECK(ids.size() == SimulatedStateChannelPresenter::RING_CAPACITY);
-    const auto latest = presenter.getLatestState(2001).unwrap();
+    const SimulatedStateChannelPresenter::State latest{presenter.getLatestState(2001).unwrap()};
     CHECK(latest.timestamp == 28.0);  // 29 % 3 == 2 est ignoré
     CHECK(latest.stateValueId == 2);
     CHECK(presenter.getStateValue(latest.stateValueId).unwrap().label == "OUVERTE");
@@ -145,7 +145,7 @@ void testEmitterThread()
         static_cast<void>(presenter.getTelemetryIds(1001));
     }
     presenter.stop();
-    const auto count = presenter.getTelemetryIds(1001).unwrap().size();
+    const std::size_t count{presenter.getTelemetryIds(1001).unwrap().size()};
     CHECK(count >= 3);
     std::this_thread::sleep_for(std::chrono::milliseconds(150));
     CHECK(presenter.getTelemetryIds(1001).unwrap().size() == count);  // plus d'émission
@@ -180,21 +180,21 @@ void testScenario()
 void testSimulatedBench()
 {
     namespace bench = velaryon::data_simulation;
-    auto configuration = bench::defaultBenchConfiguration();
+    bench::BenchConfiguration configuration{bench::defaultBenchConfiguration()};
     CHECK(configuration.telemetryChannels.size() == 5);
     CHECK(configuration.stateChannels.size() == 5);
     CHECK(configuration.stateValues.size() == 13);  // 4 vannes x 2 + 5 états d'essai
     CHECK(configuration.emissionPeriod == std::chrono::milliseconds(500));
 
-    const auto open = bench::stateValueIdOf(configuration.stateValues, bench::bench_channel::SV01,
-                                            TestBenchScenario::VALVE_OPEN);
+    const std::uint64_t open{bench::stateValueIdOf(configuration.stateValues, bench::bench_channel::SV01,
+                                                     TestBenchScenario::VALVE_OPEN)};
     CHECK(open != 0);
     CHECK(bench::stateValueIdOf(configuration.stateValues, bench::bench_channel::SV01, 99) == 0);
     CHECK(bench::stateValueIdOf(configuration.stateValues, 42, TestBenchScenario::VALVE_OPEN) == 0);
 
     // Banc démarré : les deux émetteurs tournent et se lisent par leurs interfaces.
     configuration.emissionPeriod = std::chrono::milliseconds(20);
-    auto started = bench::startSimulatedBench(configuration);
+    bench::SimulatedBench started{bench::startSimulatedBench(configuration)};
     CHECK(started.telemetryPresenter != nullptr);
     CHECK(started.statePresenter != nullptr);
     std::this_thread::sleep_for(std::chrono::milliseconds(200));

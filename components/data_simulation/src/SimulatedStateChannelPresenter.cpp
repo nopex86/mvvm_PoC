@@ -59,7 +59,7 @@ void SimulatedStateChannelPresenter::stop()
 
 void SimulatedStateChannelPresenter::run()
 {
-    auto next = std::chrono::steady_clock::now();
+    std::chrono::steady_clock::time_point next{std::chrono::steady_clock::now()};
     for (;;) {
         const std::chrono::duration<double> elapsed = std::chrono::steady_clock::now() - m_epoch;
         tick(elapsed.count());
@@ -79,7 +79,7 @@ void SimulatedStateChannelPresenter::tick(double time)
         std::unique_lock<std::shared_mutex> lock(m_dataMutex);
         for (std::size_t i = 0; i < m_channels.size(); ++i) {
             const std::uint8_t code = m_sampler ? m_sampler(m_channels[i], time) : 0;
-            const auto valueId = stateValueId(m_channels[i].id, code);
+            const std::optional<std::uint64_t> valueId{stateValueId(m_channels[i].id, code)};
             if (!valueId) {
                 continue;  // code sans valeur d'état correspondante : ignoré
             }
@@ -97,13 +97,13 @@ void SimulatedStateChannelPresenter::tick(double time)
     std::vector<std::shared_ptr<IStateChannelObserver>> observers;
     {
         std::lock_guard<std::mutex> lock(m_observersMutex);
-        for (const auto& weak : m_observers) {
-            if (auto observer = weak.lock()) {
+        for (const std::weak_ptr<IStateChannelObserver>& weak : m_observers) {
+            if (std::shared_ptr<IStateChannelObserver> observer{weak.lock()}) {
                 observers.push_back(std::move(observer));
             }
         }
     }
-    for (const auto& observer : observers) {
+    for (const std::shared_ptr<IStateChannelObserver>& observer : observers) {
         for (const auto& [stateId, channelId] : received) {
             observer->onStateReceived(stateId, channelId);
         }
@@ -125,7 +125,7 @@ std::optional<std::size_t> SimulatedStateChannelPresenter::channelIndex(std::uin
 std::optional<std::uint64_t> SimulatedStateChannelPresenter::stateValueId(std::uint64_t channelId,
                                                                           std::uint8_t valueCode) const
 {
-    for (const auto& value : m_values) {
+    for (const StateValue& value : m_values) {
         if (value.channelId == channelId && value.valueCode == valueCode) {
             return value.id;
         }
@@ -146,7 +146,7 @@ Result<bool, std::string> SimulatedStateChannelPresenter::addObserver(std::weak_
 Result<SimulatedStateChannelPresenter::StateChannel, std::string>
 SimulatedStateChannelPresenter::getStateChannel(std::uint64_t stateChannelId) const
 {
-    const auto index = channelIndex(stateChannelId);
+    const std::optional<std::size_t> index{channelIndex(stateChannelId)};
     if (!index) {
         return Result<StateChannel, std::string>(velaryon::core::err_tag, kUnknownChannel);
     }
@@ -156,7 +156,7 @@ SimulatedStateChannelPresenter::getStateChannel(std::uint64_t stateChannelId) co
 Result<SimulatedStateChannelPresenter::StateValue, std::string>
 SimulatedStateChannelPresenter::getStateValue(std::uint64_t stateValueIdToFind) const
 {
-    for (const auto& value : m_values) {
+    for (const StateValue& value : m_values) {
         if (value.id == stateValueIdToFind) {
             return Result<StateValue, std::string>(velaryon::core::ok_tag, value);
         }
@@ -169,7 +169,7 @@ SimulatedStateChannelPresenter::getState(std::uint64_t stateId) const
 {
     std::shared_lock<std::shared_mutex> lock(m_dataMutex);
     std::optional<State> found;
-    for (const auto& ring : m_rings) {
+    for (const Ring& ring : m_rings) {
         ring.forEach([&](const State& state) {
             if (state.id == stateId) {
                 found = state;
@@ -185,7 +185,7 @@ SimulatedStateChannelPresenter::getState(std::uint64_t stateId) const
 Result<SimulatedStateChannelPresenter::State, std::string>
 SimulatedStateChannelPresenter::getLatestState(std::uint64_t stateChannelId) const
 {
-    const auto index = channelIndex(stateChannelId);
+    const std::optional<std::size_t> index{channelIndex(stateChannelId)};
     if (!index) {
         return Result<State, std::string>(velaryon::core::err_tag, kUnknownChannel);
     }
@@ -197,7 +197,7 @@ Result<SimulatedStateChannelPresenter::IdList, std::string> SimulatedStateChanne
 {
     IdList ids;
     ids.reserve(m_channels.size());
-    for (const auto& channel : m_channels) {
+    for (const StateChannel& channel : m_channels) {
         ids.push_back(channel.id);
     }
     return Result<IdList, std::string>(velaryon::core::ok_tag, std::move(ids));
@@ -207,7 +207,7 @@ Result<SimulatedStateChannelPresenter::IdList, std::string>
 SimulatedStateChannelPresenter::getStateChannelIds(std::uint64_t sourceId) const
 {
     IdList ids;
-    for (const auto& channel : m_channels) {
+    for (const StateChannel& channel : m_channels) {
         if (channel.sourceId == sourceId) {
             ids.push_back(channel.id);
         }
@@ -218,7 +218,7 @@ SimulatedStateChannelPresenter::getStateChannelIds(std::uint64_t sourceId) const
 Result<SimulatedStateChannelPresenter::IdList, std::string>
 SimulatedStateChannelPresenter::getStateIds(std::uint64_t channelId) const
 {
-    const auto index = channelIndex(channelId);
+    const std::optional<std::size_t> index{channelIndex(channelId)};
     if (!index) {
         return Result<IdList, std::string>(velaryon::core::err_tag, kUnknownChannel);
     }
@@ -236,7 +236,7 @@ SimulatedStateChannelPresenter::getStateValueIds(std::uint64_t channelId) const
         return Result<IdList, std::string>(velaryon::core::err_tag, kUnknownChannel);
     }
     IdList ids;
-    for (const auto& value : m_values) {
+    for (const StateValue& value : m_values) {
         if (value.channelId == channelId) {
             ids.push_back(value.id);
         }

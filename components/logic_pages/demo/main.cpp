@@ -75,9 +75,9 @@ public:
     DemoParameterizableWidget(const velaryon::data_simulation::BenchConfiguration& bench, Journal journal)
         : m_journal(std::move(journal))
     {
-        const auto& values = bench.stateValues;
-        const auto open = stateValueIdOf(values, bench_channel::SV01, TestBenchScenario::VALVE_OPEN);
-        const auto closed = stateValueIdOf(values, bench_channel::SV01, TestBenchScenario::VALVE_CLOSED);
+        const std::vector<velaryon::data_interface::state_data::StateValue>& values{bench.stateValues};
+        const std::uint64_t open{stateValueIdOf(values, bench_channel::SV01, TestBenchScenario::VALVE_OPEN)};
+        const std::uint64_t closed{stateValueIdOf(values, bench_channel::SV01, TestBenchScenario::VALVE_CLOSED)};
         m_stateChannels = {{1, "Position", bench_channel::SV01}};
         m_stateValues = {{open, "#2e7d32"}, {closed, "#5f6368"}};
         m_telemetryChannels = {{1, "Pression amont", bench_channel::PS01, 1},
@@ -174,9 +174,12 @@ int main(int argc, char* argv[])
 {
     QApplication app(argc, argv);
 
-    const auto benchConfiguration = velaryon::data_simulation::defaultBenchConfiguration();
-    const auto bench = velaryon::data_simulation::startSimulatedBench(benchConfiguration);
-    const auto pages = velaryon::logic_pages::createPageFactories(bench.statePresenter, bench.telemetryPresenter);
+    const velaryon::data_simulation::BenchConfiguration benchConfiguration{
+        velaryon::data_simulation::defaultBenchConfiguration()};
+    const velaryon::data_simulation::SimulatedBench bench{
+        velaryon::data_simulation::startSimulatedBench(benchConfiguration)};
+    const velaryon::logic_pages::PageFactories pages{
+        velaryon::logic_pages::createPageFactories(bench.statePresenter, bench.telemetryPresenter)};
 
     QWidget window;
     window.setWindowTitle(QStringLiteral("Démo logic_pages"));

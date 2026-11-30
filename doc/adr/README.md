@@ -36,3 +36,4 @@ Une décision par fichier ; une décision qui change est remplacée par un nouve
 | [0030](0030-extraits-de-code-dans-la-documentation.md) | Extraits de code dans la documentation | Acceptée |
 | [0031](0031-c3-sans-reduction-transitive.md) | C3 sans réduction transitive | Acceptée |
 | [0032](0032-c3-fait-main-en-deux-vues.md) | C3 fait main en deux vues, avec légende | Acceptée |
+| [0033](0033-types-explicites-plutot-qu-auto.md) | Types explicites plutôt qu'`auto` | Acceptée |

@@ -8,6 +8,11 @@
 namespace velaryon::valve_control_widget {
 
 using velaryon::core::Result;
+using velaryon::data_interface::state_data::State;
+using velaryon::data_interface::state_data::StateChannel;
+using velaryon::data_interface::state_data::StateValue;
+using velaryon::data_interface::telemetry_data::Telemetry;
+using velaryon::data_interface::telemetry_data::TelemetryChannel;
 
 namespace {
 
@@ -87,7 +92,7 @@ std::optional<std::uint64_t> ValveControlWidgetViewModel::latestStateValueId(std
     if (stateChannelId == 0 || !m_statePresenter) {
         return std::nullopt;
     }
-    auto state = m_statePresenter->getLatestState(stateChannelId);
+    Result<State, std::string> state{m_statePresenter->getLatestState(stateChannelId)};
     if (state.is_err()) {
         return std::nullopt;
     }
@@ -99,7 +104,7 @@ std::optional<double> ValveControlWidgetViewModel::latestTelemetryValue(std::uin
     if (telemetryChannelId == 0 || !m_telemetryPresenter) {
         return std::nullopt;
     }
-    auto telemetry = m_telemetryPresenter->getLatestTelemetry(telemetryChannelId);
+    Result<Telemetry, std::string> telemetry{m_telemetryPresenter->getLatestTelemetry(telemetryChannelId)};
     if (telemetry.is_err()) {
         return std::nullopt;
     }
@@ -114,7 +119,7 @@ ValveControlWidgetViewModel::proposedCommand(std::optional<std::uint64_t> positi
     }
     // Le bouton propose l'action contraire de la position actuelle : la
     // première commande qui ne demande pas la valeur déjà atteinte.
-    for (const auto& command : m_commands) {
+    for (const CommandChannelParameters& command : m_commands) {
         if (command.sourceChannelId != 0 && command.commandedStateValueId != 0 &&
             command.commandedStateValueId != *positionValueId) {
             return &command;
@@ -132,19 +137,19 @@ ValveControlWidgetPresentation ValveControlWidgetViewModel::computePresentation(
     const std::uint64_t positionChannel = m_stateChannels.front().sourceChannelId;
     presentation.title = kMissing;
     if (positionChannel != 0 && m_statePresenter) {
-        auto channel = m_statePresenter->getStateChannel(positionChannel);
+        Result<StateChannel, std::string> channel{m_statePresenter->getStateChannel(positionChannel)};
         if (channel.is_ok()) {
             presentation.title = QString::fromStdString(channel.unwrap().key);
         }
     }
-    const auto positionValueId = latestStateValueId(positionChannel);
+    const std::optional<std::uint64_t> positionValueId{latestStateValueId(positionChannel)};
     presentation.stateText = kMissing;
     if (positionValueId && m_statePresenter) {
-        auto value = m_statePresenter->getStateValue(*positionValueId);
+        Result<StateValue, std::string> value{m_statePresenter->getStateValue(*positionValueId)};
         if (value.is_ok()) {
             presentation.stateText = QString::fromStdString(value.unwrap().label);
         }
-        for (const auto& color : m_stateValueColors) {
+        for (const StateValueParameters& color : m_stateValueColors) {
             if (color.stateValueId == *positionValueId && !color.color.empty()) {
                 presentation.stateColor = QString::fromStdString(color.color);
             }
@@ -152,13 +157,14 @@ ValveControlWidgetPresentation ValveControlWidgetViewModel::computePresentation(
     }
 
     // Différentiel de pression.
-    const auto& upstream = m_telemetryChannels[0];
-    const auto& downstream = m_telemetryChannels[1];
-    const auto upstreamValue = latestTelemetryValue(upstream.sourceChannelId);
-    const auto downstreamValue = latestTelemetryValue(downstream.sourceChannelId);
+    const TelemetryChannelParameters& upstream{m_telemetryChannels[0]};
+    const TelemetryChannelParameters& downstream{m_telemetryChannels[1]};
+    const std::optional<double> upstreamValue{latestTelemetryValue(upstream.sourceChannelId)};
+    const std::optional<double> downstreamValue{latestTelemetryValue(downstream.sourceChannelId)};
     QString unit = QStringLiteral("bar");
     if (upstream.sourceChannelId != 0 && m_telemetryPresenter) {
-        auto channel = m_telemetryPresenter->getTelemetryChannel(upstream.sourceChannelId);
+        Result<TelemetryChannel, std::string> channel{
+            m_telemetryPresenter->getTelemetryChannel(upstream.sourceChannelId)};
         if (channel.is_ok() && !channel.unwrap().unit.empty()) {
             unit = QString::fromStdString(channel.unwrap().unit);
         }
@@ -173,9 +179,9 @@ ValveControlWidgetPresentation ValveControlWidgetViewModel::computePresentation(
     }
 
     // Verrouillage par l'état de l'essai.
-    const auto testValueId = latestStateValueId(m_displayStateChannels.front().sourceChannelId);
+    const std::optional<std::uint64_t> testValueId{latestStateValueId(m_displayStateChannels.front().sourceChannelId)};
     if (testValueId) {
-        for (const auto& lockState : m_displayStateValues) {
+        for (const DisplayStateValueParameters& lockState : m_displayStateValues) {
             if (lockState.stateValueId != 0 && lockState.stateValueId == *testValueId) {
                 presentation.locked = true;
             }
@@ -208,7 +214,7 @@ void ValveControlWidgetViewModel::regenerateStateValueColors()
     if (positionChannel == 0 || !m_statePresenter) {
         return;
     }
-    auto valueIds = m_statePresenter->getStateValueIds(positionChannel);
+    Result<std::vector<std::uint64_t>, std::string> valueIds{m_statePresenter->getStateValueIds(positionChannel)};
     if (valueIds.is_err()) {
         return;
     }
@@ -228,9 +234,9 @@ ValveControlWidgetViewModel::getTelemetryChannelParameters() const
 Result<bool, std::string>
 ValveControlWidgetViewModel::setTelemetryChannelParameters(const TelemetryChannelParameters& parameters)
 {
-    auto updated = updateByKey(m_telemetryChannels, parameters,
+    Result<bool, std::string> updated{updateByKey(m_telemetryChannels, parameters,
                                [](const TelemetryChannelParameters& p) { return p.displayChannelId; },
-                               "Canal de télémétrie de la vanne inconnu.");
+                               "Canal de télémétrie de la vanne inconnu.")};
     refresh();
     return updated;
 }
@@ -247,9 +253,9 @@ Result<bool, std::string>
 ValveControlWidgetViewModel::setStateChannelParameters(const StateChannelParameters& parameters)
 {
     const std::uint64_t previousSource = m_stateChannels.front().sourceChannelId;
-    auto updated = updateByKey(m_stateChannels, parameters,
+    Result<bool, std::string> updated{updateByKey(m_stateChannels, parameters,
                                [](const StateChannelParameters& p) { return p.displayChannelId; },
-                               "Canal d'état de la vanne inconnu.");
+                               "Canal d'état de la vanne inconnu.")};
     if (updated.is_ok() && m_stateChannels.front().sourceChannelId != previousSource) {
         // Nouveau canal source : nouvelles valeurs, couleurs par défaut.
         regenerateStateValueColors();
@@ -267,9 +273,9 @@ ValveControlWidgetViewModel::getStateValueParameters() const
 Result<bool, std::string>
 ValveControlWidgetViewModel::setStateValueParameters(const StateValueParameters& parameters)
 {
-    auto updated = updateByKey(m_stateValueColors, parameters,
+    Result<bool, std::string> updated{updateByKey(m_stateValueColors, parameters,
                                [](const StateValueParameters& p) { return p.stateValueId; },
-                               "Valeur d'état inconnue pour cette vanne.");
+                               "Valeur d'état inconnue pour cette vanne.")};
     refresh();
     return updated;
 }
@@ -285,9 +291,9 @@ ValveControlWidgetViewModel::getCommandChannelParameters() const
 Result<bool, std::string>
 ValveControlWidgetViewModel::setCommandChannelParameters(const CommandChannelParameters& parameters)
 {
-    auto updated = updateByKey(m_commands, parameters,
+    Result<bool, std::string> updated{updateByKey(m_commands, parameters,
                                [](const CommandChannelParameters& p) { return p.commandChannelId; },
-                               "Commande de la vanne inconnue.");
+                               "Commande de la vanne inconnue.")};
     refresh();
     return updated;
 }
@@ -303,9 +309,9 @@ ValveControlWidgetViewModel::getDisplayStateChannelParameters() const
 Result<bool, std::string>
 ValveControlWidgetViewModel::setDisplayStateChannelParameters(const DisplayStateChannelParameters& parameters)
 {
-    auto updated = updateByKey(m_displayStateChannels, parameters,
+    Result<bool, std::string> updated{updateByKey(m_displayStateChannels, parameters,
                                [](const DisplayStateChannelParameters& p) { return p.displayChannelId; },
-                               "Canal d'état d'afficheur inconnu.");
+                               "Canal d'état d'afficheur inconnu.")};
     refresh();
     return updated;
 }
@@ -319,9 +325,9 @@ ValveControlWidgetViewModel::getDisplayStateValueParameters() const
 Result<bool, std::string>
 ValveControlWidgetViewModel::setDisplayStateValueParameters(const DisplayStateValueParameters& parameters)
 {
-    auto updated = updateByKey(m_displayStateValues, parameters,
+    Result<bool, std::string> updated{updateByKey(m_displayStateValues, parameters,
                                [](const DisplayStateValueParameters& p) { return p.displayStateValueId; },
-                               "État d'afficheur inconnu.");
+                               "État d'afficheur inconnu.")};
     refresh();
     return updated;
 }

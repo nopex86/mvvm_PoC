@@ -5,6 +5,7 @@
 namespace velaryon::logic_pages::command_channel_page {
 
 using velaryon::core::Result;
+using velaryon::data_interface::state_data::StateChannel;
 
 CommandChannelsPageViewModel::CommandChannelsPageViewModel(
     std::shared_ptr<IStateChannelPresenter> stateChannelPresenter, QObject& logicWidget, QObject* parent)
@@ -35,7 +36,7 @@ void CommandChannelsPageViewModel::load()
         emit errorOccurred(tr("L'afficheur édité n'existe plus ou n'émet pas de commande."));
         return;
     }
-    auto commands = commandEmitter->getCommandChannelParameters();
+    Result<std::vector<CommandChannelParameters>, std::string> commands{commandEmitter->getCommandChannelParameters()};
     if (commands.is_err()) {
         emit errorOccurred(QString::fromStdString(commands.unwrap_err()));
         return;
@@ -44,10 +45,10 @@ void CommandChannelsPageViewModel::load()
 
     m_sourceOptions.push_back({0, tr("— non assigné —")});
     if (m_stateChannelPresenter) {
-        auto ids = m_stateChannelPresenter->getAllStateChannelIds();
+        Result<std::vector<std::uint64_t>, std::string> ids{m_stateChannelPresenter->getAllStateChannelIds()};
         if (ids.is_ok()) {
             for (const std::uint64_t id : ids.unwrap()) {
-                auto channel = m_stateChannelPresenter->getStateChannel(id);
+                Result<StateChannel, std::string> channel{m_stateChannelPresenter->getStateChannel(id)};
                 if (channel.is_ok()) {
                     m_sourceOptions.push_back({id, QStringLiteral("%1 — %2").arg(
                                                        QString::fromStdString(channel.unwrap().key),
@@ -80,7 +81,7 @@ CommandChannelsPageViewModel::stateValueOptions(std::uint64_t sourceChannelId) c
 CommandChannelsPageViewModel::CommandChannelParameters*
 CommandChannelsPageViewModel::find(std::uint64_t commandChannelId)
 {
-    for (auto& parameters : m_commandParameters) {
+    for (CommandChannelParameters& parameters : m_commandParameters) {
         if (parameters.commandChannelId == commandChannelId) {
             return &parameters;
         }
@@ -112,8 +113,8 @@ Result<bool, QString> CommandChannelsPageViewModel::apply()
     if (commandEmitter == nullptr) {
         return Result<bool, QString>(velaryon::core::err_tag, tr("L'afficheur édité n'existe plus."));
     }
-    for (const auto& parameters : m_commandParameters) {
-        auto applied = commandEmitter->setCommandChannelParameters(parameters);
+    for (const CommandChannelParameters& parameters : m_commandParameters) {
+        Result<bool, std::string> applied{commandEmitter->setCommandChannelParameters(parameters)};
         if (applied.is_err()) {
             return Result<bool, QString>(velaryon::core::err_tag, QString::fromStdString(applied.unwrap_err()));
         }

@@ -12,6 +12,7 @@ namespace velaryon::logic_pages::telemetry_channel_page {
 
 namespace PageComponents = page_components::PageComponents;
 using page_components::Row;
+using data_reader_interface::telemetry_data_reader::TelemetryChannelParameters;
 
 namespace {
 
@@ -37,7 +38,7 @@ void TelemetryChannelsPage::build()
     if (m_viewModel.isNull()) {
         return;
     }
-    for (const auto& parameters : m_viewModel->channelParameters()) {
+    for (const TelemetryChannelParameters& parameters : m_viewModel->channelParameters()) {
         const std::uint64_t displayChannelId = parameters.displayChannelId;
 
         // Ligne et widgets : possédés par leur parent Qt.

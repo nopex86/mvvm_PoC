@@ -45,7 +45,7 @@ std::array<QRectF, RESIZE_HANDLE_COUNT> ResizeInteraction::handleRects(const QRe
 std::optional<ResizeHandle> ResizeInteraction::handleAt(const QRectF& rect, double handleSize,
                                                         const QPointF& pos) const
 {
-    const auto rects = handleRects(rect, handleSize);
+    const std::array<QRectF, RESIZE_HANDLE_COUNT> rects{handleRects(rect, handleSize)};
     for (std::size_t i = 0; i < rects.size(); ++i) {
         if (rects[i].contains(pos)) {
             return static_cast<ResizeHandle>(i);

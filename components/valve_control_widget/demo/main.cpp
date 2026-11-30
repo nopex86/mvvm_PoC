@@ -30,9 +30,11 @@ int main(int argc, char* argv[])
     using velaryon::data_simulation::TestBenchScenario;
     using velaryon::data_simulation::stateValueIdOf;
 
-    const auto benchConfiguration = velaryon::data_simulation::defaultBenchConfiguration();
-    const auto bench = velaryon::data_simulation::startSimulatedBench(benchConfiguration);
-    const auto& values = benchConfiguration.stateValues;
+    const velaryon::data_simulation::BenchConfiguration benchConfiguration{
+        velaryon::data_simulation::defaultBenchConfiguration()};
+    const velaryon::data_simulation::SimulatedBench bench{
+        velaryon::data_simulation::startSimulatedBench(benchConfiguration)};
+    const std::vector<velaryon::data_interface::state_data::StateValue>& values{benchConfiguration.stateValues};
 
     // Déclaré avant la fenêtre : il survit au View-Model qui s'y connecte.
     QTimer refreshTimer;
@@ -57,7 +59,7 @@ int main(int argc, char* argv[])
     auto* layout = new QVBoxLayout(&window);
     layout->addWidget(new QLabel(QStringLiteral("Cycle d'essai de 30 s : STANDBY, ARMED, FIRE, SAFING."), &window));
 
-    auto valve = factory.createWidget();
+    velaryon::core::Result<std::unique_ptr<QWidget>, QString> valve{factory.createWidget()};
     if (valve.is_err()) {
         qWarning().noquote() << valve.unwrap_err();
         return 1;

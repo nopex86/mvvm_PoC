@@ -5,6 +5,7 @@
 namespace velaryon::logic_pages::telemetry_channel_page {
 
 using velaryon::core::Result;
+using velaryon::data_interface::telemetry_data::TelemetryChannel;
 
 TelemetryChannelsPageViewModel::TelemetryChannelsPageViewModel(
     std::shared_ptr<ITelemetryChannelPresenter> telemetryChannelPresenter, QObject& logicWidget, QObject* parent)
@@ -35,7 +36,8 @@ void TelemetryChannelsPageViewModel::load()
         emit errorOccurred(tr("L'afficheur édité n'existe plus ou ne lit pas de télémétrie."));
         return;
     }
-    auto parameters = channelReader->getTelemetryChannelParameters();
+    Result<std::vector<TelemetryChannelParameters>, std::string> parameters{
+        channelReader->getTelemetryChannelParameters()};
     if (parameters.is_err()) {
         emit errorOccurred(QString::fromStdString(parameters.unwrap_err()));
         return;
@@ -44,10 +46,10 @@ void TelemetryChannelsPageViewModel::load()
 
     m_sourceOptions.push_back({0, tr("— non assigné —")});
     if (m_telemetryChannelPresenter) {
-        auto ids = m_telemetryChannelPresenter->getAllTelemetryChannelIds();
+        Result<std::vector<std::uint64_t>, std::string> ids{m_telemetryChannelPresenter->getAllTelemetryChannelIds()};
         if (ids.is_ok()) {
             for (const std::uint64_t id : ids.unwrap()) {
-                auto channel = m_telemetryChannelPresenter->getTelemetryChannel(id);
+                Result<TelemetryChannel, std::string> channel{m_telemetryChannelPresenter->getTelemetryChannel(id)};
                 if (channel.is_ok()) {
                     m_sourceOptions.push_back({id, QStringLiteral("%1 — %2").arg(
                                                        QString::fromStdString(channel.unwrap().key),
@@ -74,7 +76,7 @@ TelemetryChannelsPageViewModel::sourceOptions() const
 TelemetryChannelsPageViewModel::TelemetryChannelParameters*
 TelemetryChannelsPageViewModel::find(std::uint64_t displayChannelId)
 {
-    for (auto& parameters : m_channelParameters) {
+    for (TelemetryChannelParameters& parameters : m_channelParameters) {
         if (parameters.displayChannelId == displayChannelId) {
             return &parameters;
         }
@@ -102,8 +104,8 @@ Result<bool, QString> TelemetryChannelsPageViewModel::apply()
     if (channelReader == nullptr) {
         return Result<bool, QString>(velaryon::core::err_tag, tr("L'afficheur édité n'existe plus."));
     }
-    for (const auto& parameters : m_channelParameters) {
-        auto applied = channelReader->setTelemetryChannelParameters(parameters);
+    for (const TelemetryChannelParameters& parameters : m_channelParameters) {
+        Result<bool, std::string> applied{channelReader->setTelemetryChannelParameters(parameters)};
         if (applied.is_err()) {
             return Result<bool, QString>(velaryon::core::err_tag, QString::fromStdString(applied.unwrap_err()));
         }

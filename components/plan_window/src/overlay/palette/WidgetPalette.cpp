@@ -57,12 +57,12 @@ WidgetPalette::WidgetPalette(
     layout->setContentsMargins(kContentMargin, kContentMargin, kContentMargin, kContentMargin);
     layout->setSpacing(kItemSpacing);
 
-    for (const auto& factory : factoryRegistry.factories()) {
+    for (const std::shared_ptr<plan_widget_interface::IPlanWidgetFactory>& factory : factoryRegistry.factories()) {
         if (!factory) {
             continue;
         }
         QPixmap preview;
-        auto made = WidgetPreview::make(*factory, PREVIEW_WIDTH);
+        core::Result<QPixmap, QString> made{WidgetPreview::make(*factory, PREVIEW_WIDTH)};
         if (made.is_ok()) {
             preview = made.unwrap();
         }

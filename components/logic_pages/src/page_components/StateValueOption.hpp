@@ -34,12 +34,12 @@ stateValueOptions(const velaryon::data_interface::state_data::IStateChannelPrese
     if (presenter == nullptr || sourceChannelId == 0) {
         return options;
     }
-    auto valueIds = presenter->getStateValueIds(sourceChannelId);
+    core::Result<std::vector<std::uint64_t>, std::string> valueIds{presenter->getStateValueIds(sourceChannelId)};
     if (valueIds.is_err()) {
         return options;
     }
     for (const std::uint64_t valueId : valueIds.unwrap()) {
-        auto value = presenter->getStateValue(valueId);
+        core::Result<data_interface::state_data::StateValue, std::string> value{presenter->getStateValue(valueId)};
         options.push_back({valueId, value.is_ok() ? QString::fromStdString(value.unwrap().label)
                                                   : QString::number(valueId)});
     }
@@ -57,7 +57,7 @@ inline void fillStateValueCombo(QComboBox& combo, const std::vector<StateValueOp
 {
     const bool blocked = combo.blockSignals(true);
     combo.clear();
-    for (const auto& option : options) {
+    for (const StateValueOption& option : options) {
         combo.addItem(option.text, QVariant::fromValue<qulonglong>(option.stateValueId));
         if (option.stateValueId == selectedStateValueId) {
             combo.setCurrentIndex(combo.count() - 1);

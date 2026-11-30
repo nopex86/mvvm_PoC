@@ -46,7 +46,7 @@ BenchConfiguration defaultBenchConfiguration()
 
 SimulatedBench startSimulatedBench(const BenchConfiguration& configuration)
 {
-    const auto epoch = std::chrono::steady_clock::now();
+    const std::chrono::steady_clock::time_point epoch{std::chrono::steady_clock::now()};
     const auto scenario = std::make_shared<const TestBenchScenario>();
 
     auto telemetryPresenter = std::make_shared<SimulatedTelemetryChannelPresenter>(
@@ -70,7 +70,7 @@ SimulatedBench startSimulatedBench(const BenchConfiguration& configuration)
 std::uint64_t stateValueIdOf(const std::vector<velaryon::data_interface::state_data::StateValue>& values,
                              std::uint64_t channelId, std::uint8_t code)
 {
-    for (const auto& value : values) {
+    for (const data_interface::state_data::StateValue& value : values) {
         if (value.channelId == channelId && value.valueCode == code) {
             return value.id;
         }

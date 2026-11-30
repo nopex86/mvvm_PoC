@@ -9,6 +9,7 @@ namespace velaryon::plan_window::plan {
 
 using velaryon::core::Result;
 using layout_store_interface::PlanLayout;
+using velaryon::plan_widget_interface::IPlanWidgetFactory;
 
 PlanViewModel::PlanViewModel(std::shared_ptr<IPlanWidgetFactoryRegistry> factoryRegistry,
                              std::shared_ptr<IPlanLayoutStore> layoutStore, QObject* parent)
@@ -25,7 +26,7 @@ const std::vector<PlanViewModel::PlacedWidget>& PlanViewModel::widgets() const
 
 Result<PlanViewModel::PlacedWidget, QString> PlanViewModel::widget(std::uint64_t id) const
 {
-    for (const auto& placed : m_widgets) {
+    for (const PlacedWidget& placed : m_widgets) {
         if (placed.id == id) {
             return Result<PlacedWidget, QString>(velaryon::core::ok_tag, placed);
         }
@@ -50,7 +51,7 @@ Result<std::uint64_t, QString> PlanViewModel::addWidget(const QString& typeId, c
     if (!m_factoryRegistry) {
         return IdResult(velaryon::core::err_tag, tr("Aucun registre d'afficheurs."));
     }
-    auto factory = m_factoryRegistry->factory(typeId);
+    Result<std::shared_ptr<IPlanWidgetFactory>, QString> factory{m_factoryRegistry->factory(typeId)};
     if (factory.is_err()) {
         return IdResult(velaryon::core::err_tag, factory.unwrap_err());
     }
@@ -157,7 +158,7 @@ Result<bool, QString> PlanViewModel::load()
     if (!m_layoutStore) {
         return Result<bool, QString>(velaryon::core::err_tag, tr("Aucun support de sauvegarde du plan."));
     }
-    auto loaded = m_layoutStore->load();
+    Result<PlanLayout, QString> loaded{m_layoutStore->load()};
     if (loaded.is_err()) {
         return Result<bool, QString>(velaryon::core::err_tag, loaded.unwrap_err());
     }
@@ -165,7 +166,7 @@ Result<bool, QString> PlanViewModel::load()
     m_widgets = std::move(layout.widgets);
     m_displayFrame = layout.displayFrame;
     m_nextId = 1;
-    for (const auto& placed : m_widgets) {
+    for (const PlacedWidget& placed : m_widgets) {
         m_nextId = std::max(m_nextId, placed.id + 1);
     }
     emit layoutReset();

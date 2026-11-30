@@ -31,7 +31,7 @@ inline void fillSourceChannelCombo(QComboBox& combo, const std::vector<SourceCha
 {
     const bool blocked = combo.blockSignals(true);
     combo.clear();
-    for (const auto& option : options) {
+    for (const SourceChannelOption& option : options) {
         combo.addItem(option.text, QVariant::fromValue<qulonglong>(option.channelId));
         if (option.channelId == selectedChannelId) {
             combo.setCurrentIndex(combo.count() - 1);

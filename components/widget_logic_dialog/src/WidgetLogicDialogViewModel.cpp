@@ -38,11 +38,11 @@ WidgetLogicDialogViewModel::pageViewModels()
             return Result<PageList, QString>(
                 velaryon::core::err_tag, tr("Ce widget n'a pas de logique paramétrable."));
         }
-        for (const auto& factory : m_pageFactoryList) {
+        for (const std::shared_ptr<page_interface::IPageViewModelFactory>& factory : m_pageFactoryList) {
             if (!factory || !factory->isRelevantFor(*logicWidget)) {
                 continue;
             }
-            auto created = factory->createViewModel(*logicWidget, this);
+            Result<QPointer<BasePageViewModel>, QString> created{factory->createViewModel(*logicWidget, this)};
             if (created.is_err()) {
                 return Result<PageList, QString>(velaryon::core::err_tag, created.unwrap_err());
             }
@@ -57,7 +57,7 @@ WidgetLogicDialogViewModel::pageViewModels()
     }
 
     PageList pages;
-    for (const auto& page : m_pageViewModels) {
+    for (const QPointer<page_interface::BasePageViewModel>& page : m_pageViewModels) {
         if (!page.isNull()) {
             pages.append(page.data());
         }
@@ -67,12 +67,12 @@ WidgetLogicDialogViewModel::pageViewModels()
 
 Result<bool, QString> WidgetLogicDialogViewModel::applyAll()
 {
-    auto pages = pageViewModels();
+    Result<QList<BasePageViewModel*>, QString> pages{pageViewModels()};
     if (pages.is_err()) {
         return Result<bool, QString>(velaryon::core::err_tag, pages.unwrap_err());
     }
     for (BasePageViewModel* page : pages.unwrap()) {
-        auto applied = page->apply();
+        Result<bool, QString> applied{page->apply()};
         if (applied.is_err()) {
             return Result<bool, QString>(
                 velaryon::core::err_tag,
