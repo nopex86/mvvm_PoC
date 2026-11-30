@@ -96,7 +96,7 @@ ne construit que les pages pertinentes :
 .. literalinclude:: ../../components/widget_logic_dialog/src/WidgetLogicDialogViewModel.cpp
    :language: cpp
    :caption: widget_logic_dialog/WidgetLogicDialogViewModel.cpp
-   :start-at: for (const auto& factory : m_pageFactoryList) {
+   :start-at: factory : m_pageFactoryList) {
    :end-before: m_pagesBuilt = true;
    :dedent: 8
 
